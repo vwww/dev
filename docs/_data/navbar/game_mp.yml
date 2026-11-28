@@ -85,7 +85,7 @@
       - name: Rules
         href: game/president_rules
         class: secondary
-  - name: Discard
+  - name: Discard (Love Letter)
     desc: Isomorphism of Love Letter
     href: game/discard
     hrefs:
