@@ -22,7 +22,7 @@
     "prettier:typescript": "prettier --write 'src/**/*.ts'"
   },
   "author": "Victor",
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-only",
   "type": "module",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.7",
