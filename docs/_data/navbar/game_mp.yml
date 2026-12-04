@@ -92,6 +92,15 @@
       - name: Rules
         href: game/discard_rules
         class: secondary
+  - name: Secret Hitler
+    desc: Hidden information game for 5-10 players.
+    href: game/secret_hitler
+    hrefs:
+      - name: Rules
+        href: game/secret_hitler_rules
+        class: secondary
+    badges:
+      - [secondary, TODO]
   - name: Tic-Tac-Toe
     desc: Get 3 in a line to win!
     href: game/t3_multi
