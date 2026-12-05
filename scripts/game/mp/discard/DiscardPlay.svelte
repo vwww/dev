@@ -37,6 +37,8 @@ const {
   pendingMoveGuess,
 } = $derived(gameState)
 
+let showCardDescriptions = $state(1)
+
 const pendingMove = $derived(pendingMoveUseHand ? myHand : myAltMove)
 
 function getCardDesc (card: number, ll: boolean): string {
@@ -114,24 +116,26 @@ export function getCardName (card: number, ll: boolean): string | number {
 
 <div class="row">
   <div class="col-12 mb-3">
-    <div class="card my-2">
-      <div class="card-header">
-        <h4 class="card-title">
-          <a data-bs-toggle="collapse" href="#collapseCardDesc">
-            <small>Card Descriptions</small>
-          </a>
-        </h4>
-      </div>
-      <div id="collapseCardDesc" class="card-collapse collapse show">
-        <div class="card-body">
-          <ul>
-            {#each [1, 2, 3, 4, 5, 6, 7, 8] as card}
-              <li class:fw-bold={roundState === GameState.ACTIVE && playing && (card === myHand || (canMove && card === myAltMove))}>{getCardName(card, ll)}: {getCardDesc(card, ll)}</li>
-            {/each}
-          </ul>
-        </div>
-      </div>
-    </div>
+    <p>Card Descriptions (
+      <span class="d-inline-flex gap-2">
+        {#each ['hide', 'hand only', 'all'] as text, value}
+          <label class="form-check d-inline-block">
+            <input type="radio" class="form-check-input" bind:group={showCardDescriptions} {value}>
+            <span class="form-check-label">{text}</span>
+          </label>
+        {/each}
+      </span>
+    )</p>
+    {#if showCardDescriptions}
+      <ul>
+        {#each [1, 2, 3, 4, 5, 6, 7, 8] as card}
+          {@const inHand = roundState === GameState.ACTIVE && playing && (card === myHand || (canMove && card === myAltMove))}
+          {#if inHand || showCardDescriptions > 1}
+            <li class:fw-bold={inHand}>{getCardName(card, ll)}: {getCardDesc(card, ll)}</li>
+          {/if}
+        {/each}
+      </ul>
+    {/if}
   </div>
   {#if roundState === GameState.ACTIVE && playing}
     <div class="col-12 mb-2">
