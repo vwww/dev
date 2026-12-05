@@ -134,17 +134,21 @@ export function getCardName (card: number, ll: boolean): string | number {
     </div>
   </div>
   {#if roundState === GameState.ACTIVE && playing}
-    <div class="col-12">
-      Your hand:
-      <span class="badge text-bg-dark">{getCardName(myHand, ll)}</span>
-      {#if canMove}
-        <span class="badge text-bg-dark">{getCardName(myAltMove, ll)}</span>
-      {/if}
+    <div class="col-12 mb-2">
+      <p>
+        Your hand:
+        <span class="badge text-bg-dark">{getCardName(myHand, ll)}</span>
+        {#if canMove}
+          <span class="badge text-bg-dark">{getCardName(myAltMove, ll)}</span>
+        {/if}
+      </p>
     </div>
     {#if canMove}
+      {@const targetClass = pendingMove !== 4 && pendingMove ? 'primary' : 'secondary'}
+      {@const guessClass = pendingMove === 1 ? 'info' : 'secondary'}
       <div class="col-12">
-        <div class="btn-group d-flex mb-3" role="group">
-          <span class="input-group-text">Discard</span>
+        <p>Discard a card:</p>
+        <div class="d-flex gap-2 mb-3">
           <button class:active={pendingMoveUseHand} class="fw-bold w-100 btn btn-outline-{moveColor(myHand, myAltMove)}"
             onclick={() => gameState.sendMoveUseHand(true)}>{getCardName(myHand, ll)}</button>
           <button class:active={!pendingMoveUseHand} class="fw-bold w-100 btn btn-outline-{moveColor(myAltMove, myHand)}"
@@ -152,39 +156,27 @@ export function getCardName (card: number, ll: boolean): string | number {
         </div>
       </div>
       <div class="col-12 col-sm-6 mb-2">
-        <label>
-          Target<br>
-          <button class="btn btn-outline-{pendingMove !== 4 && pendingMove < 7 ? 'primary' : 'secondary'} dropdown-toggle"
-            id="dropdownMenuButtonTarget" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            {pendingMoveTarget < 0 ? 'auto' : gameState.formatPlayerName(gameState.playerInfo[pendingMoveTarget], pendingMoveTarget)}
-          </button>
-          <div class="dropdown-menu" aria-labelledby="dropdownMenuButtonTarget">
-            <button class="dropdown-item" class:active={pendingMoveTarget < 0} onclick={() => gameState.sendMoveTarget(-1)}>auto</button>
-            {#each playerInfo as p, i}
-              <button class="dropdown-item" class:text-bg-danger={i === turnIndex && pendingMove !== 5 || p.immune} class:active={pendingMoveTarget === i}
-                onclick={() => gameState.sendMoveTarget(i)}>{gameState.formatPlayerName(p)}</button>
-            {/each}
-          </div>
-        </label>
-        <small class="form-text text-muted">1, 2, 3, 6 targets others; 5 targets any</small>
+        <p>Target: <small class="text-muted">(1, 2, 3, 6 target others; 5 targets any)</small></p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-{targetClass}" class:active={pendingMoveTarget < 0} onclick={() => gameState.sendMoveTarget(-1)}>auto</button>
+          {#each playerInfo as p, i}
+            {@const untargetable = i === turnIndex && pendingMove !== 5 || p.immune}
+            <button class="btn btn-outline-{untargetable ? 'danger' : targetClass}"
+              class:active={pendingMoveTarget === i}
+              onclick={() => gameState.sendMoveTarget(i)}>{gameState.formatPlayerName(p)}</button>
+          {/each}
+        </div>
       </div>
       <div class="col-12 col-sm-6 mb-3">
-        <label>
-          Guess<br>
-          <button class="btn btn-outline-{pendingMove === 1 ? 'info' : 'secondary'} dropdown-toggle"
-            id="dropdownMenuButtonGuess" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            {pendingMoveGuess > 1 ? cardShortNames[pendingMoveGuess] : 'auto'}
-          </button>
-          <div class="dropdown-menu" aria-labelledby="dropdownMenuButtonGuess">
-            <button class="dropdown-item" class:active={pendingMoveGuess < 2}
-              onclick={() => gameState.sendMoveGuess(0)}>auto</button>
-            {#each cardShortNames.slice(2) as m, i}
-              <button class="dropdown-item" class:active={pendingMoveGuess === i+2}
-                onclick={() => gameState.sendMoveGuess(i+2)}>{m}</button>
-            {/each}
-          </div>
-        </label>
-        <small class="form-text text-muted">only for 1</small>
+        <p>Guess: <small class="text-muted">(only for 1)</small></p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-{guessClass}" class:active={pendingMoveGuess < 2}
+            onclick={() => gameState.sendMoveGuess(0)}>auto</button>
+          {#each cardShortNames.slice(2) as m, i}
+            <button class="btn btn-outline-{guessClass}" class:active={pendingMoveGuess === i+2}
+              onclick={() => gameState.sendMoveGuess(i+2)}>{m}</button>
+          {/each}
+        </div>
       </div>
       <div class="col-12 mb-2">
         <button class="btn btn-primary d-block w-100 mb-2" onclick={() => gameState.sendMoveEnd()}>End Move</button>
