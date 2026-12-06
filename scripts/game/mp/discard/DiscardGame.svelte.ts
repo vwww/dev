@@ -327,12 +327,9 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
       // if other players' revealed card is used, it is now unknown
       p.hand = undefined
     }
-    if (move !== 8) {
-      // when voluntarily discarding 8, it will be discarded during elimination
-      p.discarded.push(move)
-      p.discardSum += move
-      this.updateDiscardCount(move)
-    }
+    p.discarded.push(move)
+    p.discardSum += move
+    this.updateDiscardCount(move)
 
     switch (move) {
       case 1: {
