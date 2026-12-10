@@ -13,6 +13,8 @@ export class RRTurnDiscInfo {
   ownerName = ''
 }
 
+const MAX_PLAYERS = 128
+
 export abstract class RoundRobinGame<
   C extends RoundRobinClient,
   P extends RRTurnPlayerInfo,
@@ -48,15 +50,16 @@ export abstract class RoundRobinGame<
     this.processRoundInfo(m)
   }
 
+
   protected abstract processPlayerInfo (m: ByteReader, p: P): void
   private processPlayerInfos (m: ByteReader): void {
     const playerInfo: P[] = []
-    for (let i = 0; i <= this.clients.length; i++) {
+    for (let i = 0; i <= MAX_PLAYERS; i++) {
       const owner = m.getCN()
-      if (owner < 0) break
+      if (owner === -1) break
 
       const p = new this.PlayerInfoType()
-      p.owner = owner
+      p.owner = remapBotPN(owner)
 
       this.processPlayerInfo(m, p)
 
@@ -77,13 +80,14 @@ export abstract class RoundRobinGame<
   protected abstract processDiscInfo (m: ByteReader, d: D): void
   private processDiscInfos (m: ByteReader): void {
     const discInfo: D[] = []
-    for (let i = 0; i <= this.clients.length; i++) {
+    for (let i = 0; i <= MAX_PLAYERS; i++) {
+      // TODO send ownerNum first, with remapping for bots, omit ownerName for bots
       const ownerName = m.getString(20)
       if (!ownerName) break
       const ownerNum = m.getCN()
 
       const p = new this.PlayerDiscType()
-      p.ownerName = `${ownerName} (${ownerNum})`
+      p.ownerName = ownerNum < 0 ? `Bot ${-ownerNum}` : `${ownerName} (${ownerNum})`
 
       this.processDiscInfo(m, p)
 
@@ -104,12 +108,12 @@ export abstract class RoundRobinGame<
     super.processRoundStart(m)
 
     const playerInfo: P[] = []
-    for (let i = 0; i <= this.clients.length; i++) {
+    for (let i = 0; i <= MAX_PLAYERS; i++) {
       const owner = m.getCN()
-      if (owner < 0) break
+      if (owner === -1) break
 
       const p = new this.PlayerInfoType()
-      p.owner = owner
+      p.owner = remapBotPN(owner)
       playerInfo.push(p)
     }
     this.playerInfo = playerInfo
@@ -155,4 +159,8 @@ export abstract class RoundRobinGame<
       this.turnIndex = 0
     }
   }
+}
+
+function remapBotPN (raw: number): number {
+  return raw < 0 ? raw + 1 : raw
 }

@@ -60,8 +60,6 @@
       - name: Rules
         href: game/blackjack_rules
         class: secondary
-    badges:
-      - [success, NEW]
   - name: Cribbage
     desc: Matching card game for 2-4 players.
     href: game/cribbage
@@ -69,8 +67,6 @@
       - name: Rules
         href: game/cribbage_rules
         class: secondary
-    badges:
-      - [success, NEW]
   - name: Cheat
     desc: Shed cards, possibly dishonestly.
     href: game/cheat
@@ -100,7 +96,7 @@
         href: game/secret_hitler_rules
         class: secondary
     badges:
-      - [secondary, TODO]
+      - [success, NEW]
   - name: Tic-Tac-Toe
     desc: Get 3 in a line to win!
     href: game/t3_multi

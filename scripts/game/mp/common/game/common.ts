@@ -54,10 +54,13 @@ interface GameClient {
 }
 
 export function formatClientName (client?: GameClient, cn?: number) {
-  if (!client) {
-    return `<unknown${(cn === undefined ? '' : ` (${cn})`)}>`
-  }
-  return `${client.name} (${client.cn})`
+  return client
+    ? `${client.name} (${client.cn})`
+    : cn === undefined
+      ? '<unknown>'
+      : cn < 0
+        ? `Bot ${-cn}`
+        : `<unknown (${cn})>`
 }
 
 export function formatDuration (d: bigint): string {

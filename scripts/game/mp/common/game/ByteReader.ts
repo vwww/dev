@@ -18,9 +18,8 @@ export class ByteReader {
   }
 
   getCN (): number {
-    const n = this.get()
-    if (n & 0x80) return -1
-    return n & 63
+    // optimized getInt() for small values in [-126, 127]
+    return this.v.getInt8(this.pos++)
   }
 
   // any 32-bit int, more efficient for smaller values
