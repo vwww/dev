@@ -160,6 +160,7 @@ export abstract class CommonGame<C extends CommonClient> {
     }
     this.chat.playerLeft(player.formatName())
     delete this.clients[cn]
+    this.spectators = this.spectators.filter((c) => c !== player)
     this.updatePlayers()
   }
 
