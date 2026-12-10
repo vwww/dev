@@ -24,3 +24,13 @@ export function shuffle<T> (a: T[], start = 0, end = a.length): void {
     a[start + j] = x
   }
 }
+
+export function* reversed<T> (arr: ArrayLike<T>): IterableIterator<T> {
+  for (let i = arr.length - 1; i >= 0; i--) {
+    yield arr[i]
+  }
+}
+
+export function ordered<T> (arr: ArrayLike<T>, reverse = false): ArrayLike<T> | IterableIterator<T> {
+  return reverse ? reversed(arr) : arr
+}
