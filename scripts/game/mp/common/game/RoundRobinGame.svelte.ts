@@ -81,13 +81,15 @@ export abstract class RoundRobinGame<
   private processDiscInfos (m: ByteReader): void {
     const discInfo: D[] = []
     for (let i = 0; i <= MAX_PLAYERS; i++) {
-      // TODO send ownerNum first, with remapping for bots, omit ownerName for bots
-      const ownerName = m.getString(20)
-      if (!ownerName) break
-      const ownerNum = m.getCN()
+      const owner = m.getCN()
+      if (owner === -1) break
 
       const p = new this.PlayerDiscType()
-      p.ownerName = ownerNum < 0 ? `Bot ${-ownerNum}` : `${ownerName} (${ownerNum})`
+      if (owner < 0) {
+        p.ownerName = `Bot ${1 - owner}`
+      } else {
+        p.ownerName = `${m.getString(20)} (${owner})`
+      }
 
       this.processDiscInfo(m, p)
 
