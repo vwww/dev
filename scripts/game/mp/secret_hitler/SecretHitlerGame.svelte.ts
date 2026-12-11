@@ -119,7 +119,7 @@ export interface SecretHitlerGameHistory {
   winner: SecretRole
   myRole: SecretRole
   players: [SecretHitlerGameHistoryPlayer[], SecretHitlerGameHistoryPlayer[]]
-  penalize?: boolean
+  penalize: SecretHitlerGameHistoryPlayer[]
   penalizeMe?: boolean
 }
 
@@ -129,7 +129,6 @@ export interface SecretHitlerGameHistoryPlayer {
 
   role: SecretRole
   final?: boolean
-  penalize?: boolean
   duration: bigint
 }
 
@@ -806,6 +805,7 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
       turn: this.turnNum,
       winner: winner,
       players: [[], []],
+      penalize: [],
       myRole: this.myRole,
     }
 
@@ -833,13 +833,10 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
         duration: d.duration,
         final: d.final,
       }
-      if (d.penalize) {
-        history.penalize = historyPlayer.penalize = true
-        if (d.isMe) {
-          history.penalizeMe = true
-        }
+      if (d.penalize && d.isMe) {
+        history.penalizeMe = true
       }
-      history.players[role > SecretRole.Liberal ? 1 : 0].push(historyPlayer)
+      (d.penalize ? history.penalize : history.players[role > SecretRole.Liberal ? 1 : 0]).push(historyPlayer)
     }
 
     const deckPeek = Math.min(this.cardsTotal - this.deckIndex, 8)

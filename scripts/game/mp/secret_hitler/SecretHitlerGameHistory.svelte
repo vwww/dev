@@ -36,23 +36,19 @@ Turn {game.turn} in {formatDuration(game.duration)}:
       {/if}
       <div class="d-inline-flex flex-wrap gap-1">
         {#each players as p}
-          {#if !p.penalize && (p.role == 1) == (role == 1)}
+          {#if (p.role == 1) == (role == 1)}
             {@render playerInfo(p, p.duration !== game.duration && !p.final)}
           {/if}
         {/each}
       </div>
     </li>
   {/each}
-  {#if game.penalize}
+  {#if game.penalize.length}
     <li>
       <span class="badge me-2 text-bg{game.penalizeMe ? '' : '-outline'}-danger">LOSE</span>
       <div class="d-inline-flex flex-wrap gap-1">
-        {#each game.players as players}
-          {#each players as p}
-            {#if p.penalize}
-              {@render playerInfo(p)}
-            {/if}
-          {/each}
+        {#each game.penalize as p}
+          {@render playerInfo(p)}
         {/each}
       </div>
     </li>
