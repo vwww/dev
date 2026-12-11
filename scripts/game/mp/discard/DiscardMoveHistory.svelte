@@ -1,9 +1,11 @@
 <script lang="ts">
+import { ordered } from '@/util'
+
+import { playerColor } from './gamemode'
+
 import type { DiscardMoveInfo } from './DiscardGame.svelte'
 
 import { getCardName } from './DiscardPlay.svelte'
-
-import { playerColor } from './gamemode'
 
 interface Props {
   moves: ArrayLike<DiscardMoveInfo>
@@ -11,11 +13,17 @@ interface Props {
 }
 
 const { moves, ll }: Props = $props()
+
+let reverse = $state(true)
 </script>
 
 <b>Move History</b>
+<label class="form-check d-inline-block">
+  <input type="checkbox" class="form-check-input" bind:checked={reverse}>
+  <span class="form-check-label">new first</span>
+</label>
 <ol class="list-unstyled overflow-auto" style="max-height: 20rem">
-  {#each moves as m}
+  {#each ordered(moves, reverse) as m (m)}
     <li>
       {#if m.type === 'move'}
         {@const outline = m.playerIsMe ? '' : '-outline'}

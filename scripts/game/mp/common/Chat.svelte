@@ -80,7 +80,7 @@ function handleKeydown (event: KeyboardEvent): void {
     style="overflow-y: scroll; height: {height}"
     onscroll={checkAutoScroll}
     bind:this={autoscrollParent}>
-    {#each messages as message}
+    {#each messages as message (message)}
       <li class="list-group-item">
         {#if message.type === 'join'}
           <span><strong>{message.name}</strong> joined the game.</span>

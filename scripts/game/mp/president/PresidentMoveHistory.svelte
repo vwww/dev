@@ -1,4 +1,5 @@
 <script lang="ts">
+import { ordered } from '@/util'
 import CardCountInline from '@gmc/CardCountInline.svelte'
 
 import { CardRank, type PresidentMoveInfo } from './PresidentGame.svelte'
@@ -10,16 +11,21 @@ interface Props {
 
 const { moves }: Props = $props()
 
+let reverse = $state(true)
 let compact = $state(true)
 </script>
 
 <b>Move History</b>
 <label class="form-check d-inline-block">
+  <input type="checkbox" class="form-check-input" bind:checked={reverse}>
+  <span class="form-check-label">new first</span>
+</label>
+<label class="form-check d-inline-block">
   <input type="checkbox" class="form-check-input" bind:checked={compact}>
   <span class="form-check-label">compact</span>
 </label>
 <div class="overflow-auto" style="max-height: 20rem">
-  {#each moves as m}
+  {#each ordered(moves, reverse) as m (m)}
     <div class:d-inline-block={compact}>
       {#if m.type == 'give' || m.type == 'take'}
         (You

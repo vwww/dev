@@ -1,6 +1,7 @@
 <script lang="ts">
-import type { CribbageMoveInfo } from './CribbageGame.svelte'
+import { ordered } from '@/util'
 
+import type { CribbageMoveInfo } from './CribbageGame.svelte'
 import CribbageCard from './CribbageCard.svelte'
 import CribbageScoreReasons from './CribbageScoreReasons.svelte'
 
@@ -11,21 +12,29 @@ interface Props {
 
 const { moves, colorScheme }: Props = $props()
 
+let reverse = $state(true)
 let compact = $state(true)
 </script>
 
 <b>Move History</b>
 <label class="form-check d-inline-block">
+  <input type="checkbox" class="form-check-input" bind:checked={reverse}>
+  <span class="form-check-label">new first</span>
+</label>
+<label class="form-check d-inline-block">
   <input type="checkbox" class="form-check-input" bind:checked={compact}>
   <span class="form-check-label">compact</span>
 </label>
 <div class="overflow-auto" style="max-height: 20rem">
-  {#each moves as m, i}
+  {#each ordered(moves, reverse) as m, i (m)}
     {#if m.type === 'endHand'}
+      {#if reverse && i}
+        <div>&nbsp;</div>
+      {/if}
       <div class:d-inline-block={compact}>
         [Hand {m.hand} ended.]
       </div>
-      {#if i !== moves.length - 1}
+      {#if !reverse && i !== moves.length - 1}
         <div>&nbsp;</div>
       {/if}
     {:else}
