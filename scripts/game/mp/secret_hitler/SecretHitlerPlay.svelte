@@ -173,10 +173,14 @@ const gamePhaseNames = [
                 {/each}
               {:else if gamePhase !== GamePhase.LEGISLATIVE_VETO}
                 {#each playerInfo as p, i}
-                  <button class="btn btn-outline-secondary btn-lg"
-                    class:active={gameState.pendingMoveAck === i}
-                    class:disabled={!gameState.canTarget(p, i)}
-                    onclick={() => gameState.sendMoveSet(i)}>{gameState.formatPlayerName(p)}</button>
+                  {@const canTarget = gameState.canTarget(p, i)}
+                  {#if canTarget || p !== localPlayer}
+                    <button class="btn btn-outline-secondary btn-lg"
+                      class:active={gameState.pendingMoveAck === i}
+                      class:disabled={!canTarget}
+                      class:text-decoration-line-through={!canTarget}
+                      onclick={() => gameState.sendMoveSet(i)}>{gameState.formatPlayerName(p)}</button>
+                  {/if}
                 {/each}
               {/if}
             </div>
