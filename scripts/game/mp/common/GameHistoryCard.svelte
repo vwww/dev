@@ -1,8 +1,8 @@
-<script lang="ts" generics="H, A">
+<script lang="ts" generics="H, A extends Record<string, unknown>">
 import type { Component } from 'svelte'
 import { ordered } from '@/util'
 
-type Props = {
+interface Props {
   gameState: {
     pastGames: readonly H[]
     clearHistory: () => void
@@ -37,7 +37,7 @@ let newFirst = $state(true)
   <ul class="list-group list-group-flush overflow-auto" style="max-height: 15rem">
     {#each ordered(gameState.pastGames, newFirst) as result (result)}
       <li class="list-group-item">
-        <Entry game={result} {...(args as A)} />
+        <Entry game={result} {...args!} />
       </li>
     {:else}
       <li class="list-group-item">No past games!</li>
