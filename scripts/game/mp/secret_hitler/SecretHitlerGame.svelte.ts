@@ -108,6 +108,7 @@ export class SecretHitlerPlayerInfo extends RRTurnPlayerInfo {
 
 export class SecretHitlerDiscInfo extends RRTurnDiscInfo {
   role = $state(SecretRole.Unknown)
+  final = false
   penalize = false
   duration = 0n // TODO pull up to RRTurnDiscInfo?
 }
@@ -118,7 +119,8 @@ export interface SecretHitlerGameHistory {
   winner: SecretRole
   myRole: SecretRole
   players: [SecretHitlerGameHistoryPlayer[], SecretHitlerGameHistoryPlayer[]]
-  penalize?: SecretHitlerGameHistoryPlayer
+  penalize?: boolean
+  penalizeMe?: boolean
 }
 
 export interface SecretHitlerGameHistoryPlayer {
@@ -126,6 +128,7 @@ export interface SecretHitlerGameHistoryPlayer {
   isMe?: boolean
 
   role: SecretRole
+  final?: boolean
   penalize?: boolean
   duration: bigint
 }
@@ -828,10 +831,13 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
         isMe: d.isMe,
         role,
         duration: d.duration,
+        final: d.final,
       }
       if (d.penalize) {
-        historyPlayer.penalize = true
-        history.penalize = historyPlayer
+        history.penalize = historyPlayer.penalize = true
+        if (d.isMe) {
+          history.penalizeMe = true
+        }
       }
       history.players[role > SecretRole.Liberal ? 1 : 0].push(historyPlayer)
     }
@@ -854,14 +860,16 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
     d.role = p.role
     d.duration = m.getUint64()
 
+    const noPenalty = this.playerInfo.every((pl) => pl.owner < 0 || pl === p)
+    if (!noPenalty) {
+      c.addLoss()
+      this.updatePlayers()
+      d.penalize = true
+    }
     if (!p.dead) {
       this.playersAlive--
-      d.penalize = true
-      // game is expected to end early, but the server will send END_ROUND, so there is no need to set gamePhase to GamePhase.END_EARLY
     }
-
-    c.addLoss()
-    this.updatePlayers()
+    d.final = noPenalty || !p.dead // game is expected to end early, but the server will send END_ROUND, so there is no need to set gamePhase to GamePhase.END_EARLY
 
     this.moveHistory.push({
       type: 'leave',

@@ -23,7 +23,7 @@ Turn {game.turn} in {formatDuration(game.duration)}:
 <ol class="list-unstyled">
   {#each game.players as players, i}
     {@const role = i + SecretRole.Liberal}
-    {@const outline = game.myRole !== role || game.penalize?.isMe}
+    {@const outline = game.myRole !== role || game.penalizeMe}
     {@const outlineC = outline ? '-outline' : ''}
     <li>
       <SecretHitlerRole {role} {outline} />
@@ -37,7 +37,7 @@ Turn {game.turn} in {formatDuration(game.duration)}:
       <div class="d-inline-flex flex-wrap gap-1">
         {#each players as p}
           {#if !p.penalize && (p.role == 1) == (role == 1)}
-            {@render playerInfo(p, p.duration !== game.duration)}
+            {@render playerInfo(p, p.duration !== game.duration && !p.final)}
           {/if}
         {/each}
       </div>
@@ -45,9 +45,15 @@ Turn {game.turn} in {formatDuration(game.duration)}:
   {/each}
   {#if game.penalize}
     <li>
-      <span class="badge me-2 text-bg{game.penalize.isMe ? '' : '-outline'}-danger">LOSE</span>
-      <div class="d-inline-block">
-        {@render playerInfo(game.penalize)}
+      <span class="badge me-2 text-bg{game.penalizeMe ? '' : '-outline'}-danger">LOSE</span>
+      <div class="d-inline-flex flex-wrap gap-1">
+        {#each game.players as players}
+          {#each players as p}
+            {#if p.penalize}
+              {@render playerInfo(p)}
+            {/if}
+          {/each}
+        {/each}
       </div>
     </li>
   {/if}
