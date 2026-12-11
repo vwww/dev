@@ -23,7 +23,6 @@ const gameState = new CheatGame(chatState)
 const {
   room: inGame,
   canReset,
-  pastGames,
   leaderboard,
   localClient,
   roundState,
@@ -59,10 +58,8 @@ let roomList: PIORoomList
 <div class="row">
   <div class="col-12 col-xl-8">
     <GameHistoryCard
-      canClear={pastGames.length}
-      onClear={() => gameState.clearHistory()}>
-      <CheatHistory results={pastGames} />
-    </GameHistoryCard>
+      entryType={CheatHistory}
+      {gameState} />
 
     <Leaderboard {leaderboard} {localClient}
       {inGame}

@@ -238,7 +238,7 @@ export const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Total'
 {:else if result}
   <div class="my-3 text-center">
     <div class="d-inline-block text-start">
-      <BlackjackHistory {result} />
+      <BlackjackHistory game={result} />
     </div>
   </div>
 {/if}

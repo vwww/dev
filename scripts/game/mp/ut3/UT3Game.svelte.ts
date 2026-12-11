@@ -148,7 +148,7 @@ export class UT3Game extends TwoPlayerTurnGame {
     }
   }
 
-  protected processRoundStartInfo (m: ByteReader): void {
+  protected processRoundStartInfo (): void {
     this.reset()
   }
 

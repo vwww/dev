@@ -23,7 +23,6 @@ const gameState = new UT3Game(chatState)
 const {
   room: inGame,
   canReset,
-  pastGames,
   leaderboard,
   localClient,
   roundState,
@@ -59,10 +58,8 @@ let roomList: PIORoomList
 <div class="row">
   <div class="col-12 col-xl-8">
     <GameHistoryCard
-      canClear={pastGames.length}
-      onClear={() => gameState.clearHistory()}>
-      <TwoPlayerWinner results={pastGames} />
-    </GameHistoryCard>
+      entryType={TwoPlayerWinner}
+      {gameState} />
 
     <Leaderboard {leaderboard} {localClient}
       {inGame}

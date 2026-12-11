@@ -23,7 +23,6 @@ const gameState = new DiscardGame(chatState)
 const {
   room: inGame,
   canReset,
-  pastGames,
   leaderboard,
   localClient,
   roundState,
@@ -76,10 +75,9 @@ bind:this={roomList}
 <div class="row">
   <div class="col-12 col-xl-8">
     <GameHistoryCard
-      canClear={pastGames.length}
-      onClear={() => gameState.clearHistory()}>
-      <DiscardGameHistory results={pastGames} ll={showLLNames.value} />
-    </GameHistoryCard>
+      entryType={DiscardGameHistory}
+      args={{ ll: showLLNames.value }}
+      {gameState} />
 
     <Leaderboard {leaderboard} {localClient}
       {inGame}

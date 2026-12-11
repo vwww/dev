@@ -23,7 +23,6 @@ const gameState = new SecretHitlerGame(chatState)
 const {
   room: inGame,
   canReset,
-  pastGames,
   leaderboard,
   localClient,
   roundState,
@@ -59,10 +58,8 @@ let roomList: PIORoomList
 <div class="row">
   <div class="col-12 col-xl-8">
     <GameHistoryCard
-      canClear={pastGames.length}
-      onClear={() => gameState.clearHistory()}>
-      <SecretHitlerHistory results={pastGames} />
-    </GameHistoryCard>
+      entryType={SecretHitlerHistory}
+      {gameState} />
 
     <Leaderboard {leaderboard} {localClient}
       {inGame}

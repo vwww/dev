@@ -33,7 +33,7 @@ let showSpect = $state(true)
   <div class="card-header">
     <h4 class="float-start">Leaderboard</h4>
     <div class="float-end">
-      <div class="input-group float-end">
+      <div class="input-group">
         {#if inGame}
           <button class="btn btn-sm btn-{canReset ? 'warning' : 'outline-secondary'}" onclick={onReset}>Reset My Score</button>
         {/if}

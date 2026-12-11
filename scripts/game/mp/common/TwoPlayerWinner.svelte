@@ -2,7 +2,7 @@
 import type { TwoPlayerTurnHistory } from './game/TwoPlayerTurnGame.svelte'
 
 interface Props {
-  results: ArrayLike<TwoPlayerTurnHistory>
+  game: TwoPlayerTurnHistory
   p0Win?: string
   p1Win?: string
   draw?: string
@@ -11,7 +11,7 @@ interface Props {
 }
 
 let {
-  results,
+  game,
   p0Win = 'X wins',
   p1Win = 'O wins',
   draw = 'draw',
@@ -24,18 +24,8 @@ function winClass (winner: number): string {
 }
 </script>
 
-<ul class="list-group list-group-flush overflow-auto" style="max-height: 15rem">
-{#each results as result}
-  <li class="list-group-item">
-    <span class="badge text-bg{result.meIndex == 0 ? '' : '-outline'}-{winClass(result.winner)}">{result.p0Name}</span>
-    vs
-    <span class="badge text-bg{result.meIndex == 1 ? '' : '-outline'}-{winClass(1 - result.winner)}">{result.p1Name}</span>:
-    {!result.winner ? p0Win : result.winner === 1 ? p1Win : draw} {result.earlyEnd ? result.winner < 2 ? winEarly : drawEarly : ''}
-    on ply {result.ply}
-  </li>
-{:else}
-  <li class="list-group-item">
-    No past games!
-  </li>
-{/each}
-</ul>
+<span class="badge text-bg{game.meIndex == 0 ? '' : '-outline'}-{winClass(game.winner)}">{game.p0Name}</span>
+vs
+<span class="badge text-bg{game.meIndex == 1 ? '' : '-outline'}-{winClass(1 - game.winner)}">{game.p1Name}</span>:
+{!game.winner ? p0Win : game.winner === 1 ? p1Win : draw} {game.earlyEnd ? game.winner < 2 ? winEarly : drawEarly : ''}
+on ply {game.ply}

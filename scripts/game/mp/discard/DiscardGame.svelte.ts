@@ -262,7 +262,7 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
     p.discardSum = sum(p.discarded)
   }
 
-  protected processRoundStartInfo (m: ByteReader): void {
+  protected processRoundStartInfo (): void {
     // infer deck size by dealing 1 card per player, then first player card
     // special case: CARD_COUNT players => 0 turns => start at -1 and increment in END_ROUND
     this.deckSize = this.mode.optDecks * CARDS_PER_DECK - this.playerInfo.length - 1

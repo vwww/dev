@@ -24,7 +24,6 @@ const gameState = new PresidentGame(chatState)
 const {
   room: inGame,
   canReset,
-  pastGames,
   leaderboard,
   localClient,
   roundState,
@@ -70,10 +69,8 @@ let roomList: PIORoomList
 <div class="row">
   <div class="col-12 col-xl-8">
     <GameHistoryCard
-      canClear={pastGames.length}
-      onClear={() => gameState.clearHistory()}>
-      <PresidentHistory results={pastGames} />
-    </GameHistoryCard>
+      entryType={PresidentHistory}
+      {gameState} />
 
     <Leaderboard {leaderboard} {localClient}
       {inGame}

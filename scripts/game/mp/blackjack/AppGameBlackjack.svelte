@@ -22,7 +22,6 @@ const gameState = new BlackjackGame(chatState)
 const {
   room: inGame,
   canReset,
-  pastGames,
   leaderboard,
   localClient,
   roundState,
@@ -68,18 +67,8 @@ let roomList: PIORoomList
 <div class="row">
   <div class="col-12 col-lg-8">
     <GameHistoryCard
-      canClear={pastGames.length}
-      onClear={() => gameState.clearHistory()}>
-      <ul class="list-group list-group-flush overflow-auto" style="max-height: 15rem">
-        {#each pastGames as result}
-          <li class="list-group-item">
-            <BlackjackHistory {result} />
-          </li>
-        {:else}
-          <li class="list-group-item">No past games!</li>
-        {/each}
-      </ul>
-    </GameHistoryCard>
+      {gameState}
+      entryType={BlackjackHistory} />
 
     <Leaderboard {leaderboard} {localClient}
       {inGame}

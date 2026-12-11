@@ -29,6 +29,7 @@ function formatScoreDeltaWithFinal (scoreDelta: number, scoreFinal: number): str
 }
 
 const {
+  localClient,
   roundState,
   playerInfo,
   turnIndex,
@@ -53,8 +54,10 @@ const {
       Intermission:
     {:else if canMove}
       Make a move:
-    {:else}
+    {:else if localClient.inRound}
       Waiting for others to move&hellip;
+    {:else}
+      Spectating:
     {/if}
     <ProgressBar
       startTime={gameState.roundTimerStart}

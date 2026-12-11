@@ -294,7 +294,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     p.score = Number(m.getUint64())
   }
 
-  protected processRoundStartInfo (m: ByteReader): void {
+  protected processRoundStartInfo (): void {
     this.handNum = 0
     this.moveHistory = []
     this.localPlayer = this.localClient.active ? this.playerInfo.find((p) => p.owner === this.localClient.cn) : undefined

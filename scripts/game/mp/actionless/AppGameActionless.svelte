@@ -22,7 +22,6 @@ const gameState = new ActionlessGame(chatState)
 const {
   room: inGame,
   canReset,
-  pastGames,
   leaderboard,
   localClient,
   roundState,
@@ -58,10 +57,8 @@ let roomList: PIORoomList
 <div class="row">
   <div class="col-12 col-lg-8">
     <GameHistoryCard
-      canClear={pastGames.length}
-      onClear={() => gameState.clearHistory()}>
-      <ActionlessHistory results={pastGames} />
-    </GameHistoryCard>
+      entryType={ActionlessHistory}
+      {gameState} />
 
     <Leaderboard {leaderboard} {localClient}
       {inGame}

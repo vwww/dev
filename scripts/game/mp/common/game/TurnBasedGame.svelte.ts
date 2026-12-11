@@ -39,8 +39,8 @@ export abstract class TurnBasedGame<C extends TurnBasedClient, H> extends Common
 
   addHistory (history: H): void {
     if (this.pastGames.length >= MAX_HISTORY_LEN)
-      this.pastGames.pop()
-    this.pastGames.unshift(history)
+      this.pastGames.unshift()
+    this.pastGames.push(history)
   }
 
   clearHistory (): void {
