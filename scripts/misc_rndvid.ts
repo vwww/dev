@@ -23,6 +23,7 @@ void mainImage(out vec4 rgba, in vec2 xy) {
 
 const SHADER2 = `
 // unknown source, but works on shadertoy.com
+// uvec2 requires webgl2
 
 float rand_float(inout uvec2 rvec) {
   rvec.x = 36969u * (rvec.x & 65535u) + (rvec.x >> 16u);
