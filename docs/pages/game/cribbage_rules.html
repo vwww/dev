@@ -1,7 +1,7 @@
 ---
 title: Rules for Cribbage
 date: "2025-12-27 14:00:00 -0700"
-mdate: 2026-01-10 14:00:00 -0700
+mdate: 2026-12-11 14:00:00 -0600
 ---
 {% import 'game.html' as game %}
 {{ game.tab(page_url, 'cribbage') }}
@@ -65,6 +65,11 @@ mdate: 2026-01-10 14:00:00 -0700
 
 <h2>Turn Time / s <small>(default: 30, min: 5, max: 120)</small></h2>
 <p>An arbitrary move will be made after the turn timer expires.</p>
+
+<h2>Bot Fill <small>(default: 2, min: 1, max: 4)</small></h2>
+<p>Bots fill to reach this minimum player count. (1 disables bots.)</p>
+
+<p>Bots currently move randomly and might be improved in the future.</p>
 
 <h2>Score Target <small>(default: 121, min: 1, max: 1000)</small></h2>
 <p>The game immediately ends when a player has at least this score. 61 and 121 are commonly used values.</p>

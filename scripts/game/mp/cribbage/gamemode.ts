@@ -2,6 +2,7 @@ import { getDefaultOptions, type GamemodeFromOptions } from '@gmc/RoomOption'
 
 export const roomCreateOptions = [
   ['optTurnTime', 'i', 30000, 'Turn Time / ms', 'duration of each turn, in milliseconds', 5000, 120000],
+  ['optBots', 'i', 2, 'Bot Fill', '1 = no bots', 1, 4],
   ['optScoreTarget', 'i', 121, 'Score Target', 'game ends when this score is reached', 1, 1000],
   ['optSkipEmpty', 'b', true, 'Skip Empty', 'automatically pass (no cards)'],
   ['optSkipPass', 'b', true, 'Skip Pass', 'automatically pass (with cards but cannot play any)'],
@@ -24,4 +25,5 @@ export function getGameModeString (mode: CribbageMode): string {
     + `, ${mode.optSkipOnlyMove ? 'skip' : 'manual'} only move`
     + `, ${mode.optPre ? 'with' : 'no'} pre`
     + `, ${mode.optPost ? 'with' : 'no'} post`
+    + `, ${mode.optBots < 2 ? 'no' : mode.optBots} bot fill`
 }

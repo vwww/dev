@@ -1,7 +1,7 @@
 ---
 title: Rules for Morra
 date: "2020-01-12 14:48:17 -0700"
-mdate: 2020-09-22 19:48:25 -0600
+mdate: 2026-12-11 14:00:00 -0600
 ---
 {% import 'game.html' as game %}
 {{ game.tab(page_url, 'morra') }}
@@ -16,6 +16,11 @@ mdate: 2020-09-22 19:48:25 -0600
 <p>Each round is 3 seconds long.</p>
 
 <h1>Options</h1>
+
+<h2>Bot Fill <small>(default: 8, min: 0, max: 125)</small></h2>
+<p>Bots fill to reach this minimum player count.</p>
+
+<p>Bots currently move randomly and might be improved in the future.</p>
 
 <h2>Inverted <small>(switch winning and losing, default: off)</small></h2>
 <p>Winners and losers are swapped.</p>

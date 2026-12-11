@@ -3,7 +3,7 @@ import { getDefaultOptions, type GamemodeFromOptions } from '@gmc/RoomOption'
 export const DIMENSION_SCALE = 1_000_000
 
 export const roomCreateOptions = [
-  ['optBotBalance', 'i', 16, 'Bot Balance', 'balance total players to this number', 0, 64],
+  ['optBots', 'i', 16, 'Bot Fill', 'bots fill to reach player count', 0, 64],
   ['optSkill', 'i', 80, 'Skill / %', 'allocation of luck and skill', 0, 100],
   ['optBotWin', 'i', 90, 'Bot Win Rate / %', 'portion of auto-win against bots', 0, 100],
   ['optTransfer', 'i', 75, 'Mass Transfer / %', "portion of loser's mass transferred to winner", 0, 100],
@@ -23,5 +23,5 @@ export function getGameModeString (mode: DuelMode): string {
     + `, ${mode.optOverlap}% overlap`
     + `, ${mode.optTransfer}% transfer`
     + `, ${mode.optDimension / DIMENSION_SCALE}D`
-    + `, ${mode.optBotBalance} botbalance`
+    + `, ${mode.optBots} bot fill`
 }

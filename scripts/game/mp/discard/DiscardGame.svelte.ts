@@ -245,7 +245,9 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
 
   protected processWelcomeMode (m: ByteReader): void {
     this.mode.optTurnTime = m.getInt()
-    this.mode.optDecks = clamp(m.getInt(), 1, MAX_DECKS)
+    const flags = m.get()
+    this.mode.optBots = ((flags >> 2) & 3) + 1
+    this.mode.optDecks = clamp(flags & 3, 1, MAX_DECKS)
   }
 
   protected processPlayerInfo (m: ByteReader, p: DiscardPlayerInfo): void {

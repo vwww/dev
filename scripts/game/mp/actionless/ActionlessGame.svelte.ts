@@ -104,6 +104,7 @@ export class ActionlessGame extends OneTurnGame<ActionlessClient, ActionlessGame
   }
 
   protected processWelcomeMode (m: ByteReader): void {
+    this.mode.optBots = m.get()
     const flags = m.getInt()
     this.mode.optIndependent = !!(flags & 1)
     this.mode.optTeams = flags >> 1

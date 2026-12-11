@@ -10,7 +10,7 @@ const optTieVoteLabels = [
 
 export const roomCreateOptions = [
   ['optTurnTime', 'i', 30000, 'Turn Time / ms', 'duration of each turn, in milliseconds', 5000, 300000],
-  ['optBotFill', 'i', 5, 'Bot Fill', '4 = no bots', 4, 10],
+  ['optBots', 'i', 5, 'Bot Fill', '4 = no bots', 4, 10],
   ['optSpecialSkip', 'b', false, 'Special Election Skip', 'skip over Presidential Candidates without returning'],
   ['optTrackerPersist', 'b', false, 'Election Tracker Persist', '(favors Fascist)'],
   ['optReveal', 'b', false, 'Reveal Executed Player Role', '(favors Liberal)'],
@@ -36,7 +36,7 @@ export function defaultMode (): SecretHitlerMode {
 
 export function getGameModeString (mode: SecretHitlerMode): string {
   return `${mode.optTurnTime / 1000}s turn`
-    + `, ${mode.optBotFill < 5 ? 'no bots' : `bots fill to ${mode.optBotFill}`}`
+    + `, ${mode.optBots < 5 ? 'no' : mode.optBots} bot fill`
     + `, ${mode.optSpecialSkip ? '' : 'no'} skip`
     + `, ${mode.optTrackerPersist ? '' : 'no'} persist`
     + `, ${mode.optReveal ? '' : 'no'} reveal`

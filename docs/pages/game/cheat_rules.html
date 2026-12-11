@@ -1,7 +1,7 @@
 ---
 title: Rules for Cheat
 date: "2020-01-12 11:48:28 -0700"
-mdate: 2025-08-30 11:30:00 -0600
+mdate: 2026-12-11 14:00:00 -0600
 ---
 {% import 'game.html' as game %}
 {{ game.tab(page_url, 'cheat') }}
@@ -47,6 +47,11 @@ mdate: 2025-08-30 11:30:00 -0600
 
 <h2>Call Time / s <small>(default: 3, min: 2, max: 10)</small></h2>
 <p>Turns use this time as the minimum time whenever there is a previous move, allowing players to call cheat. This cannot exceed the Turn Time.</p>
+
+<h2>Bot Fill <small>(default: 2, min: 1, max: 125)</small></h2>
+<p>Bots fill to reach this minimum player count. (1 disables bots.)</p>
+
+<p>Bots currently move randomly and might be improved in the future.</p>
 
 <h2>Decks <small>(default: 1, min: 1, max: 2<sup>51</sup>)</small></h2>
 <p>Number of decks to use.</p>

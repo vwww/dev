@@ -149,7 +149,7 @@ export class DuelGame extends RealTimeGame<DuelClient> {
   }
 
   protected processWelcomeMode (m: ByteReader): void {
-    this.mode.optBotBalance = Math.min(Number(m.getUint64()), 64)
+    this.mode.optBots = Math.min(Number(m.getUint64()), 64)
     this.mode.optSkill = Math.min(m.get(), 100)
     this.mode.optBotWin = Math.min(m.get(), 100)
     this.mode.optTransfer = Math.min(m.get(), 100)

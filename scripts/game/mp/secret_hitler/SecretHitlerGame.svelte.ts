@@ -361,7 +361,7 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
     const flags7 = m.get()
 
     this.mode.optTurnTime = flags0
-    this.mode.optBotFill = Math.min(flags1 & 7, 6) + 4
+    this.mode.optBots = Math.min(flags1 & 7, 6) + 4
     this.mode.optTie = Math.min((flags1 >> 3) & 7, SecretHitlerModeTie.NUM)
     this.mode.optHitlerKnow = Math.min(flags2 & 7, 6) + 4
     this.mode.optLiberalDeck = flags5 + 1

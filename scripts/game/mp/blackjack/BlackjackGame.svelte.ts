@@ -314,6 +314,7 @@ export class BlackjackGame extends RoundRobinGame<BlackjackClient, BlackjackPlay
 
   protected processWelcomeMode (m: ByteReader): void {
     this.mode.optTurnTime = m.getInt()
+    this.mode.optBots = Math.max(m.get(), 1)
     this.mode.optDecks = clamp(m.getUint64(), 0n, MAX_DECKS)
     const modeFlags0 = m.get()
     this.mode.optSpeed = !!(modeFlags0 & (1 << 0))

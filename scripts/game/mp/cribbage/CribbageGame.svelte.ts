@@ -271,8 +271,9 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
   }
 
   protected processWelcomeMode (m: ByteReader): void {
-    const flags = Number(m.getUint64())
-    this.mode.optTurnTime = flags >> 5
+    this.mode.optTurnTime = Number(m.getUint64())
+    const flags = m.get()
+    this.mode.optBots = ((flags >> 5) & 3) + 1
     this.mode.optScoreTarget = clamp(Number(m.getUint64()) + 1, 1, 1000)
     this.mode.optSkipEmpty = !!(flags & (1 << 0))
     this.mode.optSkipPass = !!(flags & (1 << 1))

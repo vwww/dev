@@ -335,6 +335,7 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
 
   protected processWelcomeMode (m: ByteReader): void {
     this.mode.optTurnTime = m.getInt()
+    this.mode.optBots = Math.max(m.get(), 1)
     this.mode.optDecks = clamp(m.getUint64(), 1n, MAX_DECKS)
     const modeFlags0 = m.get()
     const modeFlags1 = m.get()

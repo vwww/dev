@@ -115,10 +115,11 @@ export class UT3Game extends TwoPlayerTurnGame {
   protected processWelcomeMode (m: ByteReader): void {
     this.mode.optTurnTime = m.getInt()
     const modeFlags = m.get()
-    this.mode.optInverted = !!(modeFlags & (1 << 0))
-    this.mode.optChecked = !!(modeFlags & (1 << 1))
-    this.mode.optQuick = !!(modeFlags & (1 << 2))
-    this.mode.optAnyBoard = !!(modeFlags & (1 << 3))
+    this.mode.optBot = !!(modeFlags & (1 << 0))
+    this.mode.optInverted = !!(modeFlags & (1 << 1))
+    this.mode.optChecked = !!(modeFlags & (1 << 2))
+    this.mode.optQuick = !!(modeFlags & (1 << 3))
+    this.mode.optAnyBoard = !!(modeFlags & (1 << 4))
   }
 
   protected processMoveConfirm (m: ByteReader): void {

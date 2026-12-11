@@ -146,6 +146,7 @@ export class MorraGame extends OneTurnGame<MorraClient, MorraGameHistory> {
   }
 
   protected processWelcomeMode (m: ByteReader): void {
+    this.mode.optBots = m.get()
     const modeFlags = m.get()
     this.mode.optInverted = !!(modeFlags & (1 << 0))
     this.mode.optAddRandom = !!(modeFlags & (1 << 1))

@@ -2,6 +2,7 @@ import { getDefaultOptions, type GamemodeFromOptions } from '@gmc/RoomOption'
 
 export const roomCreateOptions = [
   ['optTurnTime', 'i', 20000, 'Turn Time / ms', 'duration of each turn, in milliseconds', 5000, 60000],
+  ['optBots', 'i', 1, 'Bot Fill', 'bots fill to reach player count', 0, 125],
   ['optSpeed', 'b', true, 'Speed', 'all players move at once'],
   ['optInverted', 'b', false, 'Inverted', 'negate balance changes'],
   ['optDecks', 'I', 1, 'Decks', 'number of decks, 0 is treated as infinity (increases house edge)', 0, 2251799813685248],
@@ -57,6 +58,8 @@ export function getGameModeString (mode: BlackjackMode): string {
       (mode.optSplitAceAdd ? 'A' : '') +
       '/' +
       (mode.optInsurePartial ? 'P' : 'p') +
-      (mode.optInsureLate ? 'L' : '')
+      (mode.optInsureLate ? 'L' : '') +
+      '/' +
+      mode.optBots
     )
 }

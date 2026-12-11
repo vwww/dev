@@ -2,6 +2,7 @@ import { getDefaultOptions, type GamemodeFromOptions } from '@gmc/RoomOption'
 
 export const roomCreateOptions = [
   ['optTurnTime', 'i', 20000, 'Turn Time / ms', 'duration of each turn, in milliseconds', 5000, 60000],
+  ['optBots', 'i', 2, 'Bot Fill', '1 = no bots', 1, 125],
   ['optDecks', 'I', 1, 'Decks', 'number of decks', 1, 2251799813685248],
   ['optJokers', 'i', 2, 'Jokers', 'number of jokers per deck', 0, 2],
   ['optKeepJokers', 'b', false, 'Keep Jokers', 'Scum and HS keep jokers during card transfer'],
@@ -52,6 +53,7 @@ export function getGameModeString (mode: PresidentMode): string {
     (mode.opt8 ? 'B' : 'b') +
     (mode.optPenalizeFinal2 ? 'P' : 'p') +
     (mode.optPenalizeFinalJoker ? 'P' : 'p') +
-    mode.optFirstTrick
+    mode.optFirstTrick + '/' +
+    (mode.optBots < 2 ? 'no' : mode.optBots)
   )
 }
