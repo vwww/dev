@@ -150,7 +150,7 @@ export class MorraGame extends OneTurnGame<MorraClient, MorraGameHistory> {
     const modeFlags = m.get()
     this.mode.optInverted = !!(modeFlags & (1 << 0))
     this.mode.optAddRandom = !!(modeFlags & (1 << 1))
-    this.mode.optTeams = m.getInt()
+    this.mode.optTeams = modeFlags >> 2
   }
 
   protected override processRoundStart (m: ByteReader): void {
