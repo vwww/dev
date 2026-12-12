@@ -6,6 +6,7 @@ import { RoundRobinClient, RoundRobinGame, RRTurnDiscInfo, RRTurnPlayerInfo } fr
 import type { BaseGameRoom } from '@gmc/remote/BaseGameRoom'
 
 import { defaultMode, type BlackjackMode } from './gamemode'
+import { formatClientName } from '../common/game/common'
 
 const enum S2C {
   WELCOME,
@@ -374,7 +375,7 @@ export class BlackjackGame extends RoundRobinGame<BlackjackClient, BlackjackPlay
 
     this.localPlayer = undefined
     this.playerInfo.forEach((p) => {
-      const bet = Math.max(2, Math.min(Number(MAX_BALANCE - BigInt(this.clients[p.owner].balance)), 100))
+      const bet = p.owner < 0 ? 100 : Math.max(2, Math.min(Number(MAX_BALANCE - BigInt(this.clients[p.owner].balance)), 100))
       p.hands = []
       p.handIndex = 0
       p.bet = bet
@@ -652,24 +653,28 @@ export class BlackjackGame extends RoundRobinGame<BlackjackClient, BlackjackPlay
 
       for (const [_hand, _bet, _outcome, delta] of hands) {
         scoreChange += BigInt(delta)
-        c[delta > 0 ? 'addWin' : delta ? 'addLoss' : 'addTie']()
+        c?.[delta > 0 ? 'addWin' : delta ? 'addLoss' : 'addTie']()
       }
 
       if (this.mode.optInverted) {
         scoreChange = -scoreChange
       }
 
-      c.balance = Number(clamp(BigInt(c.balance) + scoreChange, MIN_BALANCE, MAX_BALANCE))
+      let score = Number(scoreChange)
+      if (c) {
+        c.balance = Number(clamp(BigInt(c.balance) + scoreChange, MIN_BALANCE, MAX_BALANCE))
+        score = c.balance
+      }
 
       history.players.push({
-        name: c.formatName(),
+        name: formatClientName(c, p.owner),
         isMe: c === this.localClient,
 
         hands,
         insurance: p.insurance,
         insuranceDelta,
 
-        score: c.balance,
+        score,
         scoreChange,
       })
     }
