@@ -853,14 +853,16 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
     this.addHistory(history)
   }
 
-  protected eliminatePlayer (m: ByteReader, d: SecretHitlerDiscInfo, pn: number, p: SecretHitlerPlayerInfo, c: SecretHitlerClient, early: boolean): boolean {
+  protected eliminatePlayer (m: ByteReader, d: SecretHitlerDiscInfo, pn: number, p: SecretHitlerPlayerInfo, c?: SecretHitlerClient): boolean {
     d.role = p.role
     d.duration = m.getUint64()
 
     const noPenalty = this.playerInfo.every((pl) => pl.owner < 0 || pl === p)
     if (!noPenalty) {
-      c.addLoss()
-      this.updatePlayers()
+      if (c) {
+        c.addLoss()
+        this.updatePlayers()
+      }
       d.penalize = true
     }
     if (!p.dead) {
@@ -870,8 +872,8 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
 
     this.moveHistory.push({
       type: 'leave',
-      playerName: c.formatName(),
-      playerIsMe: c === this.localClient,
+      playerName: d.ownerName,
+      playerIsMe: d.isMe,
     })
 
     let nextPlayerNum = this.nextAlive(pn)

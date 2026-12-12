@@ -164,7 +164,7 @@ export type CheatMoveInfo =
   | {
     type: 'leave'
     playerName: string
-    playerIsMe: boolean
+    playerIsMe?: boolean
     handSize: bigint
   }
 
@@ -581,21 +581,23 @@ export class CheatGame extends RoundRobinGame<CheatClient, CheatPlayerInfo, Chea
     // handle last player
     const [p] = this.playerInfo
     const c = this.clients[p.owner]
-    const rank = this.discIndex + 1
-    const totalPlayers = 1 + this.playerDiscInfo.length
-    c.updateScore(rank, totalPlayers)
     history.players.splice(this.discIndex, 0, {
-      name: c.formatName(),
+      name: formatClientName(c, p.owner),
       isMe: c === this.localClient,
       trickNum: this.trickNum,
       duration,
     })
 
-    this.updatePlayers()
+    if (c) {
+      const rank = this.discIndex + 1
+      const totalPlayers = 1 + this.playerDiscInfo.length
+      c.updateScore(rank, totalPlayers)
+      this.updatePlayers()
+    }
     this.addHistory(history)
   }
 
-  protected eliminatePlayer (m: ByteReader, d: CheatDiscInfo, pn: number, p: CheatPlayerInfo, c: CheatClient, early: boolean): boolean {
+  protected eliminatePlayer (m: ByteReader, d: CheatDiscInfo, pn: number, p: CheatPlayerInfo, c?: CheatClient, early?: boolean): boolean {
     d.duration = m.getUint64()
     d.trickNum = this.trickNum
 
@@ -615,8 +617,8 @@ export class CheatGame extends RoundRobinGame<CheatClient, CheatPlayerInfo, Chea
 
       this.moveHistory.push({
         type: 'leave',
-        playerName: c.formatName(),
-        playerIsMe: c === this.localClient,
+        playerName: d.ownerName,
+        playerIsMe: d.isMe,
         handSize: d.handSize,
       })
 
@@ -625,7 +627,10 @@ export class CheatGame extends RoundRobinGame<CheatClient, CheatPlayerInfo, Chea
 
     const totalPlayers = this.playerInfo.length + this.playerDiscInfo.length
     const rank = this.discIndex + (early ? this.playerInfo.length : 1)
-    c.updateScore(rank, totalPlayers)
+    if (c) {
+      c?.updateScore(rank, totalPlayers)
+      this.updatePlayers()
+    }
 
     const lastIndex = this.playerInfo.length - 1
     // fix turnIndex

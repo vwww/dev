@@ -35,7 +35,7 @@ let compact = $state(true)
           and <span class="badge text-bg-light">{ranks[m.card1]}</span>
         {/if}
         {m.type == 'give' ? 'from' : 'to'}
-        <span class="badge text-bg-outline-secondary">{m.playerName}</span>)
+        <span class="badge text-bg-outline-secondary">{m.playerName}</span>).
       {:else if m.type == 'tEnd'}
         [{m.trick}:{m.turn} end{m.move ? ' by pass' : ''}]
       {:else}

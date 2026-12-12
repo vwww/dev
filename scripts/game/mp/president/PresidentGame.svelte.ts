@@ -181,7 +181,7 @@ export type PresidentMoveInfo =
   | {
     type: 'leave'
     playerName: string
-    playerIsMe: boolean
+    playerIsMe?: boolean
     cards: CardCountTotal
   }
 
@@ -714,9 +714,9 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
     const c = this.clients[p.owner]
     const rank = this.discIndex + 1
     const totalPlayers = 1 + this.playerDiscInfo.length
-    c.updateScore(rank, totalPlayers)
+    c?.updateScore(rank, totalPlayers)
     history.players.splice(this.discIndex, 0, {
-      name: c.formatName(),
+      name: formatClientName(c, p.owner),
       isMe: c === this.localClient,
       trickNum: this.trickNum,
       trickTurn: this.trickTurn,
@@ -729,7 +729,7 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
     this.addHistory(history)
   }
 
-  protected eliminatePlayer (m: ByteReader, d: PresidentDiscInfo, pn: number, p: PresidentPlayerInfo, c: PresidentClient, early: boolean): boolean {
+  protected eliminatePlayer (m: ByteReader, d: PresidentDiscInfo, pn: number, p: PresidentPlayerInfo, c?: PresidentClient, early?: boolean): boolean {
     d.trickNum = this.trickNum
     d.trickTurn = this.trickTurn
     d.duration = m.getUint64()
@@ -771,14 +771,17 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
 
     this.moveHistory.push({
       type: 'leave',
-      playerName: c.formatName(),
-      playerIsMe: c === this.localClient,
+      playerName: d.ownerName,
+      playerIsMe: d.isMe,
       cards: d.hand,
     })
 
     const totalPlayers = this.playerInfo.length + this.playerDiscInfo.length
     const rank = this.discIndex + (early || this.penalty ? this.playerInfo.length : 1)
-    c.updateScore(rank, totalPlayers)
+    if (c) {
+      c.updateScore(rank, totalPlayers)
+      this.updatePlayers()
+    }
 
     d.newRole = rank2role(rank, totalPlayers)
 
@@ -841,9 +844,9 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
 
     this.moveHistory.push({
       type: 'give_public',
-      playerName: player.formatName(),
+      playerName: formatClientName(player, src.owner),
       playerIsMe: player === this.localClient,
-      targetName: target.formatName(),
+      targetName: formatClientName(target, dst.owner),
       targetIsMe: target === this.localClient,
       cardCount,
     })
@@ -853,8 +856,6 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
     const pn = m.getCN()
     const p = this.playerInfo[pn]
     const pl = this.clients[p.owner]
-    const playerName = pl.formatName()
-    const playerIsMe = pl === this.localClient
 
     const card0 = m.getInt()
     this.updateDiscardCount(p, card0)
@@ -867,8 +868,8 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
 
     this.moveHistory.push({
       type: 'discard',
-      playerName,
-      playerIsMe,
+      playerName: formatClientName(pl, p.owner),
+      playerIsMe: pl === this.localClient,
       card0,
       card1,
     })
@@ -884,7 +885,6 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
 
   private processPrivateInfoGive (m: ByteReader): void {
     const p = this.playerInfo[this.givePlayerIndex]
-    const playerName = this.clients[p.owner].formatName()
 
     const otherGive = (p.role > 0) === this.giveDown
     const type = otherGive ? 'give' : 'take'
@@ -903,7 +903,12 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
       this.cardCountMine[CardRank.NUM] += cardDelta
     }
 
-    this.moveHistory.push({ type, playerName, card0, card1 })
+    this.moveHistory.push({
+      type,
+      playerName: formatClientName(this.clients[p.owner], p.owner),
+      card0,
+      card1,
+    })
     this.giveDown = true
   }
 

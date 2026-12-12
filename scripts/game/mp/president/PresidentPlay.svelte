@@ -1,5 +1,5 @@
 <script lang="ts">
-import { formatDuration } from '@gmc/game/common'
+import { formatClientName, formatDuration } from '@gmc/game/common'
 import CardCountBars from '@gmc/CardCountBars.svelte'
 import CardCountInline from '@gmc/CardCountInline.svelte'
 import CardCountTable from '@gmc/CardCountTable.svelte'
@@ -40,7 +40,7 @@ let showHandBars = $state(false)
 
 function* playedCardGen (): Generator<[string, bigint[]]> {
   for (const p of playerInfo) {
-    yield [gameState.clients[p.owner].formatName(), p.discarded]
+    yield [formatClientName(gameState.clients[p.owner], p.owner), p.discarded]
   }
   for (const d of playerDiscInfo) {
     if (d.discarded[CardRank.NUM]) {

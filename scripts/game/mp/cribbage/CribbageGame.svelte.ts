@@ -136,7 +136,7 @@ export type CribbageMoveInfo =
 
 interface CribbageMoveInfoPlayer {
   playerName: string
-  playerIsMe: boolean
+  playerIsMe?: boolean
 }
 
 interface CribbageMoveInfoScore extends CribbageMoveInfoPlayer {
@@ -472,7 +472,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     this.moveHistory.push({
       type: 'start',
-      playerName: c.formatName(),
+      playerName: formatClientName(c, p.owner),
       playerIsMe: c === this.localClient,
       starter: this.starter,
       bonus,
@@ -521,7 +521,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     this.moveHistory.push({
       type: 'play',
       card,
-      playerName: c.formatName(),
+      playerName: formatClientName(c, p.owner),
       playerIsMe,
       score,
       scoreDelta,
@@ -698,7 +698,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     this.moveHistory.push({
       type: 'final',
-      playerName: c.formatName(),
+      playerName: formatClientName(c, p.owner),
       playerIsMe: c === this.localClient,
       score,
       scoreDelta,
@@ -728,7 +728,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     this.moveHistory.push({
       type: p.handSize ? 'pass' : 'out',
-      playerName: c.formatName(),
+      playerName: formatClientName(c, p.owner),
       playerIsMe: c === this.localClient,
     })
   }
@@ -782,7 +782,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     const score = p.score += scoreDelta
     this.moveHistory.push({
       type: 'show',
-      playerName: c.formatName(),
+      playerName: formatClientName(c, p.owner),
       playerIsMe: c === this.localClient,
       cards,
       isCrib,
@@ -958,7 +958,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
         rank,
       })
 
-      c.updateScore(rank, totalPlayers)
+      c?.updateScore(rank, totalPlayers)
     }
 
     for (const d of this.playerDiscInfo) {
@@ -979,18 +979,20 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     this.playerInfo.forEach((p) => p.passed = false)
   }
 
-  protected eliminatePlayer (m: ByteReader, d: CribbageDiscInfo, pn: number, p: CribbagePlayerInfo, c: CribbageClient, early: boolean): boolean {
+  protected eliminatePlayer (m: ByteReader, d: CribbageDiscInfo, pn: number, p: CribbagePlayerInfo, c?: CribbageClient): boolean {
     d.score = p.score
 
     const rank = this.playerInfo.length
     const totalPlayers = rank + this.playerDiscInfo.length
-    c.updateScore(rank, totalPlayers)
-    this.updatePlayers()
+    if (c) {
+      c.updateScore(rank, totalPlayers)
+      this.updatePlayers()
+    }
 
     this.moveHistory.push({
       type: 'leave',
-      playerName: c.formatName(),
-      playerIsMe: c === this.localClient,
+      playerName: d.ownerName,
+      playerIsMe: d.isMe,
     })
 
     this.endHand()

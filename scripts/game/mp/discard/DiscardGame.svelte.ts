@@ -172,7 +172,7 @@ interface DiscardMoveInfoTrade {
 interface DiscardMoveInfoLeave {
   type: 'leave'
   playerName: string
-  playerIsMe: boolean
+  playerIsMe?: boolean
   hand: number
   alt?: number
 }
@@ -448,14 +448,14 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
         discardSum: p.discardSum,
       })
 
-      c.updateScore(rank, totalPlayers)
+      c?.updateScore(rank, totalPlayers)
     }
     this.updatePlayers()
 
     this.addHistory(gameHistoryEntry)
   }
 
-  protected eliminatePlayer (m: ByteReader, d: DiscardDiscInfo, pn: number, p: DiscardPlayerInfo, c: DiscardClient, early: boolean): boolean {
+  protected eliminatePlayer (m: ByteReader, d: DiscardDiscInfo, pn: number, p: DiscardPlayerInfo, c?: DiscardClient, early?: boolean): boolean {
     let alt: number | undefined
     if (early) {
       const isMove = this.turnIndex === pn
@@ -477,14 +477,16 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
 
     const rank = this.playerInfo.length
     const totalPlayers = rank + this.playerDiscInfo.length
-    c.updateScore(rank, totalPlayers)
-    this.updatePlayers()
+    if (c) {
+      c.updateScore(rank, totalPlayers)
+      this.updatePlayers()
+    }
 
     if (early) {
       this.moveHistory.push({
         type: 'leave',
-        playerName: c.formatName(),
-        playerIsMe: c === this.localClient,
+        playerName: d.ownerName,
+        playerIsMe: d.isMe,
         hand,
         alt,
       })

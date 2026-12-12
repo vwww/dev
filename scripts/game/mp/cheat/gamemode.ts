@@ -3,7 +3,7 @@ import { getDefaultOptions, type GamemodeFromOptions } from '@gmc/RoomOption'
 export const roomCreateOptions = [
   ['optTurnTime', 'i', 20000, 'Turn Time / ms', 'duration of each turn, in milliseconds', 5000, 60000],
   ['optCallTime', 'i', 3000, 'Call Time / ms', 'guaranteed time to call cheat, in milliseconds', 2000, 10000],
-  ['optBots', 'i', 2, 'Bot Fill', '1 = no bots', 1, 125],
+  ['optBots', 'i', 3, 'Bot Fill', '1 = no bots', 1, 125],
   ['optDecks', 'I', 1, 'Decks', 'number of decks', 1, 2251799813685248],
   ['optCheck', 'e', 2, 'Check', 'how to resolve challenges', [
     'arbiter',

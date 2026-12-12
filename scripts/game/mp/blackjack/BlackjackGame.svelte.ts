@@ -693,17 +693,23 @@ export class BlackjackGame extends RoundRobinGame<BlackjackClient, BlackjackPlay
     this.addHistory(this.result = history)
   }
 
-  protected eliminatePlayer (_m: ByteReader, d: BlackjackDiscInfo, pn: number, p: BlackjackPlayerInfo, c: BlackjackClient): boolean {
+  protected eliminatePlayer (_m: ByteReader, d: BlackjackDiscInfo, pn: number, p: BlackjackPlayerInfo, c?: BlackjackClient): boolean {
     d.insurance = p.insurance
     let scoreChange = BigInt(-p.insurance)
     for (const [_hand, _bet, _outcome, delta] of d.hands = resolveHands(p.hands, 21, d.dealerCanBJ = this.dealerCanBJ())) {
       scoreChange += BigInt(delta)
-      c[delta > 0 ? 'addWin' : delta ? 'addLoss' : 'addTie']()
+      c?.[delta > 0 ? 'addWin' : delta ? 'addLoss' : 'addTie']()
     }
     if (this.mode.optInverted) {
       scoreChange = -scoreChange
     }
-    d.score = (c.balance = Number(clamp(BigInt(c.balance) + (d.scoreChange = scoreChange), MIN_BALANCE, MAX_BALANCE)))
+    if (c) {
+      d.score = (c.balance = Number(clamp(BigInt(c.balance) + (d.scoreChange = scoreChange), MIN_BALANCE, MAX_BALANCE)))
+      this.updatePlayers()
+    } else {
+      // treat bots as starting with 0 balance
+      d.score = Number(clamp((d.scoreChange = scoreChange), MIN_BALANCE, MAX_BALANCE))
+    }
 
     if (!this.mode.optSpeed && this.gamePhase === GamePhase.PLAY && pn === this.turnIndex) {
       this.setTimer(this.mode.optTurnTime)
