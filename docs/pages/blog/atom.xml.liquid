@@ -2,6 +2,8 @@
 layout: ~
 permalink: "/{{ page.filePathStem }}"
 # see https://github.com/jekyll/jekyll-feed/blob/master/lib/jekyll-feed/feed.xml
+eleventyImport:
+  collections: [ blog ]
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
@@ -17,7 +19,8 @@ permalink: "/{{ page.filePathStem }}"
 		<uri>{{ blog_data.author.url | xml_escape }}</uri>
 	</author>
 
-	{%- for post in collections.posts limit: 20 %}
+	{%- assign posts = collections.blog | reverse %}
+	{%- for post in posts limit: 20 %}
 	<entry>
 		<title type="html">{{ post.data.title | xml_escape }}</title>
 		<link href="{{ blog_data.url }}{{ post.data.page_url }}"/>

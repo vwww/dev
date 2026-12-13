@@ -3,7 +3,8 @@ title: Blog
 date: "2009-03-01 09:00:00 -0700"
 mdate: 2019-09-30 20:12:00 -0600
 pagination:
-  data: collections.posts
+  data: collections.blog
+  reverse: true
   size: 8
   generatePageOnEmptyData: true
 permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"

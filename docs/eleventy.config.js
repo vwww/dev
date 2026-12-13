@@ -61,7 +61,6 @@ export default function (eleventyConfig) {
 			(postsByYear[post.date.getFullYear()] ??= []).push(post)
 		}
 		return {
-			posts,
 			postsByTag,
 			postTagsByName: Object.keys(postsByTag).sort(),
 			postTagsBySize: Object.entries(tagCount).sort((a, b) => b[1] - a[1]).map((entry) => entry[0]),
@@ -71,7 +70,6 @@ export default function (eleventyConfig) {
 	}
 	let postCollections
 	for (const c of [
-		'posts',
 		'postsByTag',
 		'postTagsByName',
 		'postTagsBySize',
