@@ -191,6 +191,8 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
   deckSize = $state(0)
   cardCountDiscard = $state(newZeroCardCount())
   cardCountRemain = $state(newZeroCardCount())
+  cardCountHand = $state(newZeroCardCount())
+  cardCountOthers = $derived(this.cardCountRemain.map((v, i) => v - this.cardCountHand[i]) as CardCountTotal)
   cardCountTotal = $state(newZeroCardCount())
   moveHistory = $state([] as DiscardMoveInfo[])
 
@@ -269,6 +271,10 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
     // special case: CARD_COUNT players => 0 turns => start at -1 and increment in END_ROUND
     this.deckSize = this.mode.optDecks * CARDS_PER_DECK - this.playerInfo.length - 1
     this.cardCountDiscard = newZeroCardCount()
+    this.cardCountHand = newZeroCardCount()
+    if (this.localClient.active) {
+      this.updateHandCount(this.myHand, 1) // we received the hand info before the round started
+    }
     this.cardCountRemain = newTotalCardCount(this.mode.optDecks)
     this.cardCountTotal = newTotalCardCount(this.mode.optDecks)
 
@@ -286,6 +292,7 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
 
     const totalCard = newTotalCardCount(this.mode.optDecks)
     this.cardCountDiscard = discardCount
+    this.cardCountHand = newZeroCardCount()
     this.cardCountRemain = totalCard.map((v, i) => v - discardCount[i]) as CardCountTotal
     this.cardCountTotal = totalCard
 
@@ -322,8 +329,11 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
       info: 0,
     }
 
-    if (playerIsMe && move === this.myHand) {
-      this.myHand = this.myAltMove
+    if (playerIsMe) {
+      if (move === this.myHand) {
+        this.myHand = this.myAltMove
+      }
+      this.updateHandCount(move, -1)
     }
     if (p.hand === move) {
       // if other players' revealed card is used, it is now unknown
@@ -380,6 +390,9 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
 
           p.discarded.push(discarded)
           p.discardSum += discarded
+          if (playerIsMe) {
+            this.updateHandCount(discarded, -1)
+          }
           this.updateDiscardCount(discarded)
           this.deckSize--
         }
@@ -388,7 +401,7 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
       case 6:
         // trade
         // just swap hand knowledge
-        if (targetInfo && !this.playerIsMe(p) && !this.playerIsMe(targetInfo)) {
+        if (targetInfo && !playerIsMe && !this.playerIsMe(targetInfo)) {
           const tmp = targetInfo.hand
           targetInfo.hand = p.hand
           p.hand = tmp
@@ -465,6 +478,9 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
 
         p.discarded.push(alt)
         p.discardSum += alt
+        if (d.isMe) {
+          this.updateHandCount(alt, -1)
+        }
         this.updateDiscardCount(alt)
         this.deckSize--
       }
@@ -473,6 +489,9 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
     const hand = m.getInt()
     d.discarded = [...p.discarded, hand]
     d.discardSum = p.discardSum + hand
+    if (d.isMe) {
+      this.updateHandCount(hand, -1)
+    }
     this.updateDiscardCount(hand)
 
     const rank = this.playerInfo.length
@@ -502,11 +521,11 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
   }
 
   private processPrivateInfoMyHand (m: ByteReader): void {
-    this.myHand = m.getInt()
+    this.updateHandCount((this.myHand = m.getInt()), 1)
   }
 
   private processPrivateInfoAltMove (m: ByteReader): void {
-    this.myAltMove = m.getInt()
+    this.updateHandCount((this.myAltMove = m.getInt()), 1)
   }
 
   private processPrivateInfoMove (m: ByteReader): void {
@@ -539,6 +558,8 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
           player.hand = oldHand
         }
         this.myHand = hand
+        this.updateHandCount(oldHand, -1)
+        this.updateHandCount(hand, 1)
         break
       }
     }
@@ -552,6 +573,13 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
     (p: DiscardClient) => -p.rankBest,
     (p: DiscardClient) => -p.rankWorst,
   ]
+
+  private updateHandCount (card: number, delta: number): void {
+    card-- // convert to 0-based index
+
+    this.cardCountHand[card] += delta
+    this.cardCountHand[8] += delta
+  }
 
   private updateDiscardCount (card: number): void {
     card-- // convert to 0-based index

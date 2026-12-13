@@ -30,6 +30,8 @@ const {
   deckSize,
   cardCountDiscard,
   cardCountRemain,
+  cardCountHand,
+  cardCountOthers,
   cardCountTotal,
   moveHistory,
   pendingMoveUseHand,
@@ -54,18 +56,6 @@ function getCardDesc (card: number, ll: boolean): string {
     'lose (try not to discard this) (1/deck)',
   ][card - 1]
 }
-
-const cardShortNames = [
-  '',
-  '1 (5/deck)',
-  '2 (2/deck)',
-  '3 (2/deck)',
-  '4 (2/deck)',
-  '5 (2/deck)',
-  '6 (1/deck)',
-  '7 (1/deck)',
-  '8 (1/deck)',
-]
 
 function badMove (a: number, b: number): boolean {
   return a === 8 || b === 7 && (a == 5 || a == 6)
@@ -176,9 +166,10 @@ export function getCardName (card: number, ll: boolean): string | number {
         <div class="d-flex flex-wrap gap-2">
           <button class="btn btn-outline-{guessClass}" class:active={pendingMoveGuess < 2}
             onclick={() => gameState.sendMoveGuess(0)}>auto</button>
-          {#each cardShortNames.slice(2) as m, i}
-            <button class="btn btn-outline-{guessClass}" class:active={pendingMoveGuess === i+2}
-              onclick={() => gameState.sendMoveGuess(i+2)}>{m}</button>
+          {#each [2, 3, 4, 5, 6, 7, 8] as m}
+            {@const left = gameState.cardCountRemain[m - 1]}
+            <button class="btn btn-outline-{guessClass}" class:active={pendingMoveGuess === m}
+              onclick={() => gameState.sendMoveGuess(m)}>{m} ({left} left)</button>
           {/each}
         </div>
       </div>
@@ -234,10 +225,17 @@ export function getCardName (card: number, ll: boolean): string | number {
     {#if showCardCount}
       <CardCountTable
         ranks={['1', '2', '3', '4', '5', '6', '7', '8', 'Total']}
-        counts={[
+        counts={cardCountHand.at(-1)
+        ? [
+          ['Hand', cardCountHand],
+          ['Others', cardCountOthers],
           ['Unplayed', cardCountRemain],
           ['Discarded', cardCountDiscard],
-          ['Total', cardCountTotal]
+          ['Total', cardCountTotal],
+        ] : [
+          ['Unplayed', cardCountRemain],
+          ['Discarded', cardCountDiscard],
+          ['Total', cardCountTotal],
         ]}
       />
     {/if}
