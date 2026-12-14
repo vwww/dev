@@ -20,7 +20,7 @@ export function getGameModeString (mode: RPSMode): string {
     (mode.optInverted ? 'Inverted ' : '') +
     (mode.optCount ? 'Count ' : '') +
     (mode.optClassic ? 'Classic' : 'Regular') +
-    ' (' + (botBalance < 0 ? -botBalance + ' bot balance' : botBalance + ' bot fill') +
+    ' (' + (botBalance < 0 ? -botBalance + ' bot fill' : botBalance + ' bot add') +
     ', ' + mode.optRoundTime + ' ms)'
   )
 }
