@@ -13,11 +13,11 @@ export default function (eleventyConfig) {
 		},
 	})
 
-	eleventyConfig.setServerPassthroughCopyBehavior('passthrough')
+	if (process.env.NODE_ENV !== 'development' || process.env.ELEVENTY_RUN_MODE !== 'build') {
+		eleventyConfig.setServerPassthroughCopyBehavior('passthrough')
 
-	// eleventyConfig.ignores.add('pass')
-
-	eleventyConfig.addPassthroughCopy({ pass: '/' })
+		eleventyConfig.addPassthroughCopy({ pass: '/' })
+	}
 
 	eleventyConfig.addGlobalData('layout', 'pages')
 	eleventyConfig.addGlobalData('permalink', '/{{ page.filePathStem }}.{{ page.outputFileExtension }}')
