@@ -529,12 +529,14 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
           : -1
       : -1
 
-    const voters = this.playerInfo.filter((p) => !p.dead).map((p, i) => ({
-      playerName: this.formatPlayerName(p),
-      playerIsMe: p === this.localPlayer,
-      vote: votes[i],
-      decider: i === deciderIndex,
-    }))
+    const voters = this.playerInfo
+      .map((p, i) => !p.dead && {
+        playerName: this.formatPlayerName(p),
+        playerIsMe: p === this.localPlayer,
+        vote: votes[i],
+        decider: i === deciderIndex,
+      })
+      .filter((v): v is Exclude<typeof v, false> => v !== false)
 
     this.moveHistory.push({
       type: 'elect',
