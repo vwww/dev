@@ -44,7 +44,7 @@ function* playedCardGen (): Generator<[string, bigint[]]> {
   }
   for (const d of playerDiscInfo) {
     if (d.discarded[CardRank.NUM]) {
-      yield [d.ownerName + ' (used)', d.discarded]
+      yield [d.ownerName + (d.hand[CardRank.NUM] ? ' (used)' : ''), d.discarded]
     }
     if (d.hand[CardRank.NUM]) {
       yield [d.ownerName + ' (hand)', d.hand]
