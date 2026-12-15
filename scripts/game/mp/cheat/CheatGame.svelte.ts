@@ -323,7 +323,7 @@ export class CheatGame extends RoundRobinGame<CheatClient, CheatPlayerInfo, Chea
 
   protected processRoundStartInfo (m: ByteReader): void {
     const cards = CARDS_PER_DECK * this.mode.optDecks
-    const playersCount = BigInt(this.roundPlayers.length)
+    const playersCount = BigInt(this.playerInfo.length)
     const cardsPerPlayer = cards / playersCount
     const cardsExtra = cards % playersCount
     this.playerInfo.forEach((p, i) => {

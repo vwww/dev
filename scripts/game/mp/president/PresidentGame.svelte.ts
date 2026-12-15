@@ -379,7 +379,7 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
 
   protected processRoundStartInfo (m: ByteReader): void {
     const cards = BigInt(52 + this.mode.optJokers) * this.mode.optDecks
-    const playersCount = BigInt(this.roundPlayers.length)
+    const playersCount = BigInt(this.playerInfo.length)
     const cardsPerPlayer = cards / playersCount
     const cardsExtra = cards % playersCount
     this.playerInfo.forEach((p, i) => {
