@@ -1,7 +1,7 @@
 ---
 title: Rules for Tic-Tac-Toe
 date: "2020-01-12 15:51:39 -0700"
-mdate: 2026-12-11 16:00:00 -0600
+mdate: 2026-12-16 15:00:00 -0600
 ---
 {% import 'game.html' as game %}
 {{ game.tab(page_url, 't3_multi') }}
@@ -37,7 +37,7 @@ mdate: 2026-12-11 16:00:00 -0600
 <h2>Bot Fill <small>(default: on)</small></h2>
 <p>A bot fills as an opponent if required.</p>
 
-<p>Bots currently move randomly and might be improved in the future.</p>
+<p>The bot moves optimally and never loses.</p>
 
 <h2>Inverted <small>(switch winning and losing, default: off)</small></h2>
 <p>Winners and losers are swapped. Draws and resign/forfeit are unaffected.</p>
@@ -51,9 +51,3 @@ mdate: 2026-12-11 16:00:00 -0600
 
 <h2>Quick <small>(default: off)</small></h2>
 <p>If the game outcome is guaranteed, the game ends immediately. It is not enough for a player to be able to force an outcome; it must be the only possible outcome.</p>
-<p>The game outcome can be guaranteed to be a</p>
-<ul>
-  <li>draw (check up to 6 moves, when up to 3 spaces remain)</li>
-  <li>win for X (check up to 24 moves, when up to 4 spaces remain)</li>
-  <li>win for O (check up to 6 moves, when up to 3 spaces remain)</li>
-</ul>
