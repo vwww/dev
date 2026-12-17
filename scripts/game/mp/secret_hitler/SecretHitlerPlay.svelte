@@ -154,50 +154,63 @@ const gamePhaseNames = [
           {/if}
         {/if}
 
-        {#if canMove}
-          <div class="my-3">
-            {#if gamePhase === GamePhase.LEGISLATIVE_ENACT}
-              <div class="mb-1">
-                Choose the card you intend to enact. The other will be discarded.
-              </div>
-            {/if}
-            <div class="text-center d-inline-flex flex-wrap gap-2">
-              {#if gamePhase === GamePhase.LEGISLATIVE_DISCARD || gamePhase === GamePhase.LEGISLATIVE_ENACT}
-                {#each { length: 3 - gamePhase + GamePhase.LEGISLATIVE_DISCARD }, i}
+        <div class="my-3">
+          {#if canMove && gamePhase === GamePhase.LEGISLATIVE_ENACT}
+            <div class="mb-1">
+              Choose the card you intend to enact. The other will be discarded.
+            </div>
+          {/if}
+          <div class="text-center d-inline-flex flex-wrap gap-2">
+            {#if gamePhase === GamePhase.LEGISLATIVE_DISCARD || gamePhase === GamePhase.LEGISLATIVE_ENACT}
+              {#each { length: 3 - gamePhase + GamePhase.LEGISLATIVE_DISCARD }, i}
+                {#if canMove}
                   {@const card = gameState.cards[i]}
                   {@const active = gameState.pendingMoveAck === i}
                   <button class="btn btn-outline-{card ? 'danger': 'primary'} btn-lg"
                     class:active={active}
                     class:text-decoration-line-through={active && gamePhase === GamePhase.LEGISLATIVE_DISCARD}
                     onclick={() => gameState.sendMoveSet(i)}>{card ? 'Fascist' : 'Liberal'}</button>
-                {/each}
-              {:else if gamePhase !== GamePhase.LEGISLATIVE_VETO}
-                {#each playerInfo as p, i}
-                  {@const canTarget = gameState.canTarget(p, i)}
-                  {#if canTarget || p !== localPlayer}
-                    <button class="btn btn-outline-secondary btn-lg"
-                      class:active={gameState.pendingMoveAck === i}
-                      class:disabled={!canTarget}
-                      class:text-decoration-line-through={!canTarget}
-                      onclick={() => gameState.sendMoveSet(i)}>{gameState.formatPlayerName(p)}</button>
-                  {/if}
-                {/each}
-              {/if}
-            </div>
-            {#if gamePhase == GamePhase.LEGISLATIVE_VETO}
-              <div class="text-center d-inline-flex flex-wrap gap-2">
-                <button class="btn btn{gameState.pendingFlagAck ? '' : '-outline'}-success btn-lg" onclick={() => gameState.sendMoveFlag(true)}>&#9989; Allow</button>
-                <button class="btn btn{gameState.pendingFlagAck ? '-outline' : ''}-danger btn-lg" onclick={() => gameState.sendMoveFlag(false)}>&#10060; Deny</button>
-              </div>
-            {:else if gamePhase === GamePhase.LEGISLATIVE_ENACT && gameState.enactedFascist >= mode.optVetoUnlock}
-              <div class="mt-2">
-                <div class="text-center d-inline-flex flex-wrap gap-2">
-                  <button class="btn btn{gameState.pendingFlagAck ? '' : '-outline'}-success btn-sm" onclick={() => gameState.sendMoveFlag(true)}>&#9989; Request Veto</button>
-                  <button class="btn btn{gameState.pendingFlagAck ? '-outline' : ''}-danger btn-sm" onclick={() => gameState.sendMoveFlag(false)}>&#10060; No Veto</button>
-                </div>
-              </div>
+                {:else}
+                  <button class="btn btn-outline-secondary btn-lg disabled">Hidden</button>
+                {/if}
+              {/each}
+            {:else if gamePhase !== GamePhase.LEGISLATIVE_VETO}
+              {#each playerInfo as p, i}
+                {@const canTarget = gameState.canTarget(p, i)}
+                {#if canTarget || p !== gameState.actor}
+                  <button class="btn btn-outline-secondary btn-lg"
+                    class:active={gameState.pendingMoveAck === i}
+                    class:disabled={!canTarget || !canMove}
+                    class:text-decoration-line-through={!canTarget}
+                    onclick={() => gameState.sendMoveSet(i)}>{gameState.formatPlayerName(p)}</button>
+                {/if}
+              {/each}
             {/if}
           </div>
+          {#if gamePhase == GamePhase.LEGISLATIVE_VETO}
+            <div class="text-center d-inline-flex flex-wrap gap-2">
+              <button class="btn btn{canMove && gameState.pendingFlagAck ? '' : '-outline'}-success btn-lg"
+                class:disabled={!canMove}
+                onclick={() => gameState.sendMoveFlag(true)}>&#9989; Allow</button>
+              <button class="btn btn{!canMove || gameState.pendingFlagAck ? '-outline' : ''}-danger btn-lg"
+                class:disabled={!canMove}
+                onclick={() => gameState.sendMoveFlag(false)}>&#10060; Deny</button>
+            </div>
+          {:else if gamePhase === GamePhase.LEGISLATIVE_ENACT && gameState.enactedFascist >= mode.optVetoUnlock}
+            <div class="mt-2">
+              <div class="text-center d-inline-flex flex-wrap gap-2">
+                <button class="btn btn{canMove && gameState.pendingFlagAck ? '' : '-outline'}-success btn-sm"
+                  class:disabled={!canMove}
+                  onclick={() => gameState.sendMoveFlag(true)}>&#9989; Request Veto</button>
+                <button class="btn btn{!canMove || gameState.pendingFlagAck ? '-outline' : ''}-danger btn-sm"
+                  class:disabled={!canMove}
+                  onclick={() => gameState.sendMoveFlag(false)}>&#10060; No Veto</button>
+              </div>
+            </div>
+          {/if}
+        </div>
+
+        {#if canMove}
           <button class="btn btn-primary d-block w-100 mb-2" onclick={() => gameState.sendMoveEnd()}>End Move</button>
         {/if}
       {/if}

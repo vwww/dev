@@ -297,9 +297,11 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
   pendingMoveAck = $state(0)
   pendingFlagAck = $state(false)
 
+  actor = $derived(this.playerInfo[this.gamePhase === GamePhase.LEGISLATIVE_ENACT ? this.chancellorIndex : this.turnIndex])
+
   override canMove = $derived(this.playing && (this.gamePhase === GamePhase.ELECT
     ? !this.localPlayer!.ready
-    : this.playerIsMe(this.playerInfo[this.gamePhase === GamePhase.LEGISLATIVE_ENACT ? this.chancellorIndex : this.turnIndex])
+    : this.playerIsMe(this.actor)
   ))
 
   get ROUND_TIME () { return this.mode.optTurnTime }
