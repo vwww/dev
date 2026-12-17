@@ -87,13 +87,14 @@ const gamePhaseNames = [
     </div>
     <div class="d-inline-block my-2" style="min-width: 20em">
       {#snippet teamProgress(cur: number, max: number, available: number, color: string, hitlerDanger?: boolean)}
-        <span class="badge text-bg-outline-{hitlerDanger ? 'danger' : 'secondary'}">{cur}</span>/{max}
+        {@const critical = hitlerDanger || cur + 1 >= max}
+        <span class="badge text-bg-outline-{critical ? color : 'secondary'}">{cur}</span>/{max}
         {#if available}
           ({available - cur} left)
         {/if}
         <div class="progress my-1" style="height:0.6rem">
           {#if cur}
-            <div class="progress-bar bg-{color}" class:progress-bar-striped={hitlerDanger || cur + 1 >= max} style="width:{Math.min(cur * 100 / max, 100)}%"></div>
+            <div class="progress-bar bg-{color}" class:progress-bar-striped={critical} style="width:{Math.min(cur * 100 / max, 100)}%"></div>
           {/if}
         </div>
       {/snippet}
