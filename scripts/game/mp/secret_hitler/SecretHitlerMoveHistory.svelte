@@ -75,7 +75,11 @@ const targetColor = {
         The cards are {@render cards(m.cards)}.
       {:else if m.type === 'win'}
         {#if m.winner}
-          <SecretHitlerRole role={m.winner} /> team wins!
+          <SecretHitlerRole role={m.winner} /> team wins by
+          {#if m.policy}
+            enacting {m.winner - SecretRole.Liberal + 5} policies!
+          {/if}
+          e{m.winner > SecretRole.Liberal ? 'lec' : 'xecu'}ting <SecretHitlerRole role={SecretRole.Hitler} />!
         {:else}
           The game was abandoned!
         {/if}

@@ -249,6 +249,7 @@ interface SecretHitlerMoveInfoLeave extends SecretHitlerMoveInfoPlayer {
 interface SecretHitlerMoveInfoWin {
   type: 'win'
   winner: SecretRole
+  policy: boolean
   deck: readonly Policy[]
   discard: readonly Policy[]
 }
@@ -470,7 +471,10 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
   protected processEndTurn (m: ByteReader): void {
     this.setTimer(this.mode.optTurnTime)
 
-    if (this.gamePhase === GamePhase.END || this.gamePhase === GamePhase.END_EARLY) {
+    if (this.gamePhase === GamePhase.END
+      || this.gamePhase === GamePhase.END_POLICY
+      || this.gamePhase === GamePhase.END_EARLY) {
+      // TypeScript doesn't narrow types with this.gamePhase >= GamePhase.END
       return
     }
 
@@ -648,12 +652,12 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
 
     if (fascistPolicy) {
       if (++this.enactedFascist >= 6) {
-        this.gamePhase = GamePhase.END
+        this.gamePhase = GamePhase.END_POLICY
         return
       }
     } else {
       if (++this.enactedLiberal >= 5) {
-        this.gamePhase = GamePhase.END
+        this.gamePhase = GamePhase.END_POLICY
         return
       }
     }
@@ -792,7 +796,7 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
   }
 
   protected processEndRound (m: ByteReader): void {
-    if (this.gamePhase !== GamePhase.END) {
+    if (this.gamePhase < GamePhase.END) {
       this.gamePhase = GamePhase.END_EARLY
     }
 
@@ -846,6 +850,7 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
     this.moveHistory.push({
       type: 'win',
       winner: winner,
+      policy: this.gamePhase === GamePhase.END_POLICY,
       deck: Array.from({ length: deckPeek }, (_, i) => !!(deckPolicies & (1 << i))),
       discard: Array.from({ length: discardPeek }, (_, i) => !!(discardPolicies & (1 << i))),
     })
@@ -1006,6 +1011,7 @@ export const enum GamePhase {
   EXECUTIVE_SPECIAL,
   EXECUTIVE_EXECUTE,
   END,
+  END_POLICY,
   END_EARLY,
 }
 
