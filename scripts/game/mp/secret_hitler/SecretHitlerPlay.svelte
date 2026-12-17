@@ -86,8 +86,8 @@ const gamePhaseNames = [
       = {gameState.cardsTotal} total
     </div>
     <div class="d-inline-block my-2" style="min-width: 20em">
-      {#snippet teamProgress(cur: number, max: number, available: number, color: string)}
-        <span class="badge text-bg-outline-secondary">{cur}</span>/{max}
+      {#snippet teamProgress(cur: number, max: number, available: number, color: string, hitlerDanger?: boolean)}
+        <span class="badge text-bg-outline-{hitlerDanger ? 'danger' : 'secondary'}">{cur}</span>/{max}
         {#if available}
           ({available - cur} left)
         {/if}
@@ -100,7 +100,7 @@ const gamePhaseNames = [
       <SecretHitlerRole role={SecretRole.Liberal} />
       {@render teamProgress(gameState.enactedLiberal, 5, mode.optLiberalDeck + mode.optLiberalStart, 'primary')}
       <SecretHitlerRole role={SecretRole.Fascist} />
-      {@render teamProgress(gameState.enactedFascist, 6, mode.optFascistDeck + mode.optFascistStart, 'danger')}
+      {@render teamProgress(gameState.enactedFascist, 6, mode.optFascistDeck + mode.optFascistStart, 'danger', gameState.enactedFascist >= mode.optHitlerElection)}
       <span class="badge text-bg-warning">Election Tracker</span>
       {@render teamProgress(gameState.electionTracker, 3, 0, 'warning')}
     </div>
