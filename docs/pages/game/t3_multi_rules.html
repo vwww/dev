@@ -1,7 +1,7 @@
 ---
 title: Rules for Tic-Tac-Toe
 date: "2020-01-12 15:51:39 -0700"
-mdate: 2026-12-16 15:00:00 -0600
+mdate: 2026-12-16 18:00:00 -0600
 ---
 {% import 'game.html' as game %}
 {{ game.tab(page_url, 't3_multi') }}
@@ -35,18 +35,16 @@ mdate: 2026-12-16 15:00:00 -0600
 <p>A random move will be made after the turn timer expires.</p>
 
 <h2>Bot Fill <small>(default: on)</small></h2>
-<p>A bot fills as an opponent if required.</p>
-
-<p>The bot moves optimally and never loses.</p>
+<p>A bot fills as an opponent if required. The bot moves optimally and never loses.</p>
 
 <h2>Inverted <small>(switch winning and losing, default: off)</small></h2>
-<p>Winners and losers are swapped. Draws and resign/forfeit are unaffected.</p>
+<p>Winners and losers are swapped for making three marks in a row. Checkmate, draws, and resign/forfeit are unaffected.</p>
 
 <h2>Checked <small>(default: off)</small></h2>
 <p>
   This disallows obviously bad moves.
   If the opponent can win in one move, you are in check. Moves that make you in check or lose are invalid.
-  If you have no moves, you lose by checkmate.
+  If you have no valid moves, you lose by checkmate.
 </p>
 
 <h2>Quick <small>(default: off)</small></h2>
