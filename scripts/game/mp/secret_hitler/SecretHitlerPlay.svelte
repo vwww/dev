@@ -177,7 +177,7 @@ const gamePhaseNames = [
             {:else if gamePhase !== GamePhase.LEGISLATIVE_VETO}
               {#each playerInfo as p, i}
                 {@const canTarget = gameState.canTarget(p, i)}
-                {#if canTarget || p !== gameState.actor}
+                {#if canTarget || !p.dead && p !== gameState.actor}
                   <button class="btn btn-outline-secondary btn-lg"
                     class:active={gameState.pendingMoveAck === i}
                     class:disabled={!canTarget || !canMove}
