@@ -93,7 +93,7 @@ const gamePhaseNames = [
         {/if}
         <div class="progress my-1" style="height:0.6rem">
           {#if cur}
-            <div class="progress-bar bg-{color}" style="width:{Math.min(cur * 100 / max, 100)}%"></div>
+            <div class="progress-bar bg-{color}" class:progress-bar-striped={hitlerDanger || cur + 1 >= max} style="width:{Math.min(cur * 100 / max, 100)}%"></div>
           {/if}
         </div>
       {/snippet}
