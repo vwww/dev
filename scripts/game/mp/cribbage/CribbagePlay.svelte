@@ -95,7 +95,7 @@ const {
     {:else}
       empty
     {/if}
-    {#if localPlayer}
+    {#if playing}
       {@const isDealer = localPlayer === playerInfo[dealer]}
       <br>
       <span class="badge text-bg-{isDealer ? '' : 'outline-'}success">{isDealer ? '' : 'NOT '}DEALER</span>
