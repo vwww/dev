@@ -1000,7 +1000,9 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
       playerIsMe: d.isMe,
     })
 
-    this.endHand()
+    if (this.gamePhase !== GamePhase.POST) {
+      this.endHand()
+    }
     this.pendingMove = 4
 
     const last = this.playerInfo.length - 1
