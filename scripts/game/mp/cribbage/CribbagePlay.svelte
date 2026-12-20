@@ -68,47 +68,47 @@ const {
 
 <div class="text-center">
   <div class="mb-2">
-    Game Phase: { roundState === GameState.ACTIVE ? ['Deal', 'Play', 'Pre-Show', 'Post-Show'][gamePhase] : 'Inactive' }
-    <br>
-    Turn {gameState.handNum}:{gameState.trickNum}:{gameState.trickTurn}
-    <br>
-    Crib:
-    {#if gameState.cribSize}
-      {#each gameState.crib as card}
-        <CribbageCard {card} {colorScheme} />
-        {' '}
-      {/each}
-      {#each { length: gameState.cribSize - gameState.crib.length }}
-        <span class="badge text-bg-light">?</span>
-        {' '}
-      {/each}
-      {#if showValueCrib && gameState.crib.length}
-        {@const [value, scoreReasons] = gameState.scoreShow(gameState.crib, gamePhase !== GamePhase.DEAL)}
-        {#if value}
-          <br>
-          {gameState.crib.length < 4 ? '≥' : '+'}{value} at show
-          {#if scoreReasons.length}
-            (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
+    <div>Game Phase: { roundState === GameState.ACTIVE ? ['Deal', 'Play', 'Pre-Show', 'Post-Show'][gamePhase] : 'Inactive' }</div>
+    <div>Turn {gameState.handNum}:{gameState.trickNum}:{gameState.trickTurn}</div>
+    <div>
+      Crib:
+      {#if gameState.cribSize}
+        {#each gameState.crib as card}
+          <CribbageCard {card} {colorScheme} />
+          {' '}
+        {/each}
+        {#each { length: gameState.cribSize - gameState.crib.length }}
+          <span class="badge text-bg-light">?</span>
+          {' '}
+        {/each}
+        {#if showValueCrib && gameState.crib.length}
+          {@const [value, scoreReasons] = gameState.scoreShow(gameState.crib, gamePhase !== GamePhase.DEAL)}
+          {#if value}
+            <div>
+              {gameState.crib.length < 4 ? '≥' : '+'}{value} at show
+              {#if scoreReasons.length}
+                (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
+              {/if}
+            </div>
           {/if}
         {/if}
+      {:else}
+        empty
       {/if}
-    {:else}
-      empty
-    {/if}
+    </div>
     {#if playing}
       {@const isDealer = localPlayer === playerInfo[dealer]}
-      <br>
-      <span class="badge text-bg-{isDealer ? '' : 'outline-'}success">{isDealer ? '' : 'NOT '}DEALER</span>
+      <div><span class="badge text-bg-{isDealer ? '' : 'outline-'}success">{isDealer ? '' : 'NOT '}DEALER</span></div>
     {/if}
     {#if gamePhase !== GamePhase.DEAL}
-      <br>
-      Starter: <CribbageCard card={gameState.starter} {colorScheme} />
-      <br>
-      Count: {trickCount}
-      {#each gameState.play as card}
-        <CribbageCard {card} {colorScheme} />
-        {' '}
-      {/each}
+      <div>Starter: <CribbageCard card={gameState.starter} {colorScheme} /></div>
+      <div>
+        Count: {trickCount}
+        {#each gameState.play as card}
+          <CribbageCard {card} {colorScheme} />
+          {' '}
+        {/each}
+      </div>
     {/if}
   </div>
   {#if playing && localPlayer}
@@ -120,11 +120,12 @@ const {
       {/each}
       {#if showValueHand && myHand.length === 4}
         {@const [value, scoreReasons] = gameState.scoreShow(myHand, gamePhase !== GamePhase.DEAL)}
-        <br>
-        {gamePhase === GamePhase.DEAL ? '≥' : '+'}{value} at show
-        {#if scoreReasons.length}
-          (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
-        {/if}
+        <div>
+          {gamePhase === GamePhase.DEAL ? '≥' : '+'}{value} at show
+          {#if scoreReasons.length}
+            (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
+          {/if}
+        </div>
       {/if}
     </div>
     <div class="mb-2">
@@ -213,8 +214,9 @@ const {
                       <td>
                         {formatScoreDeltaWithFinal(scoreDelta, gameState.scorePlayFinal(newCount, i))}
                         {#if scoreReasons.length}
-                          <br>
-                          (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
+                          <div>
+                            (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
+                          </div>
                         {/if}
                       </td>
                     {/if}
@@ -282,11 +284,12 @@ const {
               <span class="badge text-bg-light">?</span>
             {/each}
           {/if}
-          <br>
-          <div class="progress mt-1 mb-2" style="height:0.6rem">
-            {#if p.score}
-              <div class="progress-bar bg-{isMe ? 'success' : 'danger'}" style="width:{Math.min(p.score * 100 / gameState.mode.optScoreTarget, 100)}%"></div>
-            {/if}
+          <div>
+            <div class="progress mt-1 mb-2" style="height:0.6rem">
+              {#if p.score}
+                <div class="progress-bar bg-{isMe ? 'success' : 'danger'}" style="width:{Math.min(p.score * 100 / gameState.mode.optScoreTarget, 100)}%"></div>
+              {/if}
+            </div>
           </div>
         </li>
       {:else}
