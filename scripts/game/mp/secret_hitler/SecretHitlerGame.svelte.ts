@@ -973,10 +973,12 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
     const flags = m.get()
     const cards = [!!(flags & 1), !!(flags & 2), !!(flags & 4)] as const
 
-    this.moveHistory.push({
-      type: 'peekResult',
-      cards,
-    })
+    setTimeout(() => {
+      this.moveHistory.push({
+        type: 'peekResult',
+        cards,
+      })
+    }, 1)
   }
 
   canTarget (p: SecretHitlerPlayerInfo, i: number): boolean {
