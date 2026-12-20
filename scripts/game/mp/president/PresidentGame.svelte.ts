@@ -787,16 +787,10 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
 
     const lastIndex = this.playerInfo.length - 1
     // fix turnIndex
-    if (this.turnIndex > pn) this.turnIndex--
-    else if (this.turnIndex === lastIndex) this.turnIndex = 0
+    this.fixIndex('turnIndex', pn, lastIndex)
 
     if (early) {
-      // fix passIndex
-      if (this.passIndex > pn) {
-        this.passIndex--
-      } else if (this.passIndex === lastIndex) {
-        this.passIndex = 0
-      }
+      this.fixIndex('passIndex', pn, lastIndex)
     } else {
       this.passIndex = this.turnIndex
     }
@@ -808,6 +802,11 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
     this.fixGiveIndex('highScum', pn)
 
     return !early
+  }
+
+  private fixIndex (member: 'turnIndex' | 'passIndex', pn: number, lastIndex: number): void {
+    if (this[member] > pn) this[member]--
+    else if (this[member] === lastIndex) this[member] = 0
   }
 
   private fixGiveIndex (member: 'givePlayerIndex' | 'pres' | 'scum' | 'vicePres' | 'highScum', pn: number): void {
