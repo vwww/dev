@@ -1002,6 +1002,8 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     if (this.gamePhase !== GamePhase.POST) {
       this.endHand()
+    } else {
+      this.unsetPassed()
     }
     this.pendingMove = 4
 
