@@ -258,7 +258,7 @@ const {
           <span class="badge text-bg{outline}-{i === turnIndex ? 'primary' : 'secondary'}">{gameState.formatPlayerName(p)}</span>
           <span class="badge text-bg-outline-secondary">{p.score}</span>/{mode.optScoreTarget}
           {#if i === dealer}<span class="badge text-bg{outline}-success">DEALER</span>{/if}
-          {#if i === turnIndex}<span class="badge text-bg{outline}-primary">MOVE</span>{/if}
+          {#if gamePhase < GamePhase.PRE && i === turnIndex}<span class="badge text-bg{outline}-primary">MOVE</span>{/if}
           {#if gamePhase === GamePhase.PLAY}
             {#if p.passed}
               <span class="badge text-bg{outline}-info">PASS</span>
