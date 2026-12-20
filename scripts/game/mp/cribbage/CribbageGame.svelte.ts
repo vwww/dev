@@ -758,13 +758,15 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     this.endHand()
   }
 
-  private endHand (): void {
-    this.moveHistory.push({
-      type: 'endHand',
-      hand: this.handNum++,
-    })
+  private endHand (forcePost?: boolean): void {
+    if (this.gamePhase !== GamePhase.POST) {
+      this.moveHistory.push({
+        type: 'endHand',
+        hand: this.handNum++,
+      })
+    }
 
-    if (this.mode.optPost) {
+    if (this.mode.optPost || forcePost) {
       this.gamePhase = GamePhase.POST
     } else {
       this.startHand()
@@ -1000,9 +1002,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
       playerIsMe: d.isMe,
     })
 
-    if (this.gamePhase !== GamePhase.POST) {
-      this.endHand()
-    }
+    this.endHand(true)
     this.pendingMove = 4
 
     const last = this.playerInfo.length - 1
