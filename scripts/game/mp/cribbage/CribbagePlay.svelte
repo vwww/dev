@@ -113,11 +113,13 @@ const {
   </div>
   {#if playing && localPlayer}
     <div class="mb-2">
-      Your hand:
-      {#each myHand as card, i}
-        <CribbageCard {card} {colorScheme} outline={i >= localPlayer.played.length} />
-        {' '}
-      {/each}
+      <div>
+        Your hand:
+        {#each myHand as card, i}
+          <CribbageCard {card} {colorScheme} outline={i >= localPlayer.played.length} />
+          {' '}
+        {/each}
+      </div>
       {#if showValueHand && myHand.length === 4}
         {@const [value, scoreReasons] = gameState.scoreShow(myHand, gamePhase !== GamePhase.DEAL)}
         <div>
@@ -131,7 +133,7 @@ const {
     <div class="mb-2">
       {#if gamePhase === GamePhase.DEAL}
         {@const pn = playerInfo.indexOf(localPlayer)}
-        <p>
+        <div class="mb-3">
           You will move {['first (1st)', 'second (2nd)', 'third (3rd)', 'fourth (4th)'][(pn + playerInfo.length - dealer - 1) % playerInfo.length]}
           {#if pn === dealer}
             as the
@@ -139,106 +141,110 @@ const {
             and are not
           {/if}
            dealer.
-        </p>
-        {#if myHand.length > 4}
-          Keep 4 cards, by discarding {playerInfo.length > 2 ? '1 card' : '2 cards'}:
-          <table class="table table-sm table-striped w-auto mx-auto">
-            <thead>
-              <tr>
-                <th colspan={playerInfo.length <= 2 ? 2 : 1}>X</th>
-                <th>Card</th>
-              </tr>
-            </thead>
-            <tbody>
-              {#each myHand as card, i}
-                {@const sel0 = gameState.discard0 === i}
-                {@const sel1 = playerInfo.length <= 2 && gameState.discard1 === i}
-                <tr class:table-danger={sel0 || sel1}>
-                  <th>
-                    <input class="form-check-input" type="radio"
-                      value={i}
-                      disabled={sel1}
-                      bind:group={gameState.discard0}>
-                  </th>
-                  {#if playerInfo.length <= 2}
+        </div>
+        <div>
+          {#if myHand.length > 4}
+            Keep 4 cards, by discarding {playerInfo.length > 2 ? '1 card' : '2 cards'}:
+            <table class="table table-sm table-striped w-auto mx-auto">
+              <thead>
+                <tr>
+                  <th colspan={playerInfo.length <= 2 ? 2 : 1}>X</th>
+                  <th>Card</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each myHand as card, i}
+                  {@const sel0 = gameState.discard0 === i}
+                  {@const sel1 = playerInfo.length <= 2 && gameState.discard1 === i}
+                  <tr class:table-danger={sel0 || sel1}>
                     <th>
                       <input class="form-check-input" type="radio"
                         value={i}
-                        disabled={sel0}
-                        bind:group={gameState.discard1}>
+                        disabled={sel1}
+                        bind:group={gameState.discard0}>
                     </th>
-                  {/if}
-                  <td>
-                    <CribbageCard {card} {colorScheme} />
-                  </td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-          <button class="btn btn-primary btn-lg" onclick={() => gameState.sendMoveKeep()}>&#10060; Discard</button>
-        {:else}
-          Wait for others to choose cards&hellip;
-        {/if}
-      {:else if gamePhase === GamePhase.PLAY}
-        {#if canMove}
-          Choose a card to play:
-          <table class="table table-sm table-striped w-auto mx-auto">
-            <thead>
-              <tr>
-                <th>X</th>
-                <th>Card</th>
-                <th>Count</th>
-                {#if showValuePlay}
-                  <th>Points</th>
-                {/if}
-              </tr>
-            </thead>
-            <tbody>
-              {#each myHand as card, i}
-                {#if i >= localPlayer.played.length}
-                  {@const value = i - localPlayer.played.length}
-                  {@const newCount = trickCount + cardValue(cardRank(card))}
-                  {@const [scoreDelta, scoreReasons] = gameState.scorePlay(card)}
-                  <tr class:table-success={gameState.pendingMove === value} class:table-danger={newCount > 31}>
-                    <th>
-                      <input class="form-check-input" type="radio"
-                        {value}
-                        disabled={newCount > 31}
-                        bind:group={gameState.pendingMove}>
-                    </th>
+                    {#if playerInfo.length <= 2}
+                      <th>
+                        <input class="form-check-input" type="radio"
+                          value={i}
+                          disabled={sel0}
+                          bind:group={gameState.discard1}>
+                      </th>
+                    {/if}
                     <td>
                       <CribbageCard {card} {colorScheme} />
                     </td>
-                    <td class:table-primary={newCount === 31}>{newCount}</td>
-                    {#if showValuePlay}
-                      <td>
-                        {formatScoreDeltaWithFinal(scoreDelta, gameState.scorePlayFinal(newCount, i))}
-                        {#if scoreReasons.length}
-                          <div>
-                            (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
-                          </div>
-                        {/if}
-                      </td>
-                    {/if}
                   </tr>
-                {/if}
-              {/each}
-              <tr class:table-warning={gameState.pendingMove === 4}>
-                <th>
-                  <input class="form-check-input" type="radio"
-                    value={4}
-                    bind:group={gameState.pendingMove}>
-                </th>
-                <td colspan={showValuePlay ? 3 : 2}>
-                  {gameState.mode.optSkipEmpty && gameState.mode.optSkipPass || gameState.nextMovePossible(trickCount) ? 'Random' : 'Pass'}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <button class="btn btn-success btn-lg" onclick={() => gameState.sendMovePlay()}>&#9654; Play</button>
-        {:else}
-          Wait for others to move&hellip;
-        {/if}
+                {/each}
+              </tbody>
+            </table>
+            <button class="btn btn-primary btn-lg" onclick={() => gameState.sendMoveKeep()}>&#10060; Discard</button>
+          {:else}
+            Wait for others to choose cards&hellip;
+          {/if}
+        </div>
+      {:else if gamePhase === GamePhase.PLAY}
+        <div>
+          {#if canMove}
+            Choose a card to play:
+            <table class="table table-sm table-striped w-auto mx-auto">
+              <thead>
+                <tr>
+                  <th>X</th>
+                  <th>Card</th>
+                  <th>Count</th>
+                  {#if showValuePlay}
+                    <th>Points</th>
+                  {/if}
+                </tr>
+              </thead>
+              <tbody>
+                {#each myHand as card, i}
+                  {#if i >= localPlayer.played.length}
+                    {@const value = i - localPlayer.played.length}
+                    {@const newCount = trickCount + cardValue(cardRank(card))}
+                    {@const [scoreDelta, scoreReasons] = gameState.scorePlay(card)}
+                    <tr class:table-success={gameState.pendingMove === value} class:table-danger={newCount > 31}>
+                      <th>
+                        <input class="form-check-input" type="radio"
+                          {value}
+                          disabled={newCount > 31}
+                          bind:group={gameState.pendingMove}>
+                      </th>
+                      <td>
+                        <CribbageCard {card} {colorScheme} />
+                      </td>
+                      <td class:table-primary={newCount === 31}>{newCount}</td>
+                      {#if showValuePlay}
+                        <td>
+                          {formatScoreDeltaWithFinal(scoreDelta, gameState.scorePlayFinal(newCount, i))}
+                          {#if scoreReasons.length}
+                            <div>
+                              (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
+                            </div>
+                          {/if}
+                        </td>
+                      {/if}
+                    </tr>
+                  {/if}
+                {/each}
+                <tr class:table-warning={gameState.pendingMove === 4}>
+                  <th>
+                    <input class="form-check-input" type="radio"
+                      value={4}
+                      bind:group={gameState.pendingMove}>
+                  </th>
+                  <td colspan={showValuePlay ? 3 : 2}>
+                    {gameState.mode.optSkipEmpty && gameState.mode.optSkipPass || gameState.nextMovePossible(trickCount) ? 'Random' : 'Pass'}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <button class="btn btn-success btn-lg" onclick={() => gameState.sendMovePlay()}>&#9654; Play</button>
+          {:else}
+            Wait for others to move&hellip;
+          {/if}
+        </div>
       {:else}
         {#if localPlayer.passed}
           Wait for others to finish reviewing&hellip;
