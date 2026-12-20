@@ -1,7 +1,7 @@
 ---
 title: Rules for Cribbage
 date: "2025-12-27 14:00:00 -0700"
-mdate: 2026-12-19 21:00:00 -0600
+mdate: 2026-12-19 23:00:00 -0600
 ---
 {% import 'game.html' as game %}
 {{ game.tab(page_url, 'cribbage') }}
@@ -15,7 +15,10 @@ mdate: 2026-12-19 21:00:00 -0600
   The player after the dealer moves first in the Play phase and will be the dealer in the next hand.
 </p>
 
-<p>If a player leaves, he gets the worst unfilled rank, and the hand ends immediately.</p>
+<p>
+  If a player leaves, he gets the worst unfilled rank, and the hand ends immediately.
+  The dealer for the next hand is the current dealer, or if the current dealer left, the player after the leaver.
+</p>
 
 <h2>Rounds</h2>
 

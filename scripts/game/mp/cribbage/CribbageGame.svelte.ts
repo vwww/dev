@@ -302,7 +302,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     this.resetTrick()
 
-    this.dealer = -1
+    this.dealer = 0
     this.startHand()
   }
 
@@ -310,10 +310,6 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     this.gamePhase = GamePhase.DEAL
 
     this.resetTrick()
-
-    if (++this.dealer === this.playerInfo.length) {
-      this.dealer = 0
-    }
 
     if ((this.turnIndex = this.dealer + 1) === this.playerInfo.length) {
       this.turnIndex = 0
@@ -755,6 +751,10 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     if (this.processShow(m, true)) return
 
+    if (++this.dealer === this.playerInfo.length) {
+      this.dealer = 0
+    }
+
     this.endHand()
   }
 
@@ -1008,15 +1008,15 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     this.pendingMove = 4
 
     const last = this.playerInfo.length - 1
-    this.fixIndex('turnIndex', pn, pn === last ? 0 : pn)
-    this.fixIndex('dealer', pn, (pn || last) - 1)
+    this.fixIndex('turnIndex', pn, last)
+    this.fixIndex('dealer', pn, last)
 
     return false
   }
 
-  private fixIndex (member: 'turnIndex' | 'dealer', pn: number, replacement: number) {
+  private fixIndex (member: 'turnIndex' | 'dealer', pn: number, last: number) {
     if (this[member] > pn) this[member]--
-    else if (this[member] === pn) this[member] = replacement
+    else if (this[member] === last) this[member] = 0
   }
 
   private processPrivateInfoHand (m: ByteReader): void {
