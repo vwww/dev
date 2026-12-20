@@ -303,7 +303,6 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     this.resetTrick()
 
     this.dealer = -1
-    this.turnIndex = 0
     this.startHand()
   }
 
