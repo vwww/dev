@@ -302,14 +302,21 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     this.resetTrick()
 
-    this.gamePhase = GamePhase.DEAL
     this.dealer = -1
+    this.turnIndex = 0
+    this.startHand()
   }
 
-  protected processStartHand (m: ByteReader): void {
+  protected startHand (): void {
+    this.gamePhase = GamePhase.DEAL
+
     this.resetTrick()
 
-    if ((this.turnIndex = (this.dealer = m.getCN()) + 1) === this.playerInfo.length) {
+    if (++this.dealer === this.playerInfo.length) {
+      this.dealer = 0
+    }
+
+    if ((this.turnIndex = this.dealer + 1) === this.playerInfo.length) {
       this.turnIndex = 0
     }
 
@@ -442,17 +449,13 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
         this.processMoveShow(m)
         break
       case GamePhase.POST:
-        this.gamePhase = GamePhase.DEAL
         this.unsetPassed()
+        this.startHand()
         break
     }
   }
 
   private processMoveDeal (m: ByteReader): void {
-    if (this.dealer < 0) {
-      return this.processStartHand(m)
-    }
-
     for (const p of this.playerInfo) {
       if (p.passed) {
         p.passed = false
@@ -762,8 +765,11 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
       hand: this.handNum++,
     })
 
-    this.gamePhase = this.mode.optPost ? GamePhase.POST : GamePhase.DEAL
-    this.dealer = -1
+    if (this.mode.optPost) {
+      this.gamePhase = GamePhase.POST
+    } else {
+      this.startHand()
+    }
     this.unsetPassed()
     this.setTimer(this.mode.optTurnTime)
   }
@@ -998,11 +1004,16 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
     this.endHand()
     this.pendingMove = 4
 
-    // fix turnIndex
-    if (this.turnIndex > pn) this.turnIndex--
-    else if (this.turnIndex === this.playerInfo.length - 1) this.turnIndex = 0
+    const last = this.playerInfo.length - 1
+    this.fixIndex('turnIndex', pn, pn === last ? 0 : pn)
+    this.fixIndex('dealer', pn, (pn || last) - 1)
 
     return false
+  }
+
+  private fixIndex (member: 'turnIndex' | 'dealer', pn: number, replacement: number) {
+    if (this[member] > pn) this[member]--
+    else if (this[member] === pn) this[member] = replacement
   }
 
   private processPrivateInfoHand (m: ByteReader): void {

@@ -1,7 +1,7 @@
 ---
 title: Rules for Cribbage
 date: "2025-12-27 14:00:00 -0700"
-mdate: 2026-12-11 16:00:00 -0600
+mdate: 2026-12-19 21:00:00 -0600
 ---
 {% import 'game.html' as game %}
 {{ game.tab(page_url, 'cribbage') }}
@@ -9,6 +9,11 @@ mdate: 2026-12-11 16:00:00 -0600
 <h1>Gameplay</h1>
 <p>Cribbage is a matching card game. The minimum player count is 2, and the maximum player count is 4.</p>
 <p>Players are shuffled to get the turn order for the match.</p>
+
+<p>
+  The first player is the first dealer, and this is equivalent to having players cut for the lowest card to be the first dealer.
+  The player after the dealer moves first in the Play phase and will be the dealer in the next hand.
+</p>
 
 <p>If a player leaves, he gets the worst unfilled rank, and the hand ends immediately.</p>
 
@@ -19,7 +24,7 @@ mdate: 2026-12-11 16:00:00 -0600
 <ol>
   <li><b>Deal</b>:
     <ul>
-      <li>A random player is selected to be the dealer (equivalent to having players cut for the lowest card to be dealer).
+      <li>After each hand, the dealer role rotates to the next player.
       <li>Each player is dealt 6 cards (2 players) or 5 cards (3 or 4 players).
       <li>If there are 3 players, a face-down card is dealt into the crib. Otherwise, the crib is empty.
       <li>Each player keeps 4 cards, discarding the other 1 or 2 face-down into the crib.
