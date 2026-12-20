@@ -103,6 +103,12 @@ const {
     {#if gamePhase !== GamePhase.DEAL}
       <br>
       Starter: <CribbageCard card={gameState.starter} {colorScheme} />
+      <br>
+      Count: {trickCount}
+      {#each gameState.play as card}
+        <CribbageCard {card} {colorScheme} />
+        {' '}
+      {/each}
     {/if}
   </div>
   {#if playing && localPlayer}
@@ -119,14 +125,6 @@ const {
         {#if scoreReasons.length}
           (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
         {/if}
-      {/if}
-      {#if gamePhase !== GamePhase.DEAL}
-        <br>
-        Count: {trickCount}
-        {#each gameState.play as card}
-          <CribbageCard {card} {colorScheme} />
-          {' '}
-        {/each}
       {/if}
     </div>
     <div class="mb-2">
