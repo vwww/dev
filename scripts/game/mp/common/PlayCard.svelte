@@ -24,6 +24,8 @@ const {
 }: Props = $props()
 </script>
 
+<svelte:window onbeforeunload={(event) => inGame && event.preventDefault()} />
+
 <div class:d-none={inGame} class="alert alert-danger" role="alert">
   <h4 class="alert-heading">Disconnected</h4>
   Join or create a room above!
