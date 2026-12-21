@@ -224,6 +224,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
   discard0 = $state(0)
   discard1 = $state(0)
+  discardLRU = $state(false)
   pendingMove = $state(0)
 
   override canMove = $derived(this.playing && (this.gamePhase === GamePhase.PLAY ? this.playerIsMe(this.playerInfo[this.turnIndex]) : !this.localPlayer!.passed))
@@ -323,6 +324,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
 
     this.discard0 = 0
     this.discard1 = 1
+    this.discardLRU = false
   }
 
   private cardsPerPlayer () {

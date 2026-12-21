@@ -156,9 +156,14 @@ const {
                 {#each myHand as card, i}
                   {@const sel0 = gameState.discard0 === i}
                   {@const sel1 = playerInfo.length <= 2 && gameState.discard1 === i}
-                  <tr class:table-danger={sel0 || sel1}>
+                  <tr
+                    class:table-danger={sel0 || sel1}
+                    onclick={() => (gameState.discardLRU = playerInfo.length <= 2 && gameState.discard1 != i && (!gameState.discardLRU || gameState.discard0 == i))
+                      ? (gameState.discard0 = i)
+                      : (gameState.discard1 = i)}>
                     <th>
                       <input class="form-check-input" type="radio"
+                        onclick={(e) => (gameState.discardLRU = true, e.stopPropagation())}
                         value={i}
                         disabled={sel1}
                         bind:group={gameState.discard0}>
@@ -166,6 +171,7 @@ const {
                     {#if playerInfo.length <= 2}
                       <th>
                         <input class="form-check-input" type="radio"
+                          onclick={(e) => (gameState.discardLRU = false, e.stopPropagation())}
                           value={i}
                           disabled={sel0}
                           bind:group={gameState.discard1}>
@@ -204,7 +210,10 @@ const {
                     {@const value = i - localPlayer.played.length}
                     {@const newCount = trickCount + cardValue(cardRank(card))}
                     {@const [scoreDelta, scoreReasons] = gameState.scorePlay(card)}
-                    <tr class:table-success={gameState.pendingMove === value} class:table-danger={newCount > 31}>
+                    <tr
+                      class:table-success={gameState.pendingMove === value}
+                      class:table-danger={newCount > 31}
+                      onclick={() => gameState.pendingMove = value}>
                       <th>
                         <input class="form-check-input" type="radio"
                           {value}
@@ -228,7 +237,9 @@ const {
                     </tr>
                   {/if}
                 {/each}
-                <tr class:table-warning={gameState.pendingMove === 4}>
+                <tr
+                  class:table-warning={gameState.pendingMove === 4}
+                  onclick={() => gameState.pendingMove = 4}>
                   <th>
                     <input class="form-check-input" type="radio"
                       value={4}
