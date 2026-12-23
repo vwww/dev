@@ -23,7 +23,7 @@ export const roomCreateOptions = [
   ['optFascistStart', 'i', 0, 'Fascist Starting Policies', '(higher favors Fascist)', 0, 5],
   ['optVetoUnlock', 'i', 5, 'Veto Unlock Policies', '(higher favors Fascist) Veto unlocks at this many Fascist policies', 0, 6],
   ['optHitlerElection', 'i', 3, 'Hitler Election Win Policies', '(higher favors Liberal) when Fascists can win by electing Hitler Chancellor', 0, 6],
-  ['optRelaxTermLimits', 'i', 5, 'Relax Term Limits Max Alive', '(higher favors Liberal) when to remove Presidential term limit', 2, 10],
+  ['optRelaxTermLimits', 'i', 5, 'Relax Term Limits Max Alive', '(higher favors Liberal) when to remove Presidential term limit', 3, 10],
   ['optSelfInvestigate', 'b', true, 'President Can Investigate Self', ''],
   ['optSelfExecute', 'b', true, 'President Can Execute Self', ''],
 ] as const
