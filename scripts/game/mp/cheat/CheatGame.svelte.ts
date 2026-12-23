@@ -748,8 +748,8 @@ export class CheatGame extends RoundRobinGame<CheatClient, CheatPlayerInfo, Chea
     return this.mode.optRank0 || this.mode.optRankother
       || (rank === CardRank.Joker - 1 ? this.mode.optRank1uw : this.mode.optRank1u)
       || (rank === 0 ? this.mode.optRank1dw : this.mode.optRank1d)
-      || (rank === CardRank.Joker - 2 ? this.mode.optRank2uw : this.mode.optRank2u)
-      || (rank === 1 ? this.mode.optRank2dw : this.mode.optRank2d)
+      || (rank >= CardRank.Joker - 2 ? this.mode.optRank2uw : this.mode.optRank2u)
+      || (rank <= 1 ? this.mode.optRank2dw : this.mode.optRank2d)
   }
 
   private nextCountImpossible (count: bigint) {
