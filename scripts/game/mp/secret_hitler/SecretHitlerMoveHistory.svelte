@@ -76,10 +76,11 @@ const targetColor = {
       {:else if m.type === 'win'}
         {#if m.winner}
           <SecretHitlerRole role={m.winner} /> team wins by
-          {#if m.policy}
-            enacting {m.winner - SecretRole.Liberal + 5} policies!
+          e{#if m.policy}
+            nacting {m.winner - SecretRole.Liberal + 5} policies!
+          {:else}
+            {m.winner > SecretRole.Liberal ? 'lec' : 'xecu'}ting <SecretHitlerRole role={SecretRole.Hitler} />!
           {/if}
-          e{m.winner > SecretRole.Liberal ? 'lec' : 'xecu'}ting <SecretHitlerRole role={SecretRole.Hitler} />!
         {:else}
           The game was abandoned!
         {/if}
