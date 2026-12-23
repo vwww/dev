@@ -181,10 +181,13 @@ interface SecretHitlerMoveInfoElect {
 
 interface SecretHitlerMoveInfoDiscard extends SecretHitlerMoveInfoPlayer {
   type: 'discard'
+  card: SecretRole
+  requestVeto?: undefined
 }
 
 interface SecretHitlerMoveInfoEnact extends SecretHitlerMoveInfoPlayer {
   type: 'enact'
+  card: SecretRole
   requestVeto: boolean
 }
 
@@ -572,10 +575,12 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
 
   private processMoveDiscard (): void {
     const president = this.playerInfo[this.turnIndex]
+    const playerIsMe = president === this.localPlayer
     this.moveHistory.push({
       type: 'discard',
       playerName: this.formatPlayerName(president, this.turnIndex),
-      playerIsMe: president === this.localPlayer,
+      playerIsMe,
+      card: playerIsMe ? this.cards[this.pendingMoveAck] ? SecretRole.Fascist : SecretRole.Liberal : SecretRole.Unknown,
     })
 
     this.deckIndex++
@@ -586,10 +591,12 @@ export class SecretHitlerGame extends RoundRobinGame<SecretHitlerClient, SecretH
     const requestVeto = this.enactedFascist >= this.mode.optVetoUnlock && !!m.get()
 
     const chancellor = this.playerInfo[this.chancellorIndex]
+    const playerIsMe = chancellor === this.localPlayer
     this.moveHistory.push({
       type: 'enact',
       playerName: this.formatPlayerName(chancellor, this.chancellorIndex),
-      playerIsMe: chancellor === this.localPlayer,
+      playerIsMe,
+      card: playerIsMe ? this.cards[1 - this.pendingMoveAck] ? SecretRole.Fascist : SecretRole.Liberal : SecretRole.Unknown,
       requestVeto,
     })
 

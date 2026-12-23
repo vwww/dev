@@ -95,10 +95,10 @@ const targetColor = {
         {/if}
         {@const outline = m.playerIsMe ? '' : '-outline'}
         <span class="badge text-bg{outline}-{actorColor[m.type] ?? 'primary'}">{m.playerName}</span>
-        {#if m.type === 'discard'}
-          discarded the first policy.
-        {:else if m.type === 'enact'}
-          discarded the second policy{m.requestVeto ? ' and requested to veto' : ''}.
+        {#if m.type === 'discard' || m.type === 'enact'}
+          discarded the {m.type === 'discard' ? 'first' : 'second'} policy{#if m.card}
+            {' '}
+            <SecretHitlerRole role={m.card} compact />{/if}{m.requestVeto ? ' and requested to veto' : ''}.
         {:else if m.type === 'veto'}
           {m.ok ? 'allowed' : 'denied'} the veto.
         {:else if m.type === 'peek'}
