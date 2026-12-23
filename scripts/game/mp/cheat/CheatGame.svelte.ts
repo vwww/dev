@@ -731,13 +731,13 @@ export class CheatGame extends RoundRobinGame<CheatClient, CheatPlayerInfo, Chea
       return this.mode.optRank1d
     } else if (a === b - 2) {
       return this.mode.optRank2d
-    } else if (a === CardRank.Joker - 1 && b === 0) {
-      return this.mode.optRank1uw
     } else if (a === 0 && b === CardRank.Joker - 1) {
+      return this.mode.optRank1uw
+    } else if (a === CardRank.Joker - 1 && b === 0) {
       return this.mode.optRank1dw
-    } else if (a === CardRank.Joker - 1 && b === 1 || a === CardRank.Joker - 2 && b === 0) {
-      return this.mode.optRank2uw
     } else if (a === 0 && b === CardRank.Joker - 2 || a === 1 && b === CardRank.Joker - 1) {
+      return this.mode.optRank2uw
+    } else if (a === CardRank.Joker - 1 && b === 1 || a === CardRank.Joker - 2 && b === 0) {
       return this.mode.optRank2dw
     } else {
       return this.mode.optRankother
