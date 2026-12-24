@@ -4,7 +4,7 @@ import { formatTimeISO } from './data'
 import { getActive, getFeatured, type ModData, ModDataKeys, type ModInfo } from './modinfo'
 
 const SB_INIT_TIME = 1479772800000
-const SB_CACHE_TIME = 1690052400000
+const SB_CACHE_TIME = 1798077600000
 
 export type ModEventBase =
   | { add: true }
@@ -35,6 +35,9 @@ export function generateHistory (raw: ModInfo, rawBase?: ModInfo): ModHistory {
     racing: [
       { time: 1529679300000, add: true },
       { time: 1592486063588, prop: 'active', oldVal: true },
+    ],
+    alienintrusion: [
+      { time: 1798038360000, prop: 'featured', oldVal: false }, // unknown timestamp
     ],
     prototypes: [
       { time: 1578454316626, prop: 'active', oldVal: true },
