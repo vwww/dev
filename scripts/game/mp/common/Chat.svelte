@@ -67,11 +67,9 @@ function handleKeydown (event: KeyboardEvent): void {
   <div class="card-header">
     <h4 class="float-start">{title}</h4>
     <div class="float-end">
-      <button class="btn btn-sm btn-info"
-        class:d-none={!queueLength && !holdMode}
+      <button class={['btn btn-sm btn-info', { 'd-none': !queueLength && !holdMode }]}
         onclick={() => chatState.setHoldMode(holdMode = 0)}>{queueLength} new</button>
-      <button class="btn btn-sm btn-danger"
-        class:d-none={!messages.length}
+      <button class={['btn btn-sm btn-danger', { 'd-none': !messages.length }]}
         onclick={() => (chatState.clear(), holdMode = 0)}>Clear</button>
     </div>
   </div>
@@ -115,7 +113,7 @@ function handleKeydown (event: KeyboardEvent): void {
         {/if}
       </li>
     {/each}
-    <li class="list-group-item text-bg-warning text-center" class:d-none={!holdMode} bind:this={autoscrollResume}>Scroll down to resume autoscroll</li>
+    <li class={['list-group-item text-bg-warning text-center', { 'd-none': !holdMode }]} bind:this={autoscrollResume}>Scroll down to resume autoscroll</li>
   </ul>
   <div class="card-footer">
     <div class="input-group">

@@ -166,8 +166,9 @@ export type GetMemoType = (state: number) => MemoEntry | undefined
       {#each playerTypes as [name], i}
         <button
           onclick={() => setPlayerType(index, i)}
-          class="w-100 btn btn-outline-secondary"
-          class:active={i === playerTypeIndex.value[index]}>{name}</button>
+          class={['w-100 btn btn-outline-secondary',
+            { active: i === playerTypeIndex.value[index] }
+          ]}>{name}</button>
       {/each}
     </div>
   {/snippet}
@@ -203,23 +204,25 @@ export type GetMemoType = (state: number) => MemoEntry | undefined
 </div>
 
 <h2>Rules</h2>
+{#snippet settings(settings: string[][], store: typeof winnerX)}
+  {#each settings as s, i}
+    <button onclick={() => { store.value = i + 1 }} class={[
+      `w-100 btn btn-outline-${s[1]}`,
+      { active: store.value === i + 1 }
+    ]}>{s[0]}</button>
+  {/each}
+{/snippet}
 <div class="btn-group d-flex mb-1" role="group">
   <span class="input-group-text">X Wins</span>
-  {#each SETTINGS_X as s, i}
-    <button onclick={() => { winnerX.value = i + 1 }} class:active={winnerX.value === i + 1} class="w-100 btn btn-outline-{s[1]}">{s[0]}</button>
-  {/each}
+  {@render settings(SETTINGS_X, winnerX)}
 </div>
 <div class="btn-group d-flex mb-1" role="group">
   <span class="input-group-text">O Wins</span>
-  {#each SETTINGS_O as s, i}
-    <button onclick={() => { winnerO.value = i + 1 }} class:active={winnerO.value === i + 1} class="w-100 btn btn-outline-{s[1]}">{s[0]}</button>
-  {/each}
+  {@render settings(SETTINGS_O, winnerO)}
 </div>
 <div class="btn-group d-flex mb-2" role="group">
   <span class="input-group-text">Tie</span>
-  {#each SETTINGS_T as s, i}
-    <button onclick={() => { winnerTie.value = i + 1 }} class:active={winnerTie.value === i + 1} class="w-100 btn btn-outline-{s[1]}">{s[0]}</button>
-  {/each}
+  {@render settings(SETTINGS_T, winnerTie)}
 </div>
 <div class="input-group d-flex mb-2" role="group">
   <button onclick={() => {
@@ -231,8 +234,10 @@ export type GetMemoType = (state: number) => MemoEntry | undefined
   {#each PRESETS as p}
     <button
       onclick={() => { winnerX.value = p[0]; winnerO.value = p[1]; winnerTie.value = p[2] }}
-      class:active={winnerX.value === p[0] && winnerO.value === p[1] && winnerTie.value === p[2]}
-      class="flex-grow-1 btn btn-outline-{p[3]}">{p[4]}</button>
+      class={[
+        `flex-grow-1 btn btn-outline-${p[3]}`,
+        { active: winnerX.value === p[0] && winnerO.value === p[1] && winnerTie.value === p[2] }
+      ]}>{p[4]}</button>
   {/each}
 </div>
 

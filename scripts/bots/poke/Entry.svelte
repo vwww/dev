@@ -48,8 +48,8 @@ onDestroy(timeAgoStop)
 $effect(() => (entry.time, timeAgoStop(), timeAgoStart()))
 </script>
 
-<li class:indent={tie > 1}>
-  <h1 data-rank={rank} class:tie><sup>#</sup>{rank}</h1>
+<li class={{ indent: tie > 1 }}>
+  <h1 data-rank={rank} class={{ tie }}><sup>#</sup>{rank}</h1>
   <h1 class="ranko" data-rank={rankOther}><sup>#</sup>{rankOther}</h1>
   <img src="{getProfileImageURL(entry.uid)}" alt="">
   <h2><a href="https://www.facebook.com/{entry.uid}">{entry.name}</a></h2>

@@ -106,10 +106,10 @@ const PRESETS: Preset[] = [
 <div class="btn-group d-flex mb-3" role="group">
   <span class="input-group-text">Presets:</span>
   {#each PRESETS as p}
+    {const active = $derived(count[0] === p[0] && count[1] === p[1] && count[2] === p[2])}
     <button
       onclick={() => { [count[0], count[1], count[2]] = p }}
-      class:active={count[0] === p[0] && count[1] === p[1] && count[2] === p[2]}
-      class="w-100 btn btn-outline-secondary">{p[3]}</button>
+      class={['w-100 btn btn-outline-secondary', { active }]}>{p[3]}</button>
   {/each}
 </div>
 
@@ -127,14 +127,14 @@ const PRESETS: Preset[] = [
   </thead>
   <tbody>
     {#each names as name, id}
-      {@const [loss, tie, win] = ltw[id]}
-      {@const delta = win - loss}
       <tr>
         <td>{name}</td>
         <td><input type="number" min="0" max="94906266" bind:value={count[id]}></td>
+        {const [loss, tie, win] = $derived(ltw[id])}
         <td>{@render formatResult(win, count[id])}</td>
         <td>{@render formatResult(loss, count[id])}</td>
         <td>{@render formatResult(tie, count[id])}</td>
+        {const delta = $derived(win - loss)}
         <td class={count[id] ? formatResultClass(delta) : ''}>{@render formatResult(delta, count[id], formatScore)}</td>
         <td class={count[id] ? formatResultClass(delta) : ''}>{@render formatResult(Math.sign(delta), count[id], formatScore)}</td>
       </tr>
@@ -172,9 +172,9 @@ const PRESETS: Preset[] = [
       <tr>
         <td>{name}</td>
         {#each names, j}
-          {@const times = count[j] - (i === j ? 1 : 0)}
+          {const times = $derived(count[j] - (i === j ? 1 : 0))}
           {#if count[i] && times}
-            {@const result = battleResult[i][j]}
+            {const result = $derived(battleResult[i][j])}
             <td class={formatResultClass(result)}>
               {['Lose', 'Tie', 'Win'][result + 1]}
               <br>

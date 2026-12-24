@@ -16,7 +16,7 @@ const changed = $derived(store.value !== defaultValue)
   <div><small class="text-muted">{description}</small></div>
   {#each options as optionLabel, value}
     <label class="form-check form-check-inline">
-      <input type="radio" class="form-check-input" class:bg-info={changed && value === defaultValue} bind:group={store.value} {value}>
+      <input type="radio" class={['form-check-input', { 'bg-info': changed && value === defaultValue }]} bind:group={store.value} {value}>
       <span class="form-check-label">{optionLabel}</span>
     </label>
   {/each}

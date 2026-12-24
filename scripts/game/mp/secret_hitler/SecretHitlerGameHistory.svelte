@@ -22,10 +22,10 @@ const { game }: Props = $props()
 Turn {game.turn} in {formatDuration(game.duration)}:
 <ol class="list-unstyled">
   {#each game.players as players, i}
-    {@const role = i + SecretRole.Liberal}
-    {@const outline = game.myRole !== role || game.penalizeMe}
-    {@const outlineC = outline ? '-outline' : ''}
     <li>
+      {const role = i + SecretRole.Liberal}
+      {const outline = $derived(game.myRole !== role || game.penalizeMe)}
+      {const outlineC = $derived(outline ? '-outline' : '')}
       <SecretHitlerRole {role} {outline} />
       {#if !game.winner}
         <span class="badge me-2 text-bg{outlineC}-secondary">DRAW</span>

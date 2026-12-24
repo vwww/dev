@@ -31,8 +31,8 @@ export const TWEET_LEN = 280
 
 <div>
   {#each tweets as [tweet, date], i (i + tweet)}
-    {@const exceed = tweet.length > TWEET_LEN}
-    <div class="tweet my-2 px-3 py-2" class:showFull={alwaysShowFull || showFullTweet.value} transition:slide>
+    {const exceed = $derived(tweet.length > TWEET_LEN)}
+    <div class={['tweet my-2 px-3 py-2', { showFull: alwaysShowFull || showFullTweet.value }]} transition:slide>
       <span class="badge text-bg-{exceed ? 'danger' : tweet.length === TWEET_LEN ? 'success' : 'warning'}">{tweet.length}</span>
       <span style="overflow-wrap: anywhere">{exceed ? tweet.slice(0, TWEET_LEN - 1) : tweet}</span>{#if exceed}
         <span class="text-muted">&hellip;</span><span class="text-danger">{tweet.slice(TWEET_LEN - 1)}</span>

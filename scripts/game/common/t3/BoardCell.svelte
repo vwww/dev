@@ -21,8 +21,7 @@ let {
 </script>
 
 <td
-  class="p{mark} n{winner ? 0 : markHover} {hintClass}"
-  class:win={winner}
+  class={[`p${mark} n${winner ? 0 : markHover}`, hintClass, { win: winner }]}
   data-hintTurn={hintVal ? hintVal > 0 ? 10 - hintVal : 10 + hintVal : undefined}
   onclick={onMove}
 ></td>

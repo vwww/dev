@@ -45,8 +45,8 @@ const gamePhaseNames = [
 </script>
 
 {#snippet player(p: SecretHitlerPlayerInfo, color: string)}
-  {@const isMe = p === localPlayer}
-  {@const outline = isMe ? '' : '-outline'}
+  {const isMe = $derived(p === localPlayer)}
+  {const outline = $derived(isMe ? '' : '-outline')}
   <span class="badge text-bg{outline}-{color}">{gameState.formatPlayerName(p)}</span>
 {/snippet}
 
@@ -87,14 +87,14 @@ const gamePhaseNames = [
     </div>
     <div class="d-inline-block my-2" style="min-width: 20em">
       {#snippet teamProgress(cur: number, max: number, available: number, color: string, hitlerDanger?: boolean)}
-        {@const critical = hitlerDanger || cur + 1 >= max}
+        {const critical = $derived(hitlerDanger || cur + 1 >= max)}
         <span class="badge text-bg-outline-{critical ? color : 'secondary'}">{cur}</span>/{max}
         {#if available}
           ({available - cur} left)
         {/if}
         <div class="progress my-1" style="height:0.6rem">
           {#if cur}
-            <div class="progress-bar bg-{color}" class:progress-bar-striped={critical} style="width:{Math.min(cur * 100 / max, 100)}%"></div>
+            <div class={[`progress-bar bg-${color}`, { 'progress-bar-striped': critical }]} style="width:{Math.min(cur * 100 / max, 100)}%"></div>
           {/if}
         </div>
       {/snippet}
@@ -121,7 +121,7 @@ const gamePhaseNames = [
               <button class="btn btn{gameState.pendingFlagAck ? '-outline' : ''}-danger btn-lg" onclick={() => gameState.sendMoveFlag(false)}>&#10060; Nein</button>
             </div>
             <div class="mt-2">
-              <button class="btn btn{localPlayer.ready ? '-outline' : ''}-info" class:disabled={localPlayer.ready} onclick={() => gameState.sendMoveReady()}>&#128077; Ready</button>
+              <button class={[`btn btn${localPlayer.ready ? '-outline' : ''}-info`, { disabled: localPlayer.ready }]} onclick={() => gameState.sendMoveReady()}>&#128077; Ready</button>
             </div>
           </div>
         {/if}
@@ -165,11 +165,15 @@ const gamePhaseNames = [
             {#if gamePhase === GamePhase.LEGISLATIVE_DISCARD || gamePhase === GamePhase.LEGISLATIVE_ENACT}
               {#each { length: 3 - gamePhase + GamePhase.LEGISLATIVE_DISCARD }, i}
                 {#if canMove}
-                  {@const card = gameState.cards[i]}
-                  {@const active = gameState.pendingMoveAck === i}
-                  <button class="btn btn-outline-{card ? 'danger': 'primary'} btn-lg"
-                    class:active={active}
-                    class:text-decoration-line-through={active && gamePhase === GamePhase.LEGISLATIVE_DISCARD}
+                  {const card = $derived(gameState.cards[i])}
+                  {const active = $derived(gameState.pendingMoveAck === i)}
+                  <button class={[
+                      `btn btn-outline-${card ? 'danger': 'primary'} btn-lg`,
+                      {
+                        active,
+                        'text-decoration-line-through': active && gamePhase === GamePhase.LEGISLATIVE_DISCARD,
+                      }
+                    ]}
                     onclick={() => gameState.sendMoveSet(i)}>{card ? 'Fascist' : 'Liberal'}</button>
                 {:else}
                   <button class="btn btn-outline-secondary btn-lg disabled">Hidden</button>
@@ -177,12 +181,16 @@ const gamePhaseNames = [
               {/each}
             {:else if gamePhase !== GamePhase.LEGISLATIVE_VETO}
               {#each playerInfo as p, i}
-                {@const canTarget = gameState.canTarget(p, i)}
+                {const canTarget = $derived(gameState.canTarget(p, i))}
                 {#if canTarget || !p.dead && p !== gameState.actor}
-                  <button class="btn btn-outline-secondary btn-lg"
-                    class:active={gameState.pendingMoveAck === i}
-                    class:disabled={!canTarget || !canMove}
-                    class:text-decoration-line-through={!canTarget}
+                  <button class={[
+                      'btn btn-outline-secondary btn-lg',
+                      {
+                        active: gameState.pendingMoveAck === i,
+                        disabled: !canTarget || !canMove,
+                        'text-decoration-line-through': !canTarget,
+                      }
+                    ]}
                     onclick={() => gameState.sendMoveSet(i)}>{gameState.formatPlayerName(p)}</button>
                 {/if}
               {/each}
@@ -190,21 +198,29 @@ const gamePhaseNames = [
           </div>
           {#if gamePhase == GamePhase.LEGISLATIVE_VETO}
             <div class="text-center d-inline-flex flex-wrap gap-2">
-              <button class="btn btn{canMove && gameState.pendingFlagAck ? '' : '-outline'}-success btn-lg"
-                class:disabled={!canMove}
+              <button class={[
+                  `btn btn${canMove && gameState.pendingFlagAck ? '' : '-outline'}-success btn-lg`,
+                  { disabled: !canMove }
+                ]}
                 onclick={() => gameState.sendMoveFlag(true)}>&#9989; Allow</button>
-              <button class="btn btn{!canMove || gameState.pendingFlagAck ? '-outline' : ''}-danger btn-lg"
-                class:disabled={!canMove}
+              <button class={[
+                  `btn btn${!canMove || gameState.pendingFlagAck ? '-outline' : ''}-danger btn-lg`,
+                  { disabled: !canMove }
+                ]}
                 onclick={() => gameState.sendMoveFlag(false)}>&#10060; Deny</button>
             </div>
           {:else if gamePhase === GamePhase.LEGISLATIVE_ENACT && gameState.enactedFascist >= mode.optVetoUnlock}
             <div class="mt-2">
               <div class="text-center d-inline-flex flex-wrap gap-2">
-                <button class="btn btn{canMove && gameState.pendingFlagAck ? '' : '-outline'}-success btn-sm"
-                  class:disabled={!canMove}
+                <button class={[
+                    `btn btn${canMove && gameState.pendingFlagAck ? '' : '-outline'}-success btn-sm`,
+                    { disabled: !canMove }
+                  ]}
                   onclick={() => gameState.sendMoveFlag(true)}>&#9989; Request Veto</button>
-                <button class="btn btn{!canMove || gameState.pendingFlagAck ? '-outline' : ''}-danger btn-sm"
-                  class:disabled={!canMove}
+                <button class={[
+                    `btn btn${!canMove || gameState.pendingFlagAck ? '-outline' : ''}-danger btn-sm`,
+                    { disabled: !canMove }
+                  ]}
                   onclick={() => gameState.sendMoveFlag(false)}>&#10060; No Veto</button>
               </div>
             </div>
@@ -268,9 +284,8 @@ const gamePhaseNames = [
       <b>Disconnected Players</b>
       <ol class="list-unstyled">
         {#each playerDiscInfo as p (p)}
-          {@const outline = p.isMe ? '' : '-outline'}
           <li>
-            <span class="badge text-bg{outline}-danger">{p.ownerName}</span>
+            <span class="badge text-bg{p.isMe ? '' : '-outline'}-danger">{p.ownerName}</span>
             {formatDuration(p.duration)}
             <SecretHitlerRole role={p.role} />
           </li>

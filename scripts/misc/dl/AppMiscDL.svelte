@@ -164,8 +164,8 @@ void init()
           </tr>
         {/if}
         {#if curPath.length > 1}
-          {@const curParent = curPath[curPath.length - 2]}
           <tr class="table-warning" role="button" onclick={() => up(1)}>
+            {const curParent = $derived(curPath[curPath.length - 2])}
             <td><a onclick={(event) => event.preventDefault()} href="#{getPathString(curPath.slice(0, -1))}" class="file-up">.. (up)</a></td>
             <td title={formatSize(curParent.size, true)}>{formatSize(curParent.size)}</td>
             <td>Move up the tree!</td>

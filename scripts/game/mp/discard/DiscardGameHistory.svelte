@@ -14,7 +14,7 @@ const { game, ll }: Props = $props()
 <b>Survived ({game.survived.length}):</b>
 <ol class="list-unstyled">
   {#each game.survived as p}
-    {@const outline = p.isMe ? '' : '-outline'}
+    {const outline = $derived(p.isMe ? '' : '-outline')}
     <li>
       #{p.rank}: <span class="badge text-bg{outline}-{p.rank > 1 ? 'warning' : 'success'}">{p.name}</span>
       <span class="badge text-bg{outline}-dark">{getCardName(p.hand, ll)}</span>
@@ -28,7 +28,7 @@ const { game, ll }: Props = $props()
 <b>Eliminated ({game.eliminated.length}):</b>
 <ol class="list-unstyled">
   {#each game.eliminated as p, i}
-    {@const outline = p.isMe ? '' : '-outline'}
+    {const outline = $derived(p.isMe ? '' : '-outline')}
     <li>
       #{game.survived.length + i + 1}:
       <span class="badge text-bg{outline}-danger">{p.name}</span>

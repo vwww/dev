@@ -88,7 +88,7 @@ function stop () {
   <div class="col-12">
     <h3>Results</h3>
     {#if rsPing && rsJitter}
-      {@const stats: [name: string, stats: RollingStats][] = [['Ping', rsPing], ['Jitter', rsJitter]]}
+      {const stats: [name: string, stats: RollingStats][] = $derived([['Ping', rsPing], ['Jitter', rsJitter]])}
       <table class="table table-striped table-bordered table-hover w-auto">
         <thead>
           <tr>

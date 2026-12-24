@@ -47,10 +47,10 @@ const canMove = $derived(localClient.active && roundState == GameState.ACTIVE &&
   <div class="btn-group d-flex mb-3" role="group">
     <span class="input-group-text">Next Move</span>
     {#each ['Auto', '\u{1F94C} Rock', '\u{1F4C4} Paper', '\u2702 Scissors'] as move, i}
+      {const active = $derived(gameState.pendingMove === i)}
       <button
         onclick={() => gameState.sendMove(i)}
-        class:active={gameState.pendingMove === i}
-        class="w-100 btn btn-outline-secondary">{move}</button>
+        class={['w-100 btn btn-outline-secondary', { active }]}>{move}</button>
     {/each}
   </div>
 {/if}

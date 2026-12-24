@@ -31,16 +31,15 @@ let compact = $state(true)
       {#if reverse && i}
         <div>&nbsp;</div>
       {/if}
-      <div class:d-inline-block={compact}>
+      <div class={{ 'd-inline-block': compact }}>
         [Hand {m.hand} ended.]
       </div>
       {#if !reverse && i !== moves.length - 1}
         <div>&nbsp;</div>
       {/if}
     {:else}
-      {@const outline = m.playerIsMe ? '' : '-outline'}
-      <div class:d-inline-block={compact}>
-        <span class="badge text-bg{outline}-primary">{m.playerName}</span>
+      <div class={{ 'd-inline-block': compact }}>
+        <span class="badge text-bg{m.playerIsMe ? '' : '-outline'}-primary">{m.playerName}</span>
         {#if m.type === 'start'}
           {#if m.bonus}
             got +2 &rarr; {m.score} for revealing

@@ -40,7 +40,7 @@ const targetColor = {
 </label>
 <div class="overflow-auto" style="max-height: 20rem">
   {#each ordered(moves, reverse) as m (m)}
-    <div class:d-inline-block={compact && m.type !== 'nominate'}>
+    <div class={{ 'd-inline-block': compact && m.type !== 'nominate' }}>
       {#if m.type === 'elect'}
         {#if m.passed}
           <span class="badge text-bg-outline-success">Ja</span>
@@ -51,7 +51,7 @@ const targetColor = {
         {#snippet voters(vote: boolean)}
           <span class="d-inline-flex flex-wrap gap-1">
             {#each m.voters.filter((v) => v.vote === vote) as v}
-              {@const outline = v.playerIsMe ? '' : '-outline'}
+              {const outline = $derived(v.playerIsMe ? '' : '-outline')}
               <span class="badge text-bg{outline}-{v.decider ? 'primary' : 'secondary'}">{v.playerName}</span>
             {:else}
               &empty;
@@ -94,7 +94,7 @@ const targetColor = {
         {#if m.type === 'nominate'}
           Turn {m.turn}:
         {/if}
-        {@const outline = m.playerIsMe ? '' : '-outline'}
+        {const outline = m.playerIsMe ? '' : '-outline'}
         <span class="badge text-bg{outline}-{actorColor[m.type] ?? 'primary'}">{m.playerName}</span>
         {#if m.type === 'discard' || m.type === 'enact'}
           discarded the {m.type === 'discard' ? 'first' : 'second'} policy{#if m.card}
@@ -114,7 +114,7 @@ const targetColor = {
         {:else if m.type === 'leave'}
           left.
         {:else}
-          {@const targetOutline = m.targetIsMe ? '' : '-outline'}
+          {const outlineT = m.targetIsMe ? '' : '-outline'}
           {#if m.type === 'nominate'}
             nominated
           {:else if m.type === 'investigate'}
@@ -126,7 +126,7 @@ const targetColor = {
           {:else}
             [unknown move {JSON.stringify(m)}]
           {/if}
-          <span class="badge text-bg{targetOutline}-{targetColor[m.type]}">{m.targetName}</span>.
+          <span class="badge text-bg{outlineT}-{targetColor[m.type]}">{m.targetName}</span>.
         {/if}
       {/if}
     </div>

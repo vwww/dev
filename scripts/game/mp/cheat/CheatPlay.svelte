@@ -70,31 +70,33 @@ export const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q
 
     {#if playing}
       <button
-        class="btn btn-{gameState.canChallenge && gameState.shouldChallenge ? '' : 'outline-'}danger d-block w-100 mb-2"
-        class:disabled={!gameState.canChallenge}
+        class={[
+          `btn btn-${gameState.canChallenge && gameState.shouldChallenge ? '' : 'outline-'}danger d-block w-100 mb-2`,
+          { disabled: !gameState.canChallenge }
+        ]}
         onclick={() => gameState.sendMoveCallCheat()}>Call Cheat</button>
 
-      {@const CardCountComponent = showHandBars ? CardCountBars : CardCountInline}
       <div class="my-2">
         <label class="form-check d-inline-block">
           <input type="checkbox" class="form-check-input" bind:checked={showHandBars}>
           <span class="form-check-label">Your hand:</span>
         </label>
+        {const CardCountComponent = $derived(showHandBars ? CardCountBars : CardCountInline)}
         <CardCountComponent {ranks} cards={gameState.cardCountHandMine} />
       </div>
 
       {#if canMove}
-        {@const canPass = gameState.mode.optTricks !== CheatModeTricks.FORCED && gameState.trickTurn}
-        {@const pendingPass = gameState.pendingMoveClaim < 0}
-        {@const okRank = pendingPass ? canPass : gameState.allowRank(gameState.pendingMoveClaim)}
-        {@const okCount = pendingPass || gameState.allowCount(gameState.pendingMoveTotal)}
-        {@const rankOutline = okRank ? '' : 'outline-'}
-        {@const countOutline = okCount ? '' : 'outline-'}
+        {const canPass = $derived(gameState.mode.optTricks !== CheatModeTricks.FORCED && gameState.trickTurn)}
+        {const pendingPass = $derived(gameState.pendingMoveClaim < 0)}
+        {const okRank = $derived(pendingPass ? canPass : gameState.allowRank(gameState.pendingMoveClaim))}
+        {const okCount = $derived(pendingPass || gameState.allowCount(gameState.pendingMoveTotal))}
         <div class="mb-2 text-center">
           Your move:
           {#if pendingPass}
             <span class="badge text-bg-{canPass ? '' : 'outline-'}danger">PASS</span>
           {:else}
+            {const rankOutline = $derived(okRank ? '' : 'outline-')}
+            {const countOutline = $derived(okCount ? '' : 'outline-')}
             <span class="badge text-bg-{rankOutline}light">{ranks[gameState.pendingMoveClaim]}</span> &times;{gameState.pendingMoveTotal}
             {#if gameState.pendingMoveTotal > 6n * gameState.mode.optDecks}
               <span class="badge text-bg-outline-danger">IMPOSSIBLE</span>
@@ -107,12 +109,17 @@ export const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q
         </div>
 
         <div class="btn-group d-flex mb-3" role="group">
-          <button class="fw-bold w-100 btn btn-{gameState.pendingMoveClaimAck < 0 ? '' : 'outline-'}{canPass ? 'danger' : 'secondary'}"
-            class:active={pendingPass}
+          <button class={[
+              `fw-bold w-100 btn btn-${gameState.pendingMoveClaimAck < 0 ? '' : 'outline-'}${canPass ? 'danger' : 'secondary'}`,
+              { active: pendingPass }
+            ]}
             onclick={() => (gameState.pendingMoveClaim = -1, gameState.sendMove())}>Pass</button>
           {#each { length: CardRank.NUM - 1 }, i}
-            <button class="fw-bold w-100 btn btn-{gameState.pendingMoveClaimAck == i ? '' : 'outline-'}{gameState.allowRank(i) ? 'primary' : 'secondary'}"
-              class:active={gameState.pendingMoveClaim == i}
+            {const ok = $derived(gameState.allowRank(i))}
+            <button class={[
+                `fw-bold w-100 btn btn-${gameState.pendingMoveClaimAck == i ? '' : 'outline-'}${ok ? 'primary' : 'secondary'}`,
+                { active: gameState.pendingMoveClaim == i }
+              ]}
               onclick={() => (gameState.pendingMoveClaim = i, gameState.sendMove())}>{ranks[i]}</button>
           {/each}
         </div>
@@ -120,7 +127,7 @@ export const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q
         <div class="row">
           {#each { length: CardRank.NUM }, i}
             {#if gameState.cardCountHandMine[i]}
-              {@const max = gameState.cardCountHandMine[i].toString()}
+              {const max = $derived(gameState.cardCountHandMine[i].toString())}
               <div class="col-4 col-md-3 col-lg-2">
                 {ranks[i]}
                 <input type="number" class="form-control is-{gameState.pendingMoveNum[i] === Number(gameState.pendingMoveAck[i]) ? '' : 'in'}valid"
@@ -165,8 +172,7 @@ export const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q
     <b>Active Players</b>
     <ol class="list-unstyled">
       {#each playerInfo as p, i}
-        {@const isMe = gameState.playerIsMe(p)}
-        {@const outline = isMe ? '' : '-outline'}
+        {const outline = $derived(gameState.playerIsMe(p) ? '' : '-outline')}
         {#if i === gameState.passIndex && playerInfo.length > 1}
           <li><span class="badge text-bg-outline-success">IN</span></li>
         {/if}
@@ -183,7 +189,7 @@ export const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q
     <b>Done Players</b>
     <ol class="list-unstyled">
       {#each playerDiscInfo as p, i}
-        {@const outline = p.isMe ? '' : '-outline'}
+        {const outline = $derived(p.isMe ? '' : '-outline')}
         <li>
           #{i + (i >= gameState.discIndex ? 1 + playerInfo.length : 1)}:
           <span class="badge text-bg{outline}-{p.handSize ? 'danger' : 'success'}">{p.ownerName}</span>

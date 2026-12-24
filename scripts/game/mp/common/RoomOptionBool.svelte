@@ -15,7 +15,7 @@ const changed = $derived(store.value !== defaultValue)
   <label>
     <span>{name}{#if changed}<small>*</small>{/if}</span>
     <span class="form-check form-switch">
-      <input type="checkbox" class="form-check-input" class:bg-info={changed} bind:checked={store.value}>
+      <input type="checkbox" class={['form-check-input', { 'bg-info': changed }]} bind:checked={store.value}>
       <small class="form-check-label text-muted">{description}</small>
     </span>
   </label>

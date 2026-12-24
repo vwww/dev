@@ -95,7 +95,7 @@ randomize(true)
     <div animate:flip="{{ duration: 500 }}">
       <hr>
       {#each filterMessages(searchQuery.value, conversation.messages) as rawText}
-        {@const [rawTexts, hide] = rawText}
+        {const [rawTexts, hide] = $derived(rawText)}
         <ChatMessageHidden {rawTexts} {hide} {allowSecretSystemMessages} />
       {/each}
     </div>

@@ -119,9 +119,9 @@ export function getCardName (card: number, ll: boolean): string | number {
     {#if showCardDescriptions}
       <ul>
         {#each [1, 2, 3, 4, 5, 6, 7, 8] as card}
-          {@const inHand = roundState === GameState.ACTIVE && playing && (card === myHand || (canMove && card === myAltMove))}
+          {const inHand = $derived(roundState === GameState.ACTIVE && playing && (card === myHand || (canMove && card === myAltMove)))}
           {#if inHand || showCardDescriptions > 1}
-            <li class:fw-bold={inHand}>{getCardName(card, ll)}: {getCardDesc(card, ll)}</li>
+            <li class={{ 'fw-bold': inHand }}>{getCardName(card, ll)}: {getCardDesc(card, ll)}</li>
           {/if}
         {/each}
       </ul>
@@ -138,25 +138,32 @@ export function getCardName (card: number, ll: boolean): string | number {
       </p>
     </div>
     {#if canMove}
-      {@const targetClass = pendingMove !== 4 && pendingMove ? 'primary' : 'secondary'}
-      {@const guessClass = pendingMove === 1 ? 'info' : 'secondary'}
       <div class="col-12">
         <p>Discard a card:</p>
         <div class="d-flex gap-2 mb-3">
-          <button class:active={pendingMoveUseHand} class="fw-bold w-100 btn btn-outline-{moveColor(myHand, myAltMove)}"
+          <button class={[
+              `fw-bold w-100 btn btn-outline-${moveColor(myHand, myAltMove)}`,
+              { active: pendingMoveUseHand }
+            ]}
             onclick={() => gameState.sendMoveUseHand(true)}>{getCardName(myHand, ll)}</button>
-          <button class:active={!pendingMoveUseHand} class="fw-bold w-100 btn btn-outline-{moveColor(myAltMove, myHand)}"
+          <button class={[
+              `fw-bold w-100 btn btn-outline-${moveColor(myAltMove, myHand)}`,
+              { active: !pendingMoveUseHand }
+            ]}
             onclick={() => gameState.sendMoveUseHand(false)}>{getCardName(myAltMove, ll)}</button>
         </div>
       </div>
       <div class="col-12 col-sm-6 mb-2">
         <p>Target: <small class="text-muted">(1, 2, 3, 6 target others; 5 targets any)</small></p>
         <div class="d-flex flex-wrap gap-2">
-          <button class="btn btn-outline-{targetClass}" class:active={pendingMoveTarget < 0} onclick={() => gameState.sendMoveTarget(-1)}>auto</button>
+          {const targetClass = $derived(pendingMove !== 4 && pendingMove ? 'primary' : 'secondary')}
+          <button class={[`btn btn-outline-${targetClass}`, { active: pendingMoveTarget < 0 }]} onclick={() => gameState.sendMoveTarget(-1)}>auto</button>
           {#each playerInfo as p, i}
-            {@const untargetable = i === turnIndex && pendingMove !== 5 || p.immune}
-            <button class="btn btn-outline-{untargetable ? 'danger' : targetClass}"
-              class:active={pendingMoveTarget === i}
+            {const untargetable = $derived(i === turnIndex && pendingMove !== 5 || p.immune)}
+            <button class={[
+                `btn btn-outline-${untargetable ? 'danger' : targetClass}`,
+                { active: pendingMoveTarget === i }
+              ]}
               onclick={() => gameState.sendMoveTarget(i)}>{gameState.formatPlayerName(p)}</button>
           {/each}
         </div>
@@ -164,11 +171,18 @@ export function getCardName (card: number, ll: boolean): string | number {
       <div class="col-12 col-sm-6 mb-3">
         <p>Guess: <small class="text-muted">(only for 1)</small></p>
         <div class="d-flex flex-wrap gap-2">
-          <button class="btn btn-outline-{guessClass}" class:active={pendingMoveGuess < 2}
+          {const guessClass = $derived(pendingMove === 1 ? 'info' : 'secondary')}
+          <button class={[
+              `btn btn-outline-${guessClass}`,
+              { active: pendingMoveGuess < 2 }
+            ]}
             onclick={() => gameState.sendMoveGuess(0)}>auto</button>
           {#each [2, 3, 4, 5, 6, 7, 8] as m}
-            {@const left = gameState.cardCountRemain[m - 1]}
-            <button class="btn btn-outline-{guessClass}" class:active={pendingMoveGuess === m}
+            {const left = $derived(gameState.cardCountRemain[m - 1])}
+            <button class={[
+                `btn btn-outline-${guessClass}`,
+                { active: pendingMoveGuess === m }
+              ]}
               onclick={() => gameState.sendMoveGuess(m)}>{m} ({left} left)</button>
           {/each}
         </div>
@@ -182,8 +196,8 @@ export function getCardName (card: number, ll: boolean): string | number {
     <b>Active Players</b>
     <ol class="list-unstyled">
       {#each playerInfo as p, i}
-        {@const isMe = gameState.playerIsMe(p)}
-        {@const outline = isMe ? '' : '-outline'}
+        {const isMe = $derived(gameState.playerIsMe(p))}
+        {const outline = $derived(isMe ? '' : '-outline')}
         <li>
           <span class="badge text-bg{outline}-{playerColor(isMe)}">{gameState.formatPlayerName(p)}</span>
           <span class="badge text-bg{outline}-dark">{isMe ? getCardName(myHand, ll) : p.hand ? getCardName(p.hand, ll) : '?'}</span>
@@ -203,10 +217,9 @@ export function getCardName (card: number, ll: boolean): string | number {
     <b>Eliminated</b>
     <ol class="list-unstyled">
       {#each playerDiscInfo as p, i}
-        {@const outline = p.isMe ? '' : '-outline'}
         <li>
           #{i + (i >= gameState.discIndex ? 1 + playerInfo.length : 1)}:
-          <span class="badge text-bg{outline}-danger">{p.ownerName}</span>
+          <span class="badge text-bg{p.isMe ? '' : '-outline'}-danger">{p.ownerName}</span>
           {p.discardSum}
           {#each p.discarded as d}
             <span class="badge text-bg-light">{d}</span>

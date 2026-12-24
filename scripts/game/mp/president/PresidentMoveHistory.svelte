@@ -26,7 +26,7 @@ let compact = $state(true)
 </label>
 <div class="overflow-auto" style="max-height: 20rem">
   {#each ordered(moves, reverse) as m (m)}
-    <div class:d-inline-block={compact}>
+    <div class={{ 'd-inline-block': compact }}>
       {#if m.type == 'give' || m.type == 'take'}
         (You
         {m.type == 'give' ? 'took' : 'gave'}
@@ -39,16 +39,16 @@ let compact = $state(true)
       {:else if m.type == 'tEnd'}
         [{m.trick}:{m.turn} end{m.move ? ' by pass' : ''}]
       {:else}
-        {@const outline = m.playerIsMe ? '' : '-outline'}
+        {const outline = $derived(m.playerIsMe ? '' : '-outline')}
         <span class="badge text-bg{outline}-primary">{m.playerName}</span>
         {#if m.type == 'move'}
           played <span class="badge text-bg-light">{ranks[m.rank]}</span>{#if m.base != 1 || m.jokers}{' '}&times;{m.base}{#if m.jokers}+{m.jokers}{/if}{/if}.
         {:else if m.type == 'pass'}
           passed.
         {:else if m.type == 'give_public'}
-          {@const outline2 = m.targetIsMe ? '' : '-outline'}
+          {const outlineT = $derived(m.targetIsMe ? '' : '-outline')}
           gave {m.cardCount} card{m.cardCount == 1 ? '' : 's'} to
-          <span class="badge text-bg{outline2}-secondary">{m.targetName}</span>.
+          <span class="badge text-bg{outlineT}-secondary">{m.targetName}</span>.
         {:else if m.type == 'discard'}
           discarded
           <span class="badge text-bg-light">{ranks[m.card0]}</span>

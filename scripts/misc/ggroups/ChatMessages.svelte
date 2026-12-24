@@ -42,8 +42,8 @@ function parseRawText (rawText: string, allowSecretSystemMessages: boolean): [ms
 
 {#if !hide}
   {#each rawTexts as rawText}
-    {@const [msgClassNum, sender, text] = parseRawText(rawText, allowSecretSystemMessages)}
-    {@const title = msgClassNum == 3 ? undefined : rawText}
+    {const [msgClassNum, sender, text] = $derived(parseRawText(rawText, allowSecretSystemMessages))}
+    {const title = $derived(msgClassNum == 3 ? undefined : rawText)}
     <ChatMessage {sender} {text} {msgClassNum} {title} />
   {/each}
 {:else}

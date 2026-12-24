@@ -42,11 +42,12 @@ function alignv (cell: CellInfo): string {
       <tr>
         {#each row as cell}
           <td
-            class="fill"
-            class:fill-solved={cell.isSolved}
-            class:fill-to-root={!cell.isRoot && cell.reachesRoot}
-            class:fill-root={cell.isRoot}
-            class:fill-disabled={!cell.active}
+            class={['fill', {
+              'fill-solved': cell.isSolved,
+              'fill-to-root': !cell.isRoot && cell.reachesRoot,
+              'fill-root': cell.isRoot,
+              'fill-disabled': !cell.active,
+            }]}
             style={cell.browseNum === undefined ? undefined :
               !cell.browseNum ? 'text-align: center'
                 : `text-align: ${alignh(cell)}; vertical-align: ${alignv(cell)}`}

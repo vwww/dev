@@ -26,17 +26,17 @@ const {
 
 <svelte:window onbeforeunload={(event) => inGame && event.preventDefault()} />
 
-<div class:d-none={inGame} class="alert alert-danger" role="alert">
+<div class={['alert alert-danger', { 'd-none': inGame }]} role="alert">
   <h4 class="alert-heading">Disconnected</h4>
   Join or create a room above!
 </div>
 
-<div class:d-none={!inGame || isActive} class="alert alert-warning" role="alert">
+<div class={['alert alert-warning', { 'd-none': !inGame || isActive }]} role="alert">
   <h4 class="alert-heading">Spectating</h4>
   <span class="badge text-bg-primary">Unspectate</span> if you want to play!
 </div>
 
-<div class:d-none={!inGame || !isActive || !canReady || isReady} class="alert alert-info" role="alert">
+<div class={['alert alert-info', { 'd-none': !inGame || !isActive || !canReady || isReady }]} role="alert">
   <h4 class="alert-heading">Unready</h4>
   If all players are <span class="badge text-bg-info">Ready</span>, the intermission ends early.
 </div>

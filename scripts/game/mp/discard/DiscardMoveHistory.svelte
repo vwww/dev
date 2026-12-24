@@ -26,8 +26,8 @@ let reverse = $state(true)
   {#each ordered(moves, reverse) as m (m)}
     <li>
       {#if m.type === 'move'}
-        {@const outline = m.playerIsMe ? '' : '-outline'}
-        {@const outlineT = m.targetIsMe ? '' : '-outline'}
+        {const outline = $derived(m.playerIsMe ? '' : '-outline')}
+        {const outlineT = $derived(m.targetIsMe ? '' : '-outline')}
         <span class="badge text-bg{outline}-{playerColor(m.playerIsMe)}">{m.playerName}</span> uses <span class="badge text-bg-light">{getCardName(m.move, ll)}</span>
         {#if m.move !== 4 && m.move < 7}
           on
@@ -68,7 +68,7 @@ let reverse = $state(true)
         gives you <span class="badge text-bg-dark">{m.newHand}</span>
         for your <span class="badge text-bg-light">{m.oldHand}</span>.
       {:else if m.type == 'leave'}
-        {@const outline = m.playerIsMe ? '' : '-outline'}
+        {const outline = $derived(m.playerIsMe ? '' : '-outline')}
         <span class="badge text-bg{outline}-{playerColor(m.playerIsMe)}">{m.playerName}</span> left, discarding
         <span class="badge text-bg-light">{getCardName(m.hand, ll)}</span>
         {#if m.alt != undefined}and <span class="badge text-bg-light">{getCardName(m.alt, ll)}</span>{/if}.

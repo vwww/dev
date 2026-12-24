@@ -38,14 +38,11 @@ let roomList: PIORoomList
 
 <div class="btn-group d-flex mb-3" role="group">
   <span class="input-group-text">Isomorphism</span>
-  <button class="w-100 btn btn-outline-secondary"
-    class:active={!t3Isomorphism.value}
+  <button class={['w-100 btn btn-outline-secondary', { active: !t3Isomorphism.value }]}
     onclick={() => { t3Isomorphism.value = 0 }}>Tic-Tac-Toe</button>
-  <button class="w-50 btn btn-outline-secondary"
-    class:active={t3Isomorphism.value === 1}
+  <button class={['w-50 btn btn-outline-secondary', { active: t3Isomorphism.value === 1 }]}
     onclick={() => { t3Isomorphism.value = 1 }}>Pick15</button>
-  <button class="w-50 btn btn-outline-secondary"
-    class:active={t3Isomorphism.value === 2}
+  <button class={['w-50 btn btn-outline-secondary', { active: t3Isomorphism.value === 2 }]}
     onclick={() => { t3Isomorphism.value = 2 }}>Words</button>
 </div>
 

@@ -58,13 +58,15 @@ let showSpect = $state(true)
           <th scope="col">Ping</th>
         </tr>
         {#each leaderboard as c}
-          {@const isMe = c === localClient}
-          {@const {active} = c}
+          {const isMe = $derived(c === localClient)}
+          {const {active} = $derived(c)}
           {#if showSpect || isMe || active}
             <tr
-              class:table-info={isMe && active}
-              class:table-warning={isMe && !active}
-              class:table-secondary={!isMe && !active}>
+              class={{
+                'table-info': isMe && active,
+                'table-warning': isMe && !active,
+                'table-secondary': !isMe && !active
+              }}>
               <th scope="row">{c.name} ({c.cn})</th>
               <td>{c.rank}</td>
               {#each columns as column}

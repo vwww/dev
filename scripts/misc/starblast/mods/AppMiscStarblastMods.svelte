@@ -343,8 +343,8 @@ onMount(async function () {
 
 <div class="btn-group my-2 d-flex">
   <span class="input-group-text">Info Source</span>
-  <button class="btn btn-outline-secondary w-100" class:active={!useLive} onclick={() => (useLive = false)}>Offline (Cached)</button>
-  <button class="btn btn-outline-{loading ? 'warning' : 'primary'} w-100" class:active={useLive} onclick={() => useLive ? (loading || loadInfo()) : (useLive = true)}>{loading ? '[Loading]' : 'Online'}</button>
+  <button class={['btn btn-outline-secondary w-100', { active: !useLive }]} onclick={() => (useLive = false)}>Offline (Cached)</button>
+  <button class={[`btn btn-outline-${loading ? 'warning' : 'primary'} w-100`, { active: useLive }]} onclick={() => useLive ? (loading || loadInfo()) : (useLive = true)}>{loading ? '[Loading]' : 'Online'}</button>
 </div>
 
 <div class="row row-cols-md-auto g-3 align-items-center my-2">
@@ -403,8 +403,10 @@ onMount(async function () {
         </div>
       {/if}
       {#if !hideMinor.value || !h.minor || modEvent === h}
-        <button class="list-group-item list-group-item-action"
-          class:active={modEvent === h}
+        <button class={[
+            'list-group-item list-group-item-action',
+            { active: modEvent === h }
+          ]}
           onclick={() => modEvent === h ? panTo(h.time) : (setModEvent(h), render())}>
             {h.timeStr}
             {#if h.add}

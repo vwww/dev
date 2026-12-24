@@ -62,9 +62,9 @@ function getOutcomeText<T>(text: T[], textBitShift: number, detRandBits: number)
           <th>#</th>
         </tr>
         {#each outcomePairs as move, i}
-          {@const nextIndex = (i + 1) % 3}
-          {@const localMove = game.local?.move}
           <tr>
+            {const nextIndex = $derived((i + 1) % 3)}
+            {const localMove = $derived(game.local?.move)}
             <td class={localMove == i ? 'table-danger' : localMove == nextIndex ? 'table-primary' : ''}>{game.count[(i + 1) % 3]}</td>
             <td>
               {move.b}
@@ -93,8 +93,8 @@ function getOutcomeText<T>(text: T[], textBitShift: number, detRandBits: number)
           <th>Players</th>
         </tr>
         {#each game.moves as move, i}
-          {@const score = move.ltw[2] - move.ltw[0]}
-          <tr class:table-primary={game.local && game.local.move === i}>
+          <tr class={{ 'table-primary': game.local && game.local.move === i }}>
+            {const score = $derived(move.ltw[2] - move.ltw[0])}
             <td>{['Rock', 'Paper', 'Scissors'][i]}</td>
             <td>{move.ltw[2]}</td>
             <td>{move.ltw[1]}</td>

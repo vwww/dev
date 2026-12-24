@@ -383,10 +383,12 @@ function handleKey (event: KeyboardEvent, on: boolean): void {
     {#each grid as row, r}
       <tr>
         {#each row as cell, c}
-          {@const cellIsGhost = showGhost.value && !cell && isGhost(curBlock, curBlockIndex, maxR, curC, r, c)}
+          {const cellIsGhost = $derived(showGhost.value && !cell && isGhost(curBlock, curBlockIndex, maxR, curC, r, c))}
           <td
-            class:ghost={cellIsGhost}
-            class:ghostLine={showGhost.value && r >= ghostLines}
+            class={{
+              ghost: cellIsGhost,
+              ghostLine: showGhost.value && r >= ghostLines,
+            }}
             style="background-color:{COLORS[cell || (cellIsGhost ? curColor : 0)]}"
   ></td>
         {/each}

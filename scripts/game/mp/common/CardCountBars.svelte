@@ -10,23 +10,23 @@ const total = $derived(cards.at(-1))
 </script>
 
 {#if total}
-  {@const jokerIndex = cards.length - 2}
-  {@const jokers = cards[jokerIndex]}
+  {const jokerIndex = $derived(cards.length - 2)}
+  {const jokers = $derived(cards[jokerIndex])}
   {#if jokers}
     <span class="badge text-bg-light">{ranks[jokerIndex]}</span>{#if jokers > 1}{' '}&times;{jokers}{/if},
   {/if}
   {total} total.
-  {@const cardsMain = cards.slice(0, -2)}
-  {@const min = BigInt(cardsMain.filter((x) => x).reduce((v, cur) => (v < cur ? v : cur)))}
-  {@const max = BigInt(cardsMain.reduce((v, cur) => (v > cur ? v : cur)))}
-  {@const range = max - min}
   <table class="table table-sm">
     <tbody>
+      {const cardsMain = $derived(cards.slice(0, -2))}
       {#each cardsMain as c, i}
         {#if c}
           <tr>
             <td>{ranks[i]}</td>
             <td class="w-100">
+              {const min = $derived(BigInt(cardsMain.filter((x) => x).reduce((v, cur) => (v < cur ? v : cur))))}
+              {const max = $derived(BigInt(cardsMain.reduce((v, cur) => (v > cur ? v : cur))))}
+              {const range = $derived(max - min)}
               {#if range}
                 <div class="progress-stacked my-1">
                   <div class="progress" style="width: 3.125%">

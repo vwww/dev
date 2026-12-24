@@ -187,7 +187,7 @@ void loadLogic()
               {/each}
             </td>
             <td>
-              <button onclick={() => loadPreset({ ...preset, solution: undefined })} class="btn btn-sm btn-outline-secondary" class:btn-outline-danger={!preset.rules.length}>Puzzle Only</button>
+              <button onclick={() => loadPreset({ ...preset, solution: undefined })} class={['btn btn-sm btn-outline-secondary', { 'btn-outline-danger': !preset.rules.length }]}>Puzzle Only</button>
               {#if preset.solution}
                 <button onclick={() => loadPreset(preset)} class="btn btn-sm btn-outline-primary">Answer</button>
               {/if}

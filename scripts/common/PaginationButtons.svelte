@@ -54,7 +54,7 @@ function* generatePageNumbers (pageCur: number, pageMax: number, showLo: number,
 
 <nav>
   <ul class="pagination justify-content-center">
-    <li class="page-item" class:disabled={pageCur === 1}>
+    <li class={['page-item', { disabled: pageCur === 1 }]}>
       <button class="page-link" onclick={() => onSetPage(pageCur - 1)} aria-label="Previous">
         &lsaquo;
       </button>
@@ -74,7 +74,7 @@ function* generatePageNumbers (pageCur: number, pageMax: number, showLo: number,
         </li>
       {/if}
     {/each}
-    <li class="page-item" class:disabled={pageCur === pageMax}>
+    <li class={['page-item', { disabled: pageCur === pageMax }]}>
       <button class="page-link" onclick={() => onSetPage(pageCur + 1)} aria-label="Next">
         &rsaquo;
       </button>

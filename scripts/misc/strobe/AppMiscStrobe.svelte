@@ -138,7 +138,7 @@ updateWindowSize()
   onblur={() => windowIsBlurred = true}
   onfocus={() => windowIsBlurred = false} />
 
-<div id="strobeContainer" class:invisible={!running} style="text-align:center;background-color:{curColor};opacity:{curOpacity}" ondblclick={stop} role="presentation">
+<div id="strobeContainer" class={{ invisible: !running }} style="text-align:center;background-color:{curColor};opacity:{curOpacity}" ondblclick={stop} role="presentation">
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
   <img onclick={stop} src="seizure/stop.png" alt="Stop">
   <div class="container">

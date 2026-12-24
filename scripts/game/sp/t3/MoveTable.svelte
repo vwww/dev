@@ -82,11 +82,11 @@ function winInfo (i: number, memo: MemoEntry, winnerMap: WinnerMap, result: Winn
   </thead>
   <tbody>
     {#each { length: 9 }, i}
-      {@const made = moveLength > i}
-      {@const hasInfo = made || (moveLength === i && !winner)}
-      {@const memo = hasInfo ? getMemo?.(boardHistory[i]) : undefined}
-      {@const title = memo && memoTitle(memo, winnerMap)}
-      {@const pathText = memo?.[1][0].toLocaleString()}
+      {const made = $derived(moveLength > i)}
+      {const hasInfo = $derived(made || (moveLength === i && !winner))}
+      {const memo = $derived(hasInfo ? getMemo?.(boardHistory[i]) : undefined)}
+      {const title = $derived(memo && memoTitle(memo, winnerMap))}
+      {const pathText = $derived(memo?.[1][0].toLocaleString())}
 
       <tr>
         <td>#{i + 1}</td>
@@ -97,9 +97,9 @@ function winInfo (i: number, memo: MemoEntry, winnerMap: WinnerMap, result: Winn
               onclick={() => modalDetails = title}>{pathText}</button>
           {/if}
         </td>
-        <td class:table-warning={made}>{made ? moveStack[i] + 1 : ''}</td>
+        <td class={{ 'table-warning': made }}>{made ? moveStack[i] + 1 : ''}</td>
         {#each [Winner.P1, Winner.P2, Winner.Tie] as w}
-          {@const [text, className, title] = memo ? winInfo(i, memo, winnerMap, w) : []}
+          {const [text, className, title] = $derived(memo ? winInfo(i, memo, winnerMap, w) : [])}
           <td class="table-{className}" {title}>
             {#if text}
               <button class="btn btn-sm btn-{className}"

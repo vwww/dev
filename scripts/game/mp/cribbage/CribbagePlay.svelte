@@ -82,7 +82,7 @@ const {
           {' '}
         {/each}
         {#if showValueCrib && gameState.crib.length}
-          {@const [value, scoreReasons] = gameState.scoreShow(gameState.crib, gamePhase !== GamePhase.DEAL)}
+          {const [value, scoreReasons] = $derived(gameState.scoreShow(gameState.crib, gamePhase !== GamePhase.DEAL))}
           {#if value}
             <div>
               {gameState.crib.length < 4 ? '≥' : '+'}{value} at show
@@ -97,7 +97,7 @@ const {
       {/if}
     </div>
     {#if playing}
-      {@const isDealer = localPlayer === playerInfo[dealer]}
+      {const isDealer = $derived(localPlayer === playerInfo[dealer])}
       <div><span class="badge text-bg-{isDealer ? '' : 'outline-'}success">{isDealer ? '' : 'NOT '}DEALER</span></div>
     {/if}
     {#if gamePhase !== GamePhase.DEAL}
@@ -121,8 +121,8 @@ const {
         {/each}
       </div>
       {#if showValueHand && myHand.length === 4}
-        {@const [value, scoreReasons] = gameState.scoreShow(myHand, gamePhase !== GamePhase.DEAL)}
         <div>
+          {const [value, scoreReasons] = $derived(gameState.scoreShow(myHand, gamePhase !== GamePhase.DEAL))}
           {gamePhase === GamePhase.DEAL ? '≥' : '+'}{value} at show
           {#if scoreReasons.length}
             (<CribbageScoreReasons {scoreReasons} {colorScheme} />)
@@ -132,8 +132,8 @@ const {
     </div>
     <div class="mb-2">
       {#if gamePhase === GamePhase.DEAL}
-        {@const pn = playerInfo.indexOf(localPlayer)}
         <div class="mb-3">
+          {const pn = $derived(playerInfo.indexOf(localPlayer))}
           You will move {['first (1st)', 'second (2nd)', 'third (3rd)', 'fourth (4th)'][(pn + playerInfo.length - dealer - 1) % playerInfo.length]}
           {#if pn === dealer}
             as the
@@ -154,10 +154,10 @@ const {
               </thead>
               <tbody>
                 {#each myHand as card, i}
-                  {@const sel0 = gameState.discard0 === i}
-                  {@const sel1 = playerInfo.length <= 2 && gameState.discard1 === i}
+                  {const sel0 = $derived(gameState.discard0 === i)}
+                  {const sel1 = $derived(playerInfo.length <= 2 && gameState.discard1 === i)}
                   <tr
-                    class:table-danger={sel0 || sel1}
+                    class={{ 'table-danger': sel0 || sel1 }}
                     onclick={() => (gameState.discardLRU = playerInfo.length <= 2 && gameState.discard1 != i && (!gameState.discardLRU || gameState.discard0 == i))
                       ? (gameState.discard0 = i)
                       : (gameState.discard1 = i)}>
@@ -207,12 +207,13 @@ const {
               <tbody>
                 {#each myHand as card, i}
                   {#if i >= localPlayer.played.length}
-                    {@const value = i - localPlayer.played.length}
-                    {@const newCount = trickCount + cardValue(cardRank(card))}
-                    {@const [scoreDelta, scoreReasons] = gameState.scorePlay(card)}
+                    {const value = $derived(i - localPlayer.played.length)}
+                    {const newCount = $derived(trickCount + cardValue(cardRank(card)))}
                     <tr
-                      class:table-success={gameState.pendingMove === value}
-                      class:table-danger={newCount > 31}
+                      class={{
+                        'table-success': gameState.pendingMove === value,
+                        'table-danger': newCount > 31
+                      }}
                       onclick={() => gameState.pendingMove = value}>
                       <th>
                         <input class="form-check-input" type="radio"
@@ -223,9 +224,10 @@ const {
                       <td>
                         <CribbageCard {card} {colorScheme} />
                       </td>
-                      <td class:table-primary={newCount === 31}>{newCount}</td>
+                      <td class={{ 'table-primary': newCount === 31 }}>{newCount}</td>
                       {#if showValuePlay}
                         <td>
+                          {const [scoreDelta, scoreReasons] = $derived(gameState.scorePlay(card))}
                           {formatScoreDeltaWithFinal(scoreDelta, gameState.scorePlayFinal(newCount, i))}
                           {#if scoreReasons.length}
                             <div>
@@ -238,7 +240,7 @@ const {
                   {/if}
                 {/each}
                 <tr
-                  class:table-warning={gameState.pendingMove === 4}
+                  class={{ 'table-warning': gameState.pendingMove === 4 }}
                   onclick={() => gameState.pendingMove = 4}>
                   <th>
                     <input class="form-check-input" type="radio"
@@ -271,9 +273,9 @@ const {
     <b>Active Players</b>
     <ol class="list-unstyled">
       {#each playerInfo as p, i}
-        {@const isMe = p === localPlayer}
-        {@const outline = isMe ? '' : '-outline'}
+        {const isMe = $derived(p === localPlayer)}
         <li>
+          {const outline = $derived(isMe ? '' : '-outline')}
           <span class="badge text-bg{outline}-{i === turnIndex ? 'primary' : 'secondary'}">{gameState.formatPlayerName(p)}</span>
           <span class="badge text-bg-outline-secondary">{p.score}</span>/{mode.optScoreTarget}
           {#if i === dealer}<span class="badge text-bg{outline}-success">DEALER</span>{/if}
@@ -289,7 +291,7 @@ const {
           {/if}
           {#if isMe && gamePhase === GamePhase.PLAY}
             {#each myHand as card, i}
-              <CribbageCard {card} {colorScheme} outline={i >= localPlayer.played.length} />
+              <CribbageCard {card} {colorScheme} outline={i >= localPlayer!.played.length} />
               {' '}
             {/each}
           {:else}
@@ -317,10 +319,9 @@ const {
       <b>Disconnected Players</b>
       <ol class="list-unstyled">
         {#each playerDiscInfo as p, i}
-          {@const outline = p.isMe ? '' : '-outline'}
           <li>
             #{i + playerInfo.length + 1}:
-            <span class="badge text-bg{outline}-danger">{p.ownerName}</span>
+            <span class="badge text-bg{p.isMe ? '' : '-outline'}-danger">{p.ownerName}</span>
             <span class="badge text-bg-outline-secondary">{p.score}</span>
           </li>
         {/each}

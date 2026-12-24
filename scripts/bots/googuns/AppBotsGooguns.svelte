@@ -91,8 +91,10 @@ data[a:b] = slice from data[a] to data[b-1], with a=0 and b=data.length by defau
 
 <div class="list-group">
   {#each tweets as [tweet, date]}
-    <button type="button" class="list-group-item list-group-item-action"
-      class:active={v.value === tweet}
+    <button type="button" class={[
+        'list-group-item list-group-item-action',
+        { active: v.value === tweet }
+      ]}
       onclick={() => v.value = tweet}>
       <span class="tweet">{tweet}</span>
       <div class="text-muted text-end">{date!.toISOString()}</div>

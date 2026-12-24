@@ -15,7 +15,7 @@ const ot = $derived(leadRequired > 1 ? Math.max(otRaw.value | 0, 0) : 0)
 const maxRound = $derived(n + ot)
 const tableSize = $derived(maxRound + 1)
 
-const memo = $derived((() => {
+const memo = $derived.by((() => {
   const r = Array.from({ length: tableSize }, () => Array(tableSize))
   const maxNoLead = maxRound - leadRequired
   for (let i = 0; i <= maxNoLead; i++) {
@@ -35,31 +35,41 @@ const memo = $derived((() => {
     }
   }
   return r
-})())
+}))
 </script>
 
 <div class="input-group d-flex mb-2" role="group">
   <span class="input-group-text">Presets</span>
   <button
     onclick={() => (nRaw.value = 2, leadRequiredRaw.value = 1)}
-    class:active={nRaw.value == 2 && leadRequiredRaw.value == 1}
-    class="flex-grow-1 btn btn-outline-secondary">Best-of-3</button>
+    class={[
+      'flex-grow-1 btn btn-outline-secondary',
+      { active: nRaw.value == 2 && leadRequiredRaw.value == 1 }
+    ]}>Best-of-3</button>
   <button
     onclick={() => (nRaw.value = 3, leadRequiredRaw.value = 1)}
-    class:active={nRaw.value == 3 && leadRequiredRaw.value == 1}
-    class="flex-grow-1 btn btn-outline-secondary">Best-of-5</button>
+    class={[
+      'flex-grow-1 btn btn-outline-secondary',
+      { active: nRaw.value == 3 && leadRequiredRaw.value == 1 }
+    ]}>Best-of-5</button>
   <button
     onclick={() => (nRaw.value = 10, leadRequiredRaw.value = 1)}
-    class:active={nRaw.value == 10 && leadRequiredRaw.value == 1}
-    class="flex-grow-1 btn btn-outline-secondary">Best-of-19</button>
+    class={[
+      'flex-grow-1 btn btn-outline-secondary',
+      { active: nRaw.value == 10 && leadRequiredRaw.value == 1 }
+    ]}>Best-of-19</button>
   <button
     onclick={() => (nRaw.value = 13, leadRequiredRaw.value = 1)}
-    class:active={nRaw.value == 13 && leadRequiredRaw.value == 1}
-    class="flex-grow-1 btn btn-outline-secondary">Valorant Unrated</button>
+    class={[
+      'flex-grow-1 btn btn-outline-secondary',
+      { active: nRaw.value == 13 && leadRequiredRaw.value == 1 }
+    ]}>Valorant Unrated</button>
   <button
     onclick={() => (nRaw.value = 13, leadRequiredRaw.value = 2, otRaw.value = 2)}
-    class:active={nRaw.value == 13 && leadRequiredRaw.value == 2 && otRaw.value == 2}
-    class="flex-grow-1 btn btn-outline-secondary">Valorant Competitive</button>
+    class={[
+      'flex-grow-1 btn btn-outline-secondary',
+      { active: nRaw.value == 13 && leadRequiredRaw.value == 2 && otRaw.value == 2 }
+    ]}>Valorant Competitive</button>
 </div>
 
 <p>Minimum score to win</p>
@@ -122,7 +132,7 @@ const memo = $derived((() => {
           {#if v == undefined}
             <td></td>
           {:else}
-            {@const balanced = v * (1-v) * 2}
+            {const balanced = $derived(v * (1-v) * 2)}
             <td
               title={`${v}\n${v / (1-v)}:1\n1:${1/v - 1}`}
               style="background-color: hsl({v * v * 180} {40 + balanced * 60} {80 + balanced * 20})">

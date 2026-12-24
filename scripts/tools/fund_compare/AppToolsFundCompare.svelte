@@ -122,7 +122,7 @@ function formatDollarsDiff (dollars: number): string {
 <div class="tab-content">
   <div class="tab-pane show active" id="funds" role="tabpanel" aria-labelledby="funds-tab">
     {#snippet fundEditor(i: number)}
-      {@const fund = comparison[i]}
+      {const fund = $derived(comparison[i])}
       <div class="col-md-6">
         <div class="input-group mb-3">
           <span class="input-group-text">Fund</span>
@@ -130,18 +130,16 @@ function formatDollarsDiff (dollars: number): string {
           <button class="btn btn-outline-primary" onclick={() => comparison = [comparison[1], comparison[0]]}>Swap</button>
         </div>
         {#each fund.taxYears as year, yearIndex}
-          {@const { startPrice, dividends, dividendSplit } = year}
+          {const { startPrice, dividends, dividendSplit } = $derived(year)}
           <div class="card mb-3">
             <div class="card-header">
               <div class="input-group">
                 <input type="number" class="form-control" bind:value={year.year}>
                 <button class="btn btn-outline-danger" onclick={() => fund.taxYears.splice(yearIndex, 1)}>-</button>
-                <button class="btn btn-outline-primary"
-                  class:disabled={!yearIndex}
+                <button class={['btn btn-outline-primary', { disabled: !yearIndex }]}
                   onclick={() => [fund.taxYears[yearIndex - 1], fund.taxYears[yearIndex]] = [fund.taxYears[yearIndex], fund.taxYears[yearIndex - 1]]}
                   >⬆️</button>
-                <button class="btn btn-outline-primary"
-                  class:disabled={yearIndex + 1 >= fund.taxYears.length}
+                <button class={['btn btn-outline-primary', { disabled: yearIndex + 1 >= fund.taxYears.length }]}
                   onclick={() => [fund.taxYears[yearIndex], fund.taxYears[yearIndex + 1]] = [fund.taxYears[yearIndex + 1], fund.taxYears[yearIndex]]}
                   >⬇️</button>
                 <button class="btn btn-outline-secondary"
@@ -149,7 +147,7 @@ function formatDollarsDiff (dollars: number): string {
                   >{year.expanded ? '🔼' : '🔽'}</button>
               </div>
             </div>
-            <div class="card-body" class:d-none={!year.expanded}>
+            <div class={['card-body', { 'd-none': !year.expanded }]}>
               <div class="input-group mb-3">
                 <span class="input-group-text">
                   Initial Investment
@@ -169,12 +167,10 @@ function formatDollarsDiff (dollars: number): string {
                       <span class="input-group-text">$</span>
                       <input type="number" class="form-control text-end" step={STEP_DIST} placeholder="&mdash;" bind:value={dividend[4]}>
                       <button class="btn btn-outline-danger" onclick={() => dividends.splice(dividendIndex, 1)}>-</button>
-                      <button class="btn btn-outline-primary"
-                        class:disabled={!dividendIndex}
+                      <button class={['btn btn-outline-primary', { disabled: !dividendIndex }]}
                         onclick={() => [dividends[dividendIndex - 1], dividends[dividendIndex]] = [dividends[dividendIndex], dividends[dividendIndex - 1]]}
                         >⬆️</button>
-                      <button class="btn btn-outline-primary"
-                        class:disabled={dividendIndex + 1 >= dividends.length}
+                      <button class={['btn btn-outline-primary', { disabled: dividendIndex + 1 >= dividends.length }]}
                         onclick={() => [dividends[dividendIndex], dividends[dividendIndex + 1]] = [dividends[dividendIndex + 1], dividends[dividendIndex]]}
                         >⬇️</button>
                       <button class="btn btn-outline-secondary"
@@ -182,7 +178,7 @@ function formatDollarsDiff (dollars: number): string {
                         >{dividend[6] ? '🔼' : '🔽'}</button>
                     </div>
                   </div>
-                  <div class="card-body" class:d-none={!dividend[6]}>
+                  <div class={['card-body', { 'd-none': !dividend[6] }]}>
                     <div class="input-group mb-2">
                       <span class="input-group-text">Ex Date</span>
                       <input type="date" class="form-control text-end" bind:value={dividend[0]}>
@@ -231,18 +227,18 @@ function formatDollarsDiff (dollars: number): string {
                   <input type="number" class="form-control text-end" min="0" step={STEP_DIST} bind:value={dividendSplit.total}>
                   <button class="btn btn-outline-danger" onclick={() => year.dividendSplit = undefined}>-</button>
                 </div>
-                {@const MUL_TO_INT = 100 / STEP_DIST}
-                {@const MUL_UNDO = STEP_DIST / 100}
-                {@const sumAbove = sum(dividends.map((d) => ((d[4] ?? 0) + (d[5] ?? 0)) * MUL_TO_INT)) * MUL_UNDO}
-                {@const sumBelow = MUL_UNDO * (
+                {const MUL_TO_INT = 100 / STEP_DIST}
+                {const MUL_UNDO = STEP_DIST / 100}
+                {const sumAbove = $derived(sum(dividends.map((d) => ((d[4] ?? 0) + (d[5] ?? 0)) * MUL_TO_INT)) * MUL_UNDO)}
+                {const sumBelow = $derived(MUL_UNDO * (
                   + (dividendSplit?.returnOfCapital ?? 0) * MUL_TO_INT
                   + (dividendSplit?.capitalGains ?? 0) * MUL_TO_INT
                   + (dividendSplit?.otherIncome ?? 0) * MUL_TO_INT
                   + (dividendSplit?.foreignIncome ?? 0) * MUL_TO_INT
                   + (dividendSplit?.foreignTax ?? 0) * MUL_TO_INT
-                )}
-                {@const diffAbove = (sumAbove * MUL_TO_INT - dividendSplit.total * MUL_TO_INT) * MUL_UNDO}
-                {@const diffBelow = (sumBelow * MUL_TO_INT - dividendSplit.total * MUL_TO_INT) * MUL_UNDO}
+                ))}
+                {const diffAbove = $derived((sumAbove * MUL_TO_INT - dividendSplit.total * MUL_TO_INT) * MUL_UNDO)}
+                {const diffBelow = $derived((sumBelow * MUL_TO_INT - dividendSplit.total * MUL_TO_INT) * MUL_UNDO)}
                 <div class="my-2">Sum above: ${sumAbove} <span class="badge text-bg-{diffAbove ? 'danger' : 'secondary'}">{formatDollarsDiff(diffAbove)}</span></div>
                 <div class="my-2">Sum below: ${sumBelow} <span class="badge text-bg-{diffBelow ? 'danger' : 'secondary'}">{formatDollarsDiff(diffBelow)}</span></div>
                 <div class="input-group my-2">
@@ -399,8 +395,8 @@ function formatDollarsDiff (dollars: number): string {
     </div>
     <h2>Comparison</h2>
     {#snippet comparisonTable(name: string, outcomes: OutcomeMatrix[], outcomeIndex: number)}
-      {@const outcome = outcomes[outcomeIndex]}
-      {@const tableSize = outcome.length}
+      {const outcome = $derived(outcomes[outcomeIndex])}
+      {const tableSize = $derived(outcome.length)}
       <div class="col-12">
         <table class="table table-bordered table-hover caption-top w-auto">
           <caption>{name}</caption>
@@ -426,19 +422,18 @@ function formatDollarsDiff (dollars: number): string {
                   <td colspan={i} class="table-secondary"></td>
                 {/if}
                 {#each { length: showStartAsRow.value ? outcome.length - i : i + 1 }, j}
-                  {@const periodStart = showStartAsRow.value ? i : j}
-                  {@const periodOffset = showStartAsRow.value ? j : i - j}
-                  {@const row = outcome[periodStart][1]}
-                  {@const colA = row[0]?.cols[periodOffset]}
-                  {@const colB = row[1]?.cols[periodOffset]}
-                  {@const formatDiff = showDiffAsMultiplier.value ? formatMultiplier : formatPercentChange}
-                  {@const formatGain = showGainAsMultiplier.value ? formatMultiplier : formatPercentChange}
-                  {@const resultA = colA ? formatGain(colA.value) : 'N/A'}
-                  {@const resultB = colB ? formatGain(colB.value) : 'N/A'}
-                  {@const resultDiff = colA && colB ? formatDiff(colA.value / colB.value) : '?'}
+                  {const periodStart = $derived(showStartAsRow.value ? i : j)}
+                  {const periodOffset = $derived(showStartAsRow.value ? j : i - j)}
+                  {const row = $derived(outcome[periodStart][1])}
+                  {const colA = $derived(row[0]?.cols[periodOffset])}
+                  {const colB = $derived(row[1]?.cols[periodOffset])}
+                  {const formatDiff = $derived(showDiffAsMultiplier.value ? formatMultiplier : formatPercentChange)}
+                  {const formatGain = $derived(showGainAsMultiplier.value ? formatMultiplier : formatPercentChange)}
+                  {const resultA = $derived(colA ? formatGain(colA.value) : 'N/A')}
+                  {const resultB = $derived(colB ? formatGain(colB.value) : 'N/A')}
+                  {const resultDiff = $derived(colA && colB ? formatDiff(colA.value / colB.value) : '?')}
                   <td
-                    class="ra"
-                    class:table-warning={selectedPeriod?.[1] == outcomeIndex && selectedPeriod[2] == periodStart && selectedPeriod[3] == periodOffset}
+                    class={['ra', { 'table-warning': selectedPeriod?.[1] == outcomeIndex && selectedPeriod[2] == periodStart && selectedPeriod[3] == periodOffset }]}
                     role="button" onclick={() => selectedPeriod = [name, outcomeIndex, periodStart, periodOffset]}>
                     {#if showResultType.value & 1}<span class="{colA && colB && colA.value != colB.value ? colA.value > colB.value ? 'text-success' : 'text-danger' : ''}">{resultDiff}</span>{/if}
                     {#if showResultType.value == 3}<br>{/if}
@@ -459,14 +454,14 @@ function formatDollarsDiff (dollars: number): string {
       {@render comparisonTable('Registered account', outcomes, 1)}
     </div>
     {#if selectedPeriod}
-      {@const [name, outcomeIndex, r, c] = selectedPeriod}
-      {@const outcome = outcomes[outcomeIndex]}
-      {@const [year0, [rowA, rowB]] = outcome[r]}
-      {@const [year1] = outcome[r + c]}
+      {const [name, outcomeIndex, r, c] = $derived(selectedPeriod)}
+      {const outcome = $derived(outcomes[outcomeIndex])}
+      {const [year0, [rowA, rowB]] = $derived(outcome[r])}
+      {const [year1] = $derived(outcome[r + c])}
       <h2>Details of {name} {year0} {#if year1 != year0}to {year1}{/if}</h2>
       {#snippet details(fundName: string, row?: MatrixRowFund)}
-        {@const cell = row?.cols[c]}
         <div class="col-12">
+          {const cell = $derived(row?.cols[c])}
           {#if cell}
             <table class="table table-bordered table-hover caption-top w-auto">
               <caption>{fundName} ({formatPercentChange(cell.value)})</caption>
@@ -482,8 +477,8 @@ function formatDollarsDiff (dollars: number): string {
                 </tr>
               </thead>
               <tbody>
-                {#each row.lines.slice(0, cell.lineCount).concat(...cell.lineAdditional ?? []) as line}
-                  {@const title = line.breakdown
+                {#each row?.lines.slice(0, cell.lineCount).concat(...cell.lineAdditional ?? []) as line}
+                  {const title = $derived(line.breakdown
                     ?.map((b) => {
                       if (b) {
                         const [amount, title] = b
@@ -491,7 +486,7 @@ function formatDollarsDiff (dollars: number): string {
                       }
                       return ''
                     })
-                    ?.join('\n')}
+                    ?.join('\n'))}
                   <tr {title}>
                     <td>{line.date}</td>
                     <td class="ra">{formatDollars(line.price)}</td>

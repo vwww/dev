@@ -139,7 +139,7 @@ void init()
   <p>Grammar parsed at {grammarTime}</p>
   <div class="input-group my-3">
     <span class="input-group-text">Rule</span>
-    <select class="form-select" class:is-valid={tweetsGrammarTime === grammarTime && grammarRule === tweetsRule} bind:value={grammarRule}>
+    <select class={['form-select', { 'is-valid': tweetsGrammarTime === grammarTime && grammarRule === tweetsRule }]} bind:value={grammarRule}>
       {#each grammar?.productionOrder as e}
         <option>{e}</option>
       {/each}

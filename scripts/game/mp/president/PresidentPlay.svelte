@@ -95,7 +95,7 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
       {/if}
     </div>
     {#if roundState === GameState.ACTIVE && playing}
-      {@const CardCountComponent = showHandBars ? CardCountBars : CardCountInline}
+      {const CardCountComponent = $derived(showHandBars ? CardCountBars : CardCountInline)}
       <div class="my-2">
         <label class="form-check d-inline-block">
           <input type="checkbox" class="form-check-input" bind:checked={showHandBars}>
@@ -105,10 +105,10 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
       </div>
 
       {#if gamePhase === GamePhase.GIVE_CARDS}
-        {@const give2 = (gameState.giveFlags & 2) && gameState.pres >= 0}
-        {@const give1 = (gameState.giveFlags & 1) && gameState.vicePres >= 0}
-        {@const give2me = give2 && playerInfo[gameState.pres].owner === localClient.cn}
-        {@const give1me = give1 && playerInfo[gameState.vicePres].owner === localClient.cn}
+        {const give2 = $derived((gameState.giveFlags & 2) && gameState.pres >= 0)}
+        {const give1 = $derived((gameState.giveFlags & 1) && gameState.vicePres >= 0)}
+        {const give2me = $derived(give2 && playerInfo[gameState.pres].owner === localClient.cn)}
+        {const give1me = $derived(give1 && playerInfo[gameState.vicePres].owner === localClient.cn)}
         <div class="my-2">
           {#if give2me || give1me}
             <div>
@@ -119,16 +119,11 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
               from the {give2me ? 'Scum' : 'High-Scum'}. Give back {give2me ? 'two cards' : 'a card'}:
             </div>
 
-            {@const canGive = gameState.cardCountMine[gameState.give0] && (
-                give1me ||
-                  gameState.cardCountMine[gameState.give1]
-                  && !(gameState.give0 === gameState.give1 && gameState.cardCountMine[gameState.give0] < 2)
-                )}
             <div class="input-group my-2">
               {#snippet giveSelect(t: 'give0' | 'give1')}
                 <select class="form-select" bind:value={gameState[t]}>
                   {#each { length: CardRank.NUM }, i}
-                    {@const c = gameState.cardCountMine[i]}
+                    {const c = $derived(gameState.cardCountMine[i])}
                     {#if c}
                       <option value={i}>{ranks[i]} ({c})</option>
                     {/if}
@@ -139,8 +134,12 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
               {#if give2me}
                 {@render giveSelect('give1')}
               {/if}
-              <button class="btn btn-{canGive ? 'primary' : 'outline-secondary'}"
-                class:disabled={!canGive}
+              {const canGive = $derived(gameState.cardCountMine[gameState.give0] && (
+                  give1me ||
+                    gameState.cardCountMine[gameState.give1]
+                    && !(gameState.give0 === gameState.give1 && gameState.cardCountMine[gameState.give0] < 2)
+                  ))}
+              <button class={[`btn btn-${canGive ? 'primary' : 'outline-secondary'}`, { disabled: !canGive }]}
                 onclick={() => gameState.sendMoveTransfer(gameState.give0, gameState.give1)}>Give</button>
             </div>
           {/if}
@@ -152,32 +151,37 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
           {/if}
         </div>
       {:else if canMove}
-        {@const wantPass = gameState.pendingMoveRank < 0}
-        {@const isScum = playerInfo[turnIndex].role === -2}
-        {@const okRank = wantPass ? trickTurn : gameState.allowRank(gameState.pendingMoveRank, isScum)}
-        {@const rankOutline = okRank ? '' : 'outline-'}
-        {@const maxRank = gameState.revolution ? CardRank.N3 : CardRank.N2}
+        {const wantPass = $derived(gameState.pendingMoveRank < 0)}
+        {const isScum = $derived(playerInfo[turnIndex].role === -2)}
+        {const okRank = $derived(wantPass ? trickTurn : gameState.allowRank(gameState.pendingMoveRank, isScum))}
+        {const rankOutline = $derived(okRank ? '' : 'outline-')}
+        {const maxRank = $derived(gameState.revolution ? CardRank.N3 : CardRank.N2)}
         <div class="my-2 text-center">
           Your move:
           {#if gameState.pendingMoveRankAck < 0}
             <span class="badge text-bg-{trickTurn ? '' : 'outline-'}danger">PASS</span>
           {:else}
-            {@const rank = gameState.pendingMoveRankAck === CardRank.Joker ? maxRank : gameState.pendingMoveRankAck}
+            {const rank = $derived(gameState.pendingMoveRankAck === CardRank.Joker ? maxRank : gameState.pendingMoveRankAck)}
             <span class="badge text-bg-{rankOutline}light">{ranks[rank]}</span> &times;{gameState.pendingMoveBaseAck}{#if gameState.pendingMoveJokersAck}+{gameState.pendingMoveJokersAck}{/if}
             <span class="badge text-bg-outline-{okRank ? 'success' : 'danger'}">{okRank ? 'OK' : 'INVALID'}</span>
           {/if}
         </div>
 
-        {@const showMaxButton = gameState.mode.opt1Fewer2 && trickTurn && trickCount > 1}
+        {const showMaxButton = $derived(gameState.mode.opt1Fewer2 && trickTurn && trickCount > 1)}
         <div class="btn-group d-flex my-2" role="group">
-          <button class="fw-bold w-100 btn btn-{gameState.pendingMoveRankAck < 0 ? '' : 'outline-'}{trickTurn ? 'danger' : 'secondary'}"
-            class:active={wantPass}
+          <button class={[
+              `fw-bold w-100 btn btn-${gameState.pendingMoveRankAck < 0 ? '' : 'outline-'}${trickTurn ? 'danger' : 'secondary'}`,
+              { active: wantPass}
+            ]}
             onclick={() => (gameState.pendingMoveRank = -1, gameState.sendMove())}>Pass</button>
           {#snippet rankButton(i: CardRank)}
-            {@const rank = i == CardRank.Joker ? maxRank : i}
-            {@const cards = gameState.cardCountMine[rank]}
-            <button class="fw-bold w-100 btn btn-{gameState.pendingMoveRankAck === i ? '' : 'outline-'}{(cards ? ['warning', 'info', 'success', 'primary'] : ['danger', 'secondary'])[gameState.allowRank(i, isScum)]}"
-              class:active={gameState.pendingMoveRank === i}
+            {const rank = $derived(i == CardRank.Joker ? maxRank : i)}
+            {const cards = $derived(gameState.cardCountMine[rank])}
+            {const allowRank = $derived(gameState.allowRank(i, isScum))}
+            <button class={[
+                `fw-bold w-100 btn btn-${gameState.pendingMoveRankAck === i ? '' : 'outline-'}${(cards ? ['warning', 'info', 'success', 'primary'] : ['danger', 'secondary'])[allowRank]}`,
+                { active: gameState.pendingMoveRank === i }
+              ]}
               onclick={() => (gameState.setPendingRank(i, cards, i === maxRank), gameState.sendMove())}>{ranks[rank]}{showMaxButton && i === maxRank ? '-' : ''}</button>
           {/snippet}
           {#if showMaxButton && gameState.revolution}
@@ -213,13 +217,13 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
           {/if}
         {:else}
           {#if okRank}
-            {@const rank = gameState.pendingMoveRank === CardRank.Joker ? maxRank : gameState.pendingMoveRank}
-            {@const is1fewer2 = showMaxButton && gameState.pendingMoveRank === maxRank}
-            {@const rankCards = gameState.cardCountMine[rank]}
-            {@const jokers = gameState.cardCountMine[CardRank.Joker]}
+            {const rank = $derived(gameState.pendingMoveRank === CardRank.Joker ? maxRank : gameState.pendingMoveRank)}
+            {const is1fewer2 = $derived(showMaxButton && gameState.pendingMoveRank === maxRank)}
+            {const rankCards = $derived(gameState.cardCountMine[rank])}
+            {const jokers = $derived(gameState.cardCountMine[CardRank.Joker])}
             {#if !trickTurn}
-              {@const min = jokers && gamePhase !== GamePhase.PLAYING_MUST_3 ? 0 : 1}
-              {@const max = Number(rankCards)}
+              {const min = $derived(jokers && gamePhase !== GamePhase.PLAYING_MUST_3 ? 0 : 1)}
+              {const max = $derived(Number(rankCards))}
               {#if min < max}
                 <div class="col">
                   Base Cards
@@ -231,15 +235,15 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
                 </div>
               {/if}
             {/if}
-            {@const trickCountEffective = trickCount - (is1fewer2 ? 1n : 0n)}
-            {@const trickMinCards = trickTurn ? trickCountEffective : 1n}
-            {@const minJokers = trickMinCards > rankCards ? trickMinCards - rankCards : 0}
-            {@const maxJokers = (trickTurn && jokers > trickCountEffective ? trickCountEffective : jokers)}
+            {const trickCountEffective = $derived(trickCount - (is1fewer2 ? 1n : 0n))}
+            {const trickMinCards = $derived(trickTurn ? trickCountEffective : 1n)}
+            {const minJokers = $derived(trickMinCards > rankCards ? trickMinCards - rankCards : 0)}
+            {const maxJokers = ($derived(trickTurn && jokers > trickCountEffective ? trickCountEffective : jokers))}
             {#if minJokers < maxJokers}
-              {@const min = minJokers.toString()}
-              {@const max = maxJokers.toString()}
               <div class="col">
                 Jokers
+                {const min = $derived(minJokers.toString())}
+                {const max = $derived(maxJokers.toString())}
                 <input type="number" class="form-control is-{gameState.pendingMoveJokers === gameState.pendingMoveJokersAck ? '' : 'in'}valid"
                   bind:value={gameState.pendingMoveJokers}
                   onchange={() => gameState.sendMove()}
@@ -268,12 +272,11 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
     <b>Active Players</b>
     <ol class="list-unstyled">
       {#each playerInfo as p, i}
-        {@const isMe = gameState.playerIsMe(p)}
-        {@const outline = isMe ? '' : '-outline'}
         {#if i === gameState.passIndex && playerInfo.length > 1}
           <li><span class="badge text-bg-outline-success">IN</span></li>
         {/if}
         <li>
+          {const outline = $derived(gameState.playerIsMe(p) ? '' : '-outline')}
           <span class="badge text-bg{outline}-{i === turnIndex ? 'primary' : 'secondary'}">{gameState.formatPlayerName(p)}</span>
           {#if i === turnIndex}<span class="badge text-bg{outline}-primary">MOVE</span>{/if}
           {#if p.passed}<span class="badge text-bg{outline}-danger">OUT</span>{/if}
@@ -314,7 +317,7 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
         ]}
       />
 
-      {@const playedCards = Array.from(playedCardGen())}
+      {const playedCards = $derived(Array.from(playedCardGen()))}
       {#if playedCards.length}
       Played Cards
         <CardCountTable

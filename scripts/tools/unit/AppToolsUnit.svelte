@@ -157,7 +157,7 @@ const [convertedUnrounded, convertedSigFigs, convertedPrecision] = $derived.by((
     <p>To</p>
     <select bind:value={curTo} class="form-select" size="12">
       {#each keys(UNITS[curType]) as unit}
-        <option value={unit} class:d-none={unit == curFrom}>{unit}</option>
+        <option value={unit} class={{ 'd-none': unit == curFrom }}>{unit}</option>
       {/each}
     </select>
   </div>
@@ -167,7 +167,7 @@ const [convertedUnrounded, convertedSigFigs, convertedPrecision] = $derived.by((
       <input bind:value={val1} type="text" class="form-control" />
       <span class="input-group-text">{@html uFrom?.[uFrom?.[2] ? 3 : 1] ?? 'units'}</span>
     </div>
-    <div class="input-group" class:d-none={!uFrom?.[2]}>
+    <div class={['input-group', { 'd-none': !uFrom?.[2] }]}>
       <input bind:value={val2} type="text" class="form-control" />
       <span class="input-group-text">{@html uFrom?.[1] ?? ''}</span>
     </div>

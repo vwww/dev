@@ -2,7 +2,8 @@
 import { clamp } from '@/util'
 import { pState } from '@/util/svelte.svelte'
 import { onMount } from 'svelte'
-import { nonpassive } from 'svelte/legacy'
+import { on } from 'svelte/events'
+import type { Attachment } from 'svelte/attachments'
 import * as d from 'decoders'
 
 const NUM_ORBS = 24
@@ -524,6 +525,13 @@ function ontouchmove (event: TouchEvent) {
   mousemove(touch.clientX, touch.clientY)
 }
 
+function nonpassive<K extends keyof HTMLElementEventMap>(
+  type: K,
+  handler: (this: HTMLElement, event: HTMLElementEventMap[K]) => void
+): Attachment<HTMLElement> {
+  return (node) => on(node, type, handler, { passive: false });
+}
+
 onMount(() => {
   context = canvas!.getContext('2d')
   updateCanvasSize()
@@ -537,8 +545,8 @@ onMount(() => {
   <canvas bind:this={canvas} style="width: min(100cqw, 200cqh); height: min(50cqw, 100cqh)"
     {onmousedown}
     {onmousemove}
-    use:nonpassive={['touchstart', () => ontouchstart as EventListener]}
-    use:nonpassive={['touchmove', () => ontouchmove as EventListener]}></canvas>
+    {@attach nonpassive('touchstart', ontouchstart)}
+    {@attach nonpassive('touchmove', ontouchmove)}></canvas>
 </div>
 
 <h2>Settings</h2>
@@ -638,13 +646,13 @@ onMount(() => {
   </thead>
   <tbody>
     {#each orbs.value as orb, i}
-      {@const p = calcPosAtGameTime(orb.orbitDist, orb.orbitBaseAng, tableTime)}
-      {@const v = vel(orb.orbitDist, orb.orbitBaseAng, tableTime)}
-      {@const va = velApprox(orb.orbitDist, orb.orbitBaseAng, tableTime)}
-      {@const vd = vecSubtract(va, v)}
-      {@const a = accel(orb.orbitDist, orb.orbitBaseAng, tableTime)}
-      {@const aa = accelApprox(orb.orbitDist, orb.orbitBaseAng, tableTime)}
-      {@const ad = vecSubtract(aa, a)}
+      {const p = $derived(calcPosAtGameTime(orb.orbitDist, orb.orbitBaseAng, tableTime))}
+      {const v = $derived(vel(orb.orbitDist, orb.orbitBaseAng, tableTime))}
+      {const va = $derived(velApprox(orb.orbitDist, orb.orbitBaseAng, tableTime))}
+      {const vd = $derived(vecSubtract(va, v))}
+      {const a = $derived(accel(orb.orbitDist, orb.orbitBaseAng, tableTime))}
+      {const aa = $derived(accelApprox(orb.orbitDist, orb.orbitBaseAng, tableTime))}
+      {const ad = $derived(vecSubtract(aa, a))}
       <tr>
         <th scope="row">{i}</th>
         <td>{p[0]}, {p[1]}</td>

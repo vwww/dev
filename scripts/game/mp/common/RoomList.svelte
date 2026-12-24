@@ -66,13 +66,13 @@ onDestroy(() => clearTimeout(refreshTimeout))
       <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newRoomModal" disabled={disableNew}>New</button>
     </div>
   </div>
-  <div class="card-body" class:d-none={collapsed} style="overflow-y: scroll; height: 50vh">
+  <div class={['card-body', { 'd-none': collapsed }]} style="overflow-y: scroll; height: 50vh">
     <div class="d-flex align-items-center">
       <div class="flex-grow-1 me-2">
         <ProgressBar startTime={refreshLast} endTime={refreshNext} active />
       </div>
       <button class="btn btn-sm btn-secondary" onclick={() => (setRefreshTimeout(), onRefresh())}>
-        <div class="spinner-border spinner-border-sm" class:d-none={!isRefreshing}></div>
+        <div class={['spinner-border spinner-border-sm', { 'd-none': !isRefreshing }]}></div>
         Refresh
       </button>
     </div>

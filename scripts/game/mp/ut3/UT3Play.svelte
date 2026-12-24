@@ -91,17 +91,15 @@ const showingCurrent = $derived(boardIndex >= ply)
 
   <div class="btn-group d-flex mb-3" role="group">
     <span class="input-group-text">Navigate</span>
-    <button class="w-100 btn btn-secondary"
-      class:disabled={!boardIndex}
+    {const classBegin = $derived(['w-100 btn btn-secondary', { disabled: !boardIndex }])}
+    {const classEnd = $derived(['w-100 btn btn-secondary', { disabled: showingCurrent }])}
+    <button class={classBegin}
       onclick={() => gameState.historyGo(0)}>&laquo;</button>
-    <button class="w-100 btn btn-secondary"
-      class:disabled={!boardIndex}
+    <button class={classBegin}
       onclick={() => gameState.historyGo(boardIndex - 1)}>&lsaquo;</button>
-    <button class="w-100 btn btn-secondary"
-      class:disabled={showingCurrent}
+    <button class={classEnd}
       onclick={() => gameState.historyGo(boardIndex + 1)}>&rsaquo;</button>
-    <button class="w-100 btn btn-secondary"
-      class:disabled={showingCurrent}
+    <button class={classEnd}
       onclick={() => gameState.historyGo(ply)}>&raquo;</button>
   </div>
 

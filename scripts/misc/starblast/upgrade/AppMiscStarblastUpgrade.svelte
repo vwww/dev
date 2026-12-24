@@ -96,7 +96,7 @@ const upgradeInfo = $derived(solve(shipLevel, shipEnergy[0], shipEnergy[1], ship
     <tr>
       <th>{d}</th>
       {#each upgradeTableRow as cell}
-        <td class:table-success={Math.abs(cell[3] - upgradeInfo.bestTimeMax) < 0.001}>
+        <td class={{ 'table-success': Math.abs(cell[3] - upgradeInfo.bestTimeMax) < 0.001 }}>
           {cell[4] & 1 ? '<' : ''}{cell[4] & 2 ? '^' : ''}<br>
           {cell[0].toPrecision(4)}x<br>
           {cell[1].toPrecision(4)}T<br>

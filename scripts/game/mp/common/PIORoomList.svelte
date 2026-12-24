@@ -122,7 +122,7 @@ refreshRooms()
         {/each}
       </tr>
       {#each rooms as room}
-        <tr class:table-info={room.id == (gameRoom as PIOAdapter)?.id}>
+        <tr class={{ 'table-info': room.id == (gameRoom as PIOAdapter)?.id }}>
           <td><button class="btn btn-outline-primary btn-small" onclick={() => tryConnect(async (conn) => conn.joinRoom(room.id, joinData))}>Join</button></td>
           {#each columns as column}
             <td title={column[2] ? column[2](room) : ''}>{column[1](room)}</td>
