@@ -273,8 +273,8 @@ const {
     <b>Active Players</b>
     <ol class="list-unstyled">
       {#each playerInfo as p, i}
-        {const isMe = $derived(p === localPlayer)}
         <li>
+          {const isMe = $derived(p === localPlayer)}
           {const outline = $derived(isMe ? '' : '-outline')}
           <span class="badge text-bg{outline}-{i === turnIndex ? 'primary' : 'secondary'}">{gameState.formatPlayerName(p)}</span>
           <span class="badge text-bg-outline-secondary">{p.score}</span>/{mode.optScoreTarget}

@@ -141,13 +141,15 @@ export function getCardName (card: number, ll: boolean): string | number {
       <div class="col-12">
         <p>Discard a card:</p>
         <div class="d-flex gap-2 mb-3">
+          {const moveColor0 = $derived(moveColor(myHand, myAltMove))}
+          {const moveColor1 = $derived(moveColor(myAltMove, myHand))}
           <button class={[
-              `fw-bold w-100 btn btn-outline-${moveColor(myHand, myAltMove)}`,
+              `fw-bold w-100 btn btn-outline-${moveColor0}`,
               { active: pendingMoveUseHand }
             ]}
             onclick={() => gameState.sendMoveUseHand(true)}>{getCardName(myHand, ll)}</button>
           <button class={[
-              `fw-bold w-100 btn btn-outline-${moveColor(myAltMove, myHand)}`,
+              `fw-bold w-100 btn btn-outline-${moveColor1}`,
               { active: !pendingMoveUseHand }
             ]}
             onclick={() => gameState.sendMoveUseHand(false)}>{getCardName(myAltMove, ll)}</button>

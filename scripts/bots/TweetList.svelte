@@ -2,10 +2,11 @@
 import { pState } from '@/util/svelte.svelte'
 import { slide } from 'svelte/transition'
 
-export type Tweet = [tweet: string, time?: Date]
+export type Tweet = [tweet: string, time: Date]
+export type TweetTimeOptional = [tweet: string, time?: Date]
 
 interface Props {
-  tweets: Tweet[]
+  tweets: TweetTimeOptional[]
   alwaysShowFull?: boolean
 }
 

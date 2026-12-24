@@ -115,9 +115,9 @@ export const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q
             ]}
             onclick={() => (gameState.pendingMoveClaim = -1, gameState.sendMove())}>Pass</button>
           {#each { length: CardRank.NUM - 1 }, i}
-            {const ok = $derived(gameState.allowRank(i))}
+            {const color = $derived(gameState.allowRank(i) ? 'primary' : 'secondary')}
             <button class={[
-                `fw-bold w-100 btn btn-${gameState.pendingMoveClaimAck == i ? '' : 'outline-'}${ok ? 'primary' : 'secondary'}`,
+                `fw-bold w-100 btn btn-${gameState.pendingMoveClaimAck == i ? '' : 'outline-'}${color}`,
                 { active: gameState.pendingMoveClaim == i }
               ]}
               onclick={() => (gameState.pendingMoveClaim = i, gameState.sendMove())}>{ranks[i]}</button>

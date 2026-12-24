@@ -97,7 +97,7 @@ data[a:b] = slice from data[a] to data[b-1], with a=0 and b=data.length by defau
       ]}
       onclick={() => v.value = tweet}>
       <span class="tweet">{tweet}</span>
-      <div class="text-muted text-end">{date!.toISOString()}</div>
+      <div class="text-muted text-end">{date.toISOString()}</div>
     </button>
   {/each}
 </div>

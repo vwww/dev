@@ -68,7 +68,7 @@ let leaderboardTab: HTMLElement | undefined = $state()
 let problemTab: HTMLElement | undefined = $state()
 
 let problemPageNum = $state(PROBLEM_SPECIAL)
-let problemPageTextarea: HTMLTextAreaElement | undefined = $state()
+let problemPageTextarea: HTMLTextAreaElement
 let problemPageLang = $state('Python 3')
 let problemPageHint = $state(0)
 let problemPageRecent = $state(true)
@@ -259,7 +259,7 @@ onMount(() => (window as any).jQuery ||= jQuery)
     </div>
 
     <div class="mb-2">
-      <button class="btn btn-lg btn-primary" onclick={() => problemPageHint = problemPageTextarea!.value ? 2 : 3}>Submit</button>
+      <button class="btn btn-lg btn-primary" onclick={() => problemPageHint = problemPageTextarea.value ? 2 : 3}>Submit</button>
       <button class="btn btn-secondary" onclick={() => problemPageHint = 1}>Hint</button>
     </div>
 

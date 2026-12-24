@@ -177,9 +177,9 @@ export const ranks = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A
           {#snippet rankButton(i: CardRank)}
             {const rank = $derived(i == CardRank.Joker ? maxRank : i)}
             {const cards = $derived(gameState.cardCountMine[rank])}
-            {const allowRank = $derived(gameState.allowRank(i, isScum))}
+            {const color = $derived((cards ? ['warning', 'info', 'success', 'primary'] : ['danger', 'secondary'])[gameState.allowRank(i, isScum)])}
             <button class={[
-                `fw-bold w-100 btn btn-${gameState.pendingMoveRankAck === i ? '' : 'outline-'}${(cards ? ['warning', 'info', 'success', 'primary'] : ['danger', 'secondary'])[allowRank]}`,
+                `fw-bold w-100 btn btn-${gameState.pendingMoveRankAck === i ? '' : 'outline-'}${color}`,
                 { active: gameState.pendingMoveRank === i }
               ]}
               onclick={() => (gameState.setPendingRank(i, cards, i === maxRank), gameState.sendMove())}>{ranks[rank]}{showMaxButton && i === maxRank ? '-' : ''}</button>
