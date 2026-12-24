@@ -3,7 +3,6 @@ import { clamp } from '@/util'
 import { pState } from '@/util/svelte.svelte'
 import { onMount } from 'svelte'
 import { on } from 'svelte/events'
-import type { Attachment } from 'svelte/attachments'
 import * as d from 'decoders'
 
 const NUM_ORBS = 24
@@ -525,13 +524,6 @@ function ontouchmove (event: TouchEvent) {
   mousemove(touch.clientX, touch.clientY)
 }
 
-function nonpassive<K extends keyof HTMLElementEventMap>(
-  type: K,
-  handler: (this: HTMLElement, event: HTMLElementEventMap[K]) => void
-): Attachment<HTMLElement> {
-  return (node) => on(node, type, handler, { passive: false });
-}
-
 onMount(() => {
   context = canvas!.getContext('2d')
   updateCanvasSize()
@@ -545,8 +537,8 @@ onMount(() => {
   <canvas bind:this={canvas} style="width: min(100cqw, 200cqh); height: min(50cqw, 100cqh)"
     {onmousedown}
     {onmousemove}
-    {@attach nonpassive('touchstart', ontouchstart)}
-    {@attach nonpassive('touchmove', ontouchmove)}></canvas>
+    {@attach (node) => on(node, 'touchstart', ontouchstart, { passive: false })}
+    {@attach (node) => on(node, 'touchmove', ontouchmove, { passive: false })}></canvas>
 </div>
 
 <h2>Settings</h2>

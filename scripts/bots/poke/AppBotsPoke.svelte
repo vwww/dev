@@ -212,22 +212,20 @@ const highchartsOptions: Highcharts.Options = $derived({
   ]
 })
 
-function highcharts (node: HTMLElement, config: Highcharts.Options) {
-  const chart = Highcharts.chart(node, config)
+function highcharts (getConfig: () => Highcharts.Options) {
+  return (node: HTMLElement) => {
+    const chart = Highcharts.chart(node, getConfig())
 
-  const resizeObserver = new ResizeObserver(() => chart.reflow())
+    const resizeObserver = new ResizeObserver(() => chart.reflow())
 
-  resizeObserver.observe(node)
+    resizeObserver.observe(node)
 
-  return {
-    update (config: Highcharts.Options) {
-      chart.update(config, true, true)
-    },
+    $effect(() => chart.update(getConfig(), true, true))
 
-    destroy () {
+    return () => {
       resizeObserver.disconnect()
       chart.destroy()
-    },
+    }
   }
 }
 </script>
@@ -272,7 +270,7 @@ function highcharts (node: HTMLElement, config: Highcharts.Options) {
 </div>
 
 <h2>Opponent Distribution</h2>
-<div use:highcharts={highchartsOptions}></div>
+<div {@attach highcharts(() => highchartsOptions)}></div>
 
 <h2>Leaderboard of Losers (LOL)</h2>
 
