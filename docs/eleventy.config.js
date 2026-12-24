@@ -69,6 +69,7 @@ export default function (eleventyConfig) {
 		}
 	}
 	let postCollections
+	eleventyConfig.on('eleventy.before', () => postCollections = undefined)
 	for (const c of [
 		'postsByTag',
 		'postTagsByName',
