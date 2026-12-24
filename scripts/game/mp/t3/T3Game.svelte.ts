@@ -70,7 +70,7 @@ export class T3Game extends TwoPlayerTurnGame {
   sendDrawOffer (): void { this.sendf('i', C2S.OFFER_DRAW) }
   sendDrawReject (): void { this.sendf('i', C2S.REJECT_DRAW) }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

@@ -135,7 +135,7 @@ export class SlimeGame extends RealTimeGame<SlimeClient> {
   sendActive (): void { this.sendf('i', C2S.ACTIVE) }
   sendMove (n: number): void { this.sendf('i2', C2S.MOVE, n) }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

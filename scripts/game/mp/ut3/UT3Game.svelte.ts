@@ -92,7 +92,7 @@ export class UT3Game extends TwoPlayerTurnGame {
     this.boardIndex = clamp(index, 0, this.moveHistory.length)
   }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

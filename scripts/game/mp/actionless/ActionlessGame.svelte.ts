@@ -86,7 +86,7 @@ export class ActionlessGame extends OneTurnGame<ActionlessClient, ActionlessGame
   sendActive (): void { this.sendf('i', C2S.ACTIVE) }
   sendReady (): void { this.sendf('i', C2S.READY) }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

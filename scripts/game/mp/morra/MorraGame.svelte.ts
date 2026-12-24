@@ -127,7 +127,7 @@ export class MorraGame extends OneTurnGame<MorraClient, MorraGameHistory> {
   sendReady (): void { this.sendf('i', C2S.READY) }
   sendMove (): void { this.sendf('iU', C2S.MOVE, BigInt(this.pendingMove)) }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

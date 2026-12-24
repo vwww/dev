@@ -103,7 +103,7 @@ export abstract class CommonGame<C extends CommonClient> {
   }
 
   // #region Receive
-  abstract MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void>
+  abstract MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void | undefined>
 
   protected abstract processWelcomeMode (m: ByteReader): void
   protected abstract processWelcomeGame (m: ByteReader): void

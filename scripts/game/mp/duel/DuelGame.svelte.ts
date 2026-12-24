@@ -104,7 +104,7 @@ export class DuelGame extends RealTimeGame<DuelClient> {
     this.sendf('ic4', C2S.MOVE, x >> 8, x & 0xff, y >> 8, y & 0xff)
   }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

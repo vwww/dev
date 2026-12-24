@@ -308,7 +308,7 @@ export class PresidentGame extends RoundRobinGame<PresidentClient, PresidentPlay
   sendMoveTransfer (a: number, b: number): void { this.sendf('i3', C2S.MOVE_TRANSFER, a, b) }
   sendMoveEnd (): void { this.sendf('i', C2S.MOVE_END) }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

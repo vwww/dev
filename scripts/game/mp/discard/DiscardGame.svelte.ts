@@ -221,7 +221,7 @@ export class DiscardGame extends RoundRobinGame<DiscardClient, DiscardPlayerInfo
   sendMoveGuess (guess: number): void { this.sendf('i2', C2S.MOVE_GUESS, guess) }
   sendMoveEnd (): void { this.sendf('i', C2S.MOVE_END) }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,

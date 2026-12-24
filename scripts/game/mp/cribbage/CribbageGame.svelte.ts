@@ -249,7 +249,7 @@ export class CribbageGame extends RoundRobinGame<CribbageClient, CribbagePlayerI
   sendMovePlay (): void { this.sendf('ic', C2S.MOVE_PLAY, this.pendingMove) }
   sendMoveReady (): void { this.sendf('i', this.gamePhase === GamePhase.PRE ? C2S.MOVE_PRE : C2S.MOVE_POST) }
 
-  MESSAGE_HANDLERS: Record<number, (this: this, m: ByteReader) => void> = {
+  override MESSAGE_HANDLERS = {
     [S2C.WELCOME]: this.processWelcome,
     [S2C.JOIN]: this.processJoin,
     [S2C.LEAVE]: this.processLeave,
