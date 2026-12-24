@@ -29,7 +29,7 @@ export function generateHistory (raw: ModInfo, rawBase?: ModInfo): ModHistory {
   type ModEventTimed = ModEventBase & { time: number }
   type ModEventTimedSpec = ModEventTimed & { mod_id: string }
 
-  const overrides: Partial<Record<string, ModEventTimed[]>> = {
+  const overrides: Record<string, ModEventTimed[] | undefined> = {
     useries: [{ add: true, time: 1528459800000 }],
     battleroyale: [{ add: true, time: 1511530440000 }],
     racing: [
@@ -37,58 +37,53 @@ export function generateHistory (raw: ModInfo, rawBase?: ModInfo): ModHistory {
       { time: 1592486063588, prop: 'active', oldVal: true },
     ],
     prototypes: [
-      { time: 1553777807000, add: true },
       { time: 1578454316626, prop: 'active', oldVal: true },
     ],
     rumble: [
-      { time: 1599209592000, add: true },
       { time: 1615100000000, prop: 'active_duration', oldVal: 8 }, // unknown timestamp
       { time: 1634902500000, prop: 'active_duration', oldVal: 6 },
     ],
     ctf: [
-      { time: 1602235325000, add: true },
       { time: 1625000000000, prop: 'active', oldVal: true }, // unknown timestamp
       { time: 1634902400000, prop: 'active', oldVal: false }, // unknown timestamp
       { time: 1634902500000, prop: 'active_duration', oldVal: 8 },
       { time: 1648729800000, prop: 'author', oldVal: '45rfew and Bhpsngum' },
     ],
     mcst: [
-      { time: 1612516370000, add: true },
       { time: 1637498700000, prop: 'active_duration', oldVal: 4 },
     ],
     escalation: [
-      { time: 1637939475000, add: true },
       { time: 1689778537000, prop: 'active', oldVal: true },
     ],
   }
 
-  const rawBaseMap: Partial<Record<string, ModData>> = Object.fromEntries((rawBase ?? []).map((d) => [d.mod_id, d]))
+  const rawBaseMap: Record<string, ModData | undefined> = Object.fromEntries((rawBase ?? []).map((d) => [d.mod_id, d]))
   const events: ModEventTimedSpec[] = []
   for (const m of raw) {
     if (m.mod_id === 'none' && m.title === 'Starblast Prototypes') {
       m.mod_id = 'prototypes'
     }
 
-    const { mod_id } = m
+    const { mod_id, date_created } = m
 
     const override = overrides[mod_id]
+    if (!override?.[0].add) {
+      events.push({
+        add: true,
+        time: date_created,
+        mod_id,
+      })
+    }
     if (override) {
       events.push(...override.map((e) => ({
         ...e,
         mod_id,
       })))
-    } else {
-      events.push({
-        add: true,
-        time: m.date_created,
-        mod_id,
-      })
     }
 
-    if (!m.featured) {
+    if (date_created < SB_CACHE_TIME) {
       events.push({
-        add: false,
-        time: (override?.[0].time ?? m.date_created) + 28 * 86400000,
+        time: (override?.[0].add ? override[0].time : date_created) + 28 * 86400000,
         mod_id,
         prop: 'featured',
         oldVal: true,
