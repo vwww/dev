@@ -119,9 +119,8 @@ mdate: 2023-01-21 23:31:21 -0700
 	</div>
 
 <!-- scripts -->
-{%- for file in manifest.js.misc_ilf %}
-<script src="{{assets}}dist/{{ file }}.js"></script>
-{%- endfor %}
+{%- from 'bundle.html' import js with context -%}
+{{ js('misc_ilf') }}
 {% include '_scripts.html' %}
 
 </body>

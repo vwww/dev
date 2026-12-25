@@ -26,9 +26,8 @@ mdate: 2016-08-20 18:58:00 -0600
 			</thead>
 			<tbody id="leaderboard"></tbody>
 		</table>
-		{%- for file in manifest.js.bots_poke_old %}
-		<script src="dist/{{ file }}.js"></script>
-		{%- endfor %}
+		{%- from 'bundle.html' import js with context -%}
+		{{ js('bots_poke_old') }}
 		{% include '_scripts.html' %}
 	</body>
 </html>

@@ -1,0 +1,11 @@
+{% macro js(entry) %}
+  {%- for file in manifest.js[entry] %}
+    <script src="{{assets}}dist/{{ file }}.js"></script>
+  {%- endfor %}
+{% endmacro %}
+
+{% macro jsMany(entries, extra=['global']) %}
+  {%- for entry in extra.concat(entry or []) %}
+    {{ js(entry) }}
+  {%- endfor %}
+{% endmacro %}

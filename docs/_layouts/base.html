@@ -92,11 +92,8 @@
     </footer>
 
     <!-- Scripts -->
-    {%- for entry in ['global'].concat(entry or []) %}
-      {%- for file in manifest.js[entry] %}
-      <script src="{{assets}}dist/{{ file }}.js"></script>
-      {%- endfor %}
-    {%- endfor %}
+    {%- from 'bundle.html' import jsMany with context -%}
+    {{ jsMany(entry) }}
     {%- if page_url.startsWith('/blog/') %}
     <script>
       window.MathJax = {
