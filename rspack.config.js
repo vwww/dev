@@ -7,9 +7,21 @@ import { RspackManifestPlugin } from 'rspack-manifest-plugin'
 const __dirname = import.meta.dirname
 const devMode = process.env.NODE_ENV !== 'production'
 
+const STANDALONE = new Set([
+  'global',
+  'bots_poke_old',
+  'misc_ilf',
+  'xkcd_map',
+])
+
 const entry = {}
 for (let e of fg.sync('*.ts', { cwd: path.resolve(__dirname, 'scripts') })) {
-  entry[e.slice(0, -3)] = './scripts/' + e
+  const path = './scripts/' + e
+  const name = e.slice(0, -3)
+  entry[name] = STANDALONE.has(name) ? path : {
+    import: path,
+    dependOn: 'global',
+  }
 }
 
 export default {
@@ -75,7 +87,7 @@ export default {
   plugins: [
     new RspackManifestPlugin({
       fileName: path.resolve(__dirname, 'docs/_data/manifest.json'),
-      generate (_seed, _files, entrypoints) {
+      generate (seed, _files, entrypoints) {
         const js = {}
         const css = {}
         const unknown = {}
@@ -92,20 +104,13 @@ export default {
           }
         }
 
-        const globalSet = new Set(js.global ?? [])
-        const jsNoGlobal = Object.fromEntries(
-          Object.entries(js)
-            .map(([k, v]) => [k, v.filter((f) => !globalSet.has(f))])
-        )
-
         return {
+          ...seed,
           js,
-          jsNoGlobal,
           css,
-          unknown
+          unknown,
         }
       },
-      serialize: JSON.stringify,
     }),
     new rspack.CssExtractRspackPlugin({
       filename: '[name]', // [name] already has .css suffix
@@ -116,7 +121,6 @@ export default {
   optimization: {
     moduleIds: 'natural', // 'size',
     chunkIds: 'natural', // 'total-size',
-    runtimeChunk: 'single',
     splitChunks: {
       chunks: devMode ? 'async' : 'all',
     },

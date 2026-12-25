@@ -92,11 +92,8 @@
     </footer>
 
     <!-- Scripts -->
-    {%- for file in manifest.js.global %}
-      <script src="{{assets}}dist/{{ file }}.js"></script>
-    {%- endfor %}
-    {%- for entry in entry | to_array %}
-      {%- for file in manifest.jsNoGlobal[entry] %}
+    {%- for entry in ['global'].concat(entry or []) %}
+      {%- for file in manifest.js[entry] %}
       <script src="{{assets}}dist/{{ file }}.js"></script>
       {%- endfor %}
     {%- endfor %}
