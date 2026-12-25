@@ -36,7 +36,6 @@ export default function (eleventyConfig) {
 	})
 	eleventyConfig.addFilter('excerpt', (content) => content.split(EXCERPT_SEPARATOR)[0])
 	eleventyConfig.addFilter('has_excerpt', (content) => content.includes(EXCERPT_SEPARATOR))
-	eleventyConfig.addFilter('get_3d', (arr, key) => arr.find((v) => v[0] == key)[1])
 
 	eleventyConfig.setNunjucksEnvironmentOptions({
 		throwOnUndefined: true,

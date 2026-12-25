@@ -7,7 +7,7 @@ https://vwww.github.io/3d/{{ area }}/{{ p }}{% if t %}_{% endif %}/{{ k }}.png
 {%- endmacro -%}
 
 {%- set active_area = data.areas[area] -%}
-{%- set active_page = active_area.pages | get_3d(view) -%}
+{%- set active_page = active_area.pages | selectattr(0, 'equalto', view) | first | last -%}
 {%- set loc = base + '/misc/3d/' -%}
 
 {%- include 'breadcrumbs.html' -%}
