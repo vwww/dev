@@ -123,7 +123,7 @@ export default {
     chunkIds: 'natural', // 'total-size',
     splitChunks: {
       chunks: devMode ? 'async' : 'all',
-      minSize: 1024,
+      minSize: 2 ** 11, // 2 KiB
     },
   },
   performance: {
