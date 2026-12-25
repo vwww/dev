@@ -116,6 +116,7 @@ export default {
   optimization: {
     moduleIds: 'natural', // 'size',
     chunkIds: 'natural', // 'total-size',
+    runtimeChunk: 'single',
     splitChunks: {
       chunks: devMode ? 'async' : 'all',
     },
