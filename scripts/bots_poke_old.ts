@@ -1,8 +1,7 @@
 import { render, cancel } from '@/vendor/timeago'
 
 import type { PokeInfo, TaggedPokeInfo } from './bots/poke/PokeInfo'
-import type { PokeSource } from './bots/poke/PokeSource'
-import PokeSourceFirebase from './bots/poke/PokeSourceFirebase'
+import PokeSourceFirebase, { type PokeSource } from './bots/poke/PokeSourceFirebase'
 
 // Handle updated poke data
 function updateData (data: Record<string, PokeInfo>): void {

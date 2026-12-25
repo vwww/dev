@@ -3,8 +3,7 @@ import Entry from './Entry.svelte'
 
 import { type EntryInfo, parseEntry } from './EntryInfo'
 import type { PokeInfo } from './PokeInfo'
-import type { PokeSource } from './PokeSource'
-import PokeSourceFirebase from './PokeSourceFirebase'
+import PokeSourceFirebase, { type PokeSource } from './PokeSourceFirebase'
 
 import { onMount } from 'svelte'
 import { pState } from '@/util/svelte.svelte'
@@ -93,10 +92,13 @@ function updateInfo (pokes: number, ticks: number): void {
 
 onMount(() => {
   const pokeSource: PokeSource = new PokeSourceFirebase()
-  pokeSource.onInfoUpdate(updateInfo)
-  pokeSource.onPokeUpdate(updatePoke)
+  const subs = [
+    pokeSource.onInfoUpdate(updateInfo),
+    pokeSource.onPokeUpdate(updatePoke),
+  ]
 
   return () => {
+    subs.forEach((unsubscribe) => unsubscribe())
     pokeSource.destroy()
   }
 })

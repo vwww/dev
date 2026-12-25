@@ -1,8 +1,13 @@
 import type { PokeInfo } from './PokeInfo'
-import type { PokeSource } from './PokeSource'
 
 import { deleteApp, type FirebaseApp, type FirebaseOptions, initializeApp } from 'firebase/app'
-import { getDatabase, ref, onValue } from 'firebase/database'
+import { getDatabase, ref, onValue, type Unsubscribe } from 'firebase/database'
+
+export interface PokeSource {
+  onInfoUpdate (updateInfo: (pokes: number, ticks: number) => void): Unsubscribe
+  onPokeUpdate (updatePoke: (pokes: Record<string, PokeInfo>) => void): Unsubscribe
+  destroy (): void
+}
 
 export default class PokeSourceFirebase implements PokeSource {
   private readonly firebaseApp: FirebaseApp
@@ -14,7 +19,7 @@ export default class PokeSourceFirebase implements PokeSource {
     this.firebaseApp = initializeApp(config)
   }
 
-  onInfoUpdate (updateInfo: (pokes: number, ticks: number) => void): () => void {
+  onInfoUpdate (updateInfo: (pokes: number, ticks: number) => void): Unsubscribe {
     const db = getDatabase(this.firebaseApp)
     const r = ref(db, 'info')
 
@@ -28,7 +33,7 @@ export default class PokeSourceFirebase implements PokeSource {
     })
   }
 
-  onPokeUpdate (updatePoke: (pokes: Record<string, PokeInfo>) => void): () => void {
+  onPokeUpdate (updatePoke: (pokes: Record<string, PokeInfo>) => void): Unsubscribe {
     const db = getDatabase(this.firebaseApp)
     const pokeRef = ref(db, 'poke')
     // const pokeQuery = query(pokeRef, orderByChild('time'))
