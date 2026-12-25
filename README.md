@@ -35,4 +35,8 @@ Dependencies can be updated:
 - Vendored JS packages
   - `timeago`: custom `v4.3.1` (last updated: 2026-12-24)
   - `simperium`: `v0.1` (last updated: 2023-01-30)
-  - `PlayerIOClient`: `v3.9.0` from `PlayerIO SDK.s2fG8FIPhRjoY9VN8wEadg.zip` (last updated: 2025-07-29)
+  - `PlayerIOClient`: `v3.9.0` from `PlayerIO SDK.s2fG8FIPhRjoY9VN8wEadg.zip` (last updated: 2026-12-25)
+- Pinned JS packages
+  - `mathjax`: 4.1.3 (last updated: 2026-12-25)
+  - `html5shiv`: 3.7.3 (last updated: 2026-12-25)
+  - `respond.js`: 1.4.2 (last updated: 2026-12-25)
