@@ -26,6 +26,8 @@ data:
       name: Coffee maker.dwg
       pages:
         - [base, Overview]
+        - [cam1, Camera1]
+        - [cam2, Camera2]
         - [0, 0 deg cam]
         - [30, 30 deg cam]
         - [60, 60 deg cam]
@@ -37,8 +39,6 @@ data:
         - [240, 240 deg cam]
         - [270, 270 deg cam]
         - [300, 300 deg cam]
-        - [cam1, Camera1]
-        - [cam2, Camera2]
     diaphanous:
       name: Diaphanous house.dwg
       pages:
