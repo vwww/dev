@@ -1,5 +1,4 @@
-import $ from 'jquery'
-import 'timeago'
+import { render, cancel } from '@/vendor/timeago'
 
 import type { PokeInfo, TaggedPokeInfo } from './bots/poke/PokeInfo'
 import type { PokeSource } from './bots/poke/PokeSource'
@@ -8,7 +7,7 @@ import PokeSourceFirebase from './bots/poke/PokeSourceFirebase'
 // Handle updated poke data
 function updateData (data: Record<string, PokeInfo>): void {
   // Remove timeago
-  $('.poke-time').timeago('dispose')
+  document.querySelectorAll('.poke-time').forEach((node) => cancel(node as HTMLElement))
 
   // Map pokes to array
   const pokes: TaggedPokeInfo[] = []
@@ -36,14 +35,20 @@ function updateData (data: Record<string, PokeInfo>): void {
     .join('')
 
   // Update leaderboard text
-  $('#leaderboard').html(newHTML)
+  document.getElementById('leaderboard')!.innerHTML = newHTML
 
   // Restore timeago
-  $('.poke-time').timeago()
+  render(document.querySelectorAll('.poke-time'))
 }
 
-// Initialization script
-$(() => {
+// Initalization script
+function init (): void {
   const pokeSource: PokeSource = new PokeSourceFirebase()
   pokeSource.onPokeUpdate(updateData)
-})
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init)
+} else {
+  init()
+}

@@ -1,10 +1,9 @@
 <script lang="ts">
-import jQuery from 'jquery'
-import 'timeago'
+import { render, cancel } from '@/vendor/timeago'
 
 import JSSHA256 from 'jssha/dist/sha256'
 
-import { onDestroy, onMount } from 'svelte'
+import { onDestroy } from 'svelte'
 import { type EntryInfo, TieType } from './EntryInfo'
 
 interface Props {
@@ -33,19 +32,12 @@ const rank = $derived(entry.rank[rankIndex])
 const rankOther = $derived(entry.rank[rankIndexOther])
 const time = $derived(new Date(entry.time * 1000))
 
-let timeAgoElement: HTMLSpanElement | undefined = $state()
+let timeAgoElement: HTMLSpanElement
 
-function timeAgoStart () {
-  jQuery(timeAgoElement!).timeago()
-}
-
-function timeAgoStop () {
-  jQuery(timeAgoElement!).timeago()
-}
-
-onMount(timeAgoStart)
-onDestroy(timeAgoStop)
-$effect(() => (entry.time, timeAgoStop(), timeAgoStart()))
+onDestroy(function () {
+  cancel(timeAgoElement)
+})
+$effect(() => (entry.time, render(timeAgoElement), undefined))
 </script>
 
 <li class={{ indent: tie > 1 }}>

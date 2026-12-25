@@ -31,11 +31,9 @@
     "@rspack/core": "^2.3.7",
     "@types/bootstrap": "^5.2.11",
     "@types/d3": "^7.4.3",
-    "@types/jquery": "^3.5.34",
     "@types/leaflet": "^1.9.23",
     "@types/leaflet-fullscreen": "^1.0.10",
     "@types/packery": "^1.4.37",
-    "@types/timeago": "^1.6.3",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.77.0",
     "concurrently": "^10.1.0",
@@ -70,7 +68,6 @@
     "decoders": "^2.13.1",
     "firebase": "^13.5.1",
     "highcharts": "^13.1.1",
-    "jquery": "^3.8.0",
     "jssha": "^3.3.3",
     "leaflet": "^1.9.4",
     "leaflet-fullscreen": "^1.0.2",
@@ -78,7 +75,6 @@
     "leaflet-minimap": "^3.6.1",
     "packery": "^3.0.0",
     "svelte": "^5.63.0",
-    "svg-pan-zoom": "^3.6.2",
-    "timeago": "^1.6.7"
+    "svg-pan-zoom": "^3.6.2"
   }
 }

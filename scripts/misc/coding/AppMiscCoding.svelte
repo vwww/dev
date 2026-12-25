@@ -1,7 +1,5 @@
 <script lang="ts">
-import jQuery from 'jquery'
-
-import { onMount } from 'svelte'
+import { Tab } from 'bootstrap'
 
 import PaginationButtons from '@/common/PaginationButtons.svelte'
 import langListRaw from './languages.json'
@@ -76,16 +74,16 @@ let problemPageRecent = $state(true)
 let userModalUID = $state(1)
 
 function showProblems (): void {
-  jQuery(problemsTab).tab('show')
+  Tab.getOrCreateInstance(problemsTab).show()
 }
 
 function showLeaderboard (): void {
-  jQuery(leaderboardTab).tab('show')
+  Tab.getOrCreateInstance(leaderboardTab).show()
 }
 
 function showProblem (num: number): void {
   problemPageNum = num
-  jQuery(problemTab).tab('show')
+  Tab.getOrCreateInstance(problemTab).show()
 }
 
 const blankFileLink = document.createElement('a')
@@ -95,9 +93,6 @@ blankFileLink.download = 'submission'
 function downloadBlankFile (): void {
   blankFileLink.click()
 }
-
-// hack to make Bootstrap's jQuery.fn.tab work
-onMount(() => (window as any).jQuery ||= jQuery)
 </script>
 
 <ul class="nav nav-tabs nav-fill mb-3" role="tablist">

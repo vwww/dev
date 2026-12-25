@@ -17,6 +17,8 @@ In 2024 and 2025, migrating from sass to sass-embedded significantly sped up bui
 esbuild is faster than rspack but does not support `optimization.splitChunks`, resulting in much larger total JavaScript bundle sizes, but it is useful for faster CSS compilation.
 Migrating from Jekyll to Eleventy sped up builds further and removed the dependency on Ruby.
 
+In 2026, the dependency on jQuery was removed.
+
 ## Amnesia
 
 _History is not retained!_
@@ -31,5 +33,6 @@ Dependencies can be updated:
 
 - `package.json`: `npm up --save`
 - Vendored JS packages
+  - `timeago`: custom `v4.3.1` (last updated: 2026-12-24)
   - `simperium`: `v0.1` (last updated: 2023-01-30)
   - `PlayerIOClient`: `v3.9.0` from `PlayerIO SDK.s2fG8FIPhRjoY9VN8wEadg.zip` (last updated: 2025-07-29)

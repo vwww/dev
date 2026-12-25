@@ -19,8 +19,5 @@
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
   },
-  "include": [
-    "scripts",
-    "scripts/types",
-  ]
+  "include": ["scripts"]
 }
