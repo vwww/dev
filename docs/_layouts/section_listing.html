@@ -1,7 +1,7 @@
 ---
 layout: pages
 ---
-{%- for s in sections | to_array %}
+{%- for s in [].concat(sections) %}
   {%- if not loop.first %}
   <hr>
   {%- endif %}
