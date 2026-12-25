@@ -1,7 +1,7 @@
 import 'bootstrap'
 import { render as timeago_render } from '@/vendor/timeago'
 
-import { $idA } from './util'
+import { $idA, $ready } from './util'
 import * as theme from './victorz/theme'
 
 // "Uptime" Counter function
@@ -92,8 +92,4 @@ function trollDebuggers (): void {
 }
 */
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init)
-} else {
-  init()
-}
+$ready(init)

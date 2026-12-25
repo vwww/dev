@@ -1,3 +1,5 @@
+import { $ready } from '@/util'
+
 function resizeTagCloud (): void {
   const clouds = document.getElementsByClassName('tag-cloud')
   if (!clouds.length) {
@@ -33,4 +35,4 @@ function resizeTagCloud (): void {
   }
 }
 
-document.addEventListener('DOMContentLoaded', resizeTagCloud)
+$ready(resizeTagCloud)

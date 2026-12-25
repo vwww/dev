@@ -1,4 +1,5 @@
 import { render, cancel } from '@/vendor/timeago'
+import { $ready } from '@/util'
 
 import type { PokeInfo, TaggedPokeInfo } from './bots/poke/PokeInfo'
 import PokeSourceFirebase, { type PokeSource } from './bots/poke/PokeSourceFirebase'
@@ -41,13 +42,7 @@ function updateData (data: Record<string, PokeInfo>): void {
 }
 
 // Initalization script
-function init (): void {
+$ready(function () {
   const pokeSource: PokeSource = new PokeSourceFirebase()
   pokeSource.onPokeUpdate(updateData)
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init)
-} else {
-  init()
-}
+})
