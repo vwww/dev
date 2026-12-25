@@ -10,11 +10,11 @@ let updateCurHandler: (() => void) | undefined = $state()
 let updateMaxHandler: (() => void) | undefined = $state()
 let resizeHandler: (() => void) | undefined = $state()
 
-let chartNodeR: HTMLDivElement | undefined = $state()
-let chartNodeS: HTMLDivElement | undefined = $state()
-let chartNodeL: HTMLDivElement | undefined = $state()
-let chartNodeC: HTMLDivElement | undefined = $state()
-let chartNodeQ: HTMLDivElement | undefined = $state()
+let chartNodeR: HTMLDivElement
+let chartNodeS: HTMLDivElement
+let chartNodeL: HTMLDivElement
+let chartNodeC: HTMLDivElement
+let chartNodeQ: HTMLDivElement
 
 function scaleChecked (scale: d3.ScaleContinuousNumeric<number, number, never>, val: number): number {
   return val < scale.domain()[0] ? -1 : scale(val)
@@ -49,7 +49,7 @@ function init () {
       [chartNodeL, scaleL, 1],
       [chartNodeC, scaleC, 0],
       [chartNodeQ, scaleQ, 0],
-    ] as [HTMLDivElement, d3.ScaleContinuousNumeric<number, number>, number][]).map(([chart, scale, lowerBound]) => {
+    ] as const).map(([chart, scale, lowerBound]) => {
       const chartD3 = d3.select(chart)
       const viz = chartD3.append('svg')
       const xAxisGenerator1 = d3.axisBottom(scale)

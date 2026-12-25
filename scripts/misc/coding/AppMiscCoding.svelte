@@ -63,9 +63,9 @@ function solvePoints (i: number): number { return Math.ceil(PROBLEM_POINTS / Mat
 function userIdToName (i: number): string { return i === 1 ? 'Victor' : `user${i}` }
 function userIdToPoints (i: number): number { return NUM_PROBLEMS * solvePoints(i) }
 
-let problemsTab: HTMLElement | undefined = $state()
-let leaderboardTab: HTMLElement | undefined = $state()
-let problemTab: HTMLElement | undefined = $state()
+let problemsTab: HTMLElement
+let leaderboardTab: HTMLElement
+let problemTab: HTMLElement
 
 let problemPageNum = $state(PROBLEM_SPECIAL)
 let problemPageTextarea: HTMLTextAreaElement
@@ -76,16 +76,16 @@ let problemPageRecent = $state(true)
 let userModalUID = $state(1)
 
 function showProblems (): void {
-  jQuery(problemsTab!).tab('show')
+  jQuery(problemsTab).tab('show')
 }
 
 function showLeaderboard (): void {
-  jQuery(leaderboardTab!).tab('show')
+  jQuery(leaderboardTab).tab('show')
 }
 
 function showProblem (num: number): void {
   problemPageNum = num
-  jQuery(problemTab!).tab('show')
+  jQuery(problemTab).tab('show')
 }
 
 const blankFileLink = document.createElement('a')

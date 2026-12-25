@@ -20,15 +20,15 @@ const {
 
 const { queueLength, messages } = $derived(chatState)
 
-let autoscrollParent: HTMLElement | undefined = $state()
-let autoscrollResume: HTMLElement | undefined = $state()
+let autoscrollParent: HTMLElement
+let autoscrollResume: HTMLElement
 let holdMode = $state(HoldMode.None)
 
 let chatMessage = $state('')
 
 function checkAutoScroll (): void {
-  const newHoldMode = autoscrollParent && autoscrollResume
-    && (autoscrollParent.offsetHeight + autoscrollParent.scrollTop) > (autoscrollParent.scrollHeight - autoscrollResume.offsetHeight)
+  const newHoldMode =
+    (autoscrollParent.offsetHeight + autoscrollParent.scrollTop) > (autoscrollParent.scrollHeight - autoscrollResume.offsetHeight)
       ? (autoscrollParent.offsetHeight + autoscrollParent.scrollTop) > (autoscrollParent.scrollHeight - 1)
         ? HoldMode.None
         : HoldMode.AfterNext

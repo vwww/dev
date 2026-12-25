@@ -38,7 +38,7 @@ const DAY_MS = 86400000
 
 type d3Sel<T extends d3.BaseType> = d3.Selection<T, unknown, null, undefined>
 
-let chartNode: HTMLDivElement | undefined = $state()
+let chartNode: HTMLDivElement
 let viz: d3Sel<SVGSVGElement>
 let barGroup: d3Sel<SVGGElement>
 let barTextGroup: d3Sel<SVGGElement>
@@ -171,7 +171,7 @@ function panNext (offset: number, data: ModData): void {
 }
 
 function resizeHandler (): void {
-  const rect = chartNode!.getBoundingClientRect()
+  const rect = chartNode.getBoundingClientRect()
   width = rect.width
   height = rect.height
 
@@ -205,7 +205,7 @@ function resizeHandler (): void {
 }
 
 function init (): void {
-  const chart = d3.select(chartNode!)
+  const chart = d3.select(chartNode)
 
   viz = chart.append('svg')
 
