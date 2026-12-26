@@ -1,7 +1,8 @@
 <script lang="ts">
 import { render, cancel } from '@/vendor/timeago'
 
-import JSSHA256 from 'jssha/dist/sha256'
+import { sha256 } from '@noble/hashes/sha2.js'
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 
 import { onMount } from 'svelte'
 import { type EntryInfo, TieType } from './EntryInfo'
@@ -21,9 +22,7 @@ const {
 }: Props = $props()
 
 function getProfileImageURL (uid: string): string {
-  const sha = new JSSHA256('SHA-256', 'TEXT')
-    .update(uid)
-    .getHash('HEX')
+  const sha = bytesToHex(sha256(utf8ToBytes(uid)))
 
   return `https://gravatar.com/avatar/${sha}?s=80&d=identicon`
 }

@@ -1,13 +1,10 @@
-import JSSHA1 from 'jssha/dist/sha1'
-import JSSHA256 from 'jssha/dist/sha256'
+import { sha1 } from '@noble/hashes/legacy.js'
+import { sha256 } from '@noble/hashes/sha2.js'
+import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js'
 
 export function sha (type: 1 | 256, inHex: string): string {
   try {
-    const shaObj = type === 1
-      ? new JSSHA1('SHA-1', 'HEX')
-      : new JSSHA256('SHA-256', 'HEX')
-    shaObj.update(inHex)
-    return shaObj.getHash('HEX')
+    return bytesToHex((type === 1 ? sha1 : sha256)(hexToBytes(inHex)))
   } catch (e) {
     return e instanceof Error ? e.message : String(e)
   }
