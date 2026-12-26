@@ -3,7 +3,7 @@ import { render, cancel } from '@/vendor/timeago'
 
 import JSSHA256 from 'jssha/dist/sha256'
 
-import { onDestroy } from 'svelte'
+import { onMount } from 'svelte'
 import { type EntryInfo, TieType } from './EntryInfo'
 
 interface Props {
@@ -33,11 +33,20 @@ const rankOther = $derived(entry.rank[rankIndexOther])
 const time = $derived(new Date(entry.time * 1000))
 
 let timeAgoElement: HTMLSpanElement
+let curTime: number | undefined
 
-onDestroy(function () {
-  cancel(timeAgoElement)
+onMount(() => {
+  $effect(() => {
+    if (curTime !== entry.time) {
+      curTime = entry.time
+      render(timeAgoElement)
+    }
+  })
+
+  return () => {
+    cancel(timeAgoElement)
+  }
 })
-$effect(() => (entry.time, render(timeAgoElement), undefined))
 </script>
 
 <li class={{ indent: tie > 1 }}>
